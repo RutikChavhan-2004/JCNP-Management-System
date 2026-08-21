@@ -5,6 +5,8 @@ app_description = "Student assessment, counselling and career management system 
 app_email = "rutik7392@gmail.com"
 app_license = "mit"
 
+after_migrate = "jcnp_management.api.configure_jcnp_registration_flow"
+
 # Apps
 # ------------------
 
@@ -36,7 +38,7 @@ app_license = "mit"
 # website_theme_scss = "jcnp_management/public/scss/website"
 
 # include js, css files in header of web form
-# webform_include_js = {"doctype": "public/js/doctype.js"}
+# webform_include_js = {"Guardian Consent": "public/js/guardian_consent.js"}
 # webform_include_css = {"doctype": "public/css/doctype.css"}
 
 # include js in page
@@ -238,6 +240,9 @@ app_license = "mit"
 # 	"jcnp_management.auth.validate"
 # ]
 
+
+
+
 # Automatically update python controller files with type annotations for this app.
 # export_python_type_annotations = True
 
@@ -248,5 +253,53 @@ app_license = "mit"
 # Translation
 # ------------
 # List of apps whose translatable strings should be excluded from this app's translations.
-# ignore_translatable_strings_from = []
+# ignore_translatable_strings = []
 
+
+add_to_apps_screen = [{
+    "name": "jcnp_management",
+    "title": "JCNP",
+    "route": "/app/jcnp"
+}]
+
+website_redirects = [
+    {
+        "source": "/",
+        "target": "/jcnp-login",
+        "redirect_http_status": 302
+    },
+    {
+        "source": "/portal-login",
+        "target": "/jcnp-login",
+        "redirect_http_status": 301
+    }
+]
+
+permission_query_conditions = {
+    "Guardian Consent":
+        "jcnp_management.api.guardian_consent_permission_query"
+}
+
+doc_events = {
+    "Interest Registration": {
+        "before_insert":
+            "jcnp_management.api.validate_interest_registration",
+        "after_insert":
+            "jcnp_management.api.process_interest_registration"
+    }
+}
+
+on_login = [
+    "jcnp_management.api.jcnp_login_redirect"
+]
+
+web_include_css = [
+    "/assets/jcnp_management/css/jcnp_login.css"
+]
+
+website_route_rules = [
+    {
+        "from_route": "/student-dashboard",
+        "to_route": "student_dashboard"
+    }
+]
