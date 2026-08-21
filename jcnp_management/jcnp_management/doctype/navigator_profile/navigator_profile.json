@@ -1,0 +1,212 @@
+{
+ "actions": [],
+ "allow_rename": 1,
+ "autoname": "autoincrement",
+ "creation": "2026-08-13 14:17:07.548527",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "navigator_name",
+  "navigator_last_name",
+  "email",
+  "mobile_number",
+  "city",
+  "qualification",
+  "specialization",
+  "active",
+  "notes",
+  "user",
+  "years_of_experience",
+  "languages",
+  "availability",
+  "hours_per_month",
+  "preferred_student_age_group",
+  "verified_by",
+  "verified_on",
+  "status",
+  "safeguarding_declaration"
+ ],
+ "fields": [
+  {
+   "fieldname": "navigator_name",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Navigator First Name",
+   "reqd": 1
+  },
+  {
+   "fieldname": "email",
+   "fieldtype": "Data",
+   "label": "Email"
+  },
+  {
+   "fieldname": "mobile_number",
+   "fieldtype": "Data",
+   "label": "Mobile Number"
+  },
+  {
+   "fieldname": "qualification",
+   "fieldtype": "Data",
+   "label": "Qualification"
+  },
+  {
+   "fieldname": "specialization",
+   "fieldtype": "Small Text",
+   "label": "Specialization"
+  },
+  {
+   "default": "0",
+   "fieldname": "active",
+   "fieldtype": "Check",
+   "label": "Active"
+  },
+  {
+   "fieldname": "notes",
+   "fieldtype": "Small Text",
+   "label": "Notes"
+  },
+  {
+   "fieldname": "navigator_last_name",
+   "fieldtype": "Data",
+   "label": "Navigator Last Name"
+  },
+  {
+   "fieldname": "user",
+   "fieldtype": "Link",
+   "label": "User",
+   "options": "User"
+  },
+  {
+   "fieldname": "city",
+   "fieldtype": "Data",
+   "label": "City",
+   "reqd": 1
+  },
+  {
+   "fieldname": "years_of_experience",
+   "fieldtype": "Int",
+   "label": "Years of Experience"
+  },
+  {
+   "fieldname": "languages",
+   "fieldtype": "Small Text",
+   "label": "Languages"
+  },
+  {
+   "fieldname": "availability",
+   "fieldtype": "Small Text",
+   "label": "Availability"
+  },
+  {
+   "fieldname": "hours_per_month",
+   "fieldtype": "Int",
+   "label": "Hours per Month"
+  },
+  {
+   "fieldname": "preferred_student_age_group",
+   "fieldtype": "Data",
+   "label": "Preferred Student Age Group"
+  },
+  {
+   "fieldname": "verified_by",
+   "fieldtype": "Link",
+   "label": "Verified By",
+   "options": "User"
+  },
+  {
+   "fieldname": "verified_on",
+   "fieldtype": "Datetime",
+   "label": "Verified On"
+  },
+  {
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "label": "Status",
+   "options": "Applied\nUnder Review\nActive\nInactive"
+  },
+  {
+   "default": "0",
+   "fieldname": "safeguarding_declaration",
+   "fieldtype": "Check",
+   "label": "Safeguarding Declaration"
+  }
+ ],
+ "grid_page_length": 50,
+ "index_web_pages_for_search": 1,
+ "links": [],
+ "modified": "2026-08-15 09:28:39.305417",
+ "modified_by": "Administrator",
+ "module": "JCNP Management",
+ "name": "Navigator Profile",
+ "naming_rule": "Autoincrement",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "JCNP Admin",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "JCNP Navigator",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "JCNP Parent",
+   "share": 1
+  },
+  {
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "JCNP Student",
+   "share": 1
+  },
+  {
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "JCNP Navigator Applicant",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "row_format": "Dynamic",
+ "rows_threshold_for_grid_search": 20,
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": [],
+ "title_field": "navigator_name"
+}

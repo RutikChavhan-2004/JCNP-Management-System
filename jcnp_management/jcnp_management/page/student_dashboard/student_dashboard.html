@@ -1,0 +1,1465 @@
+<style>
+:root{
+    --jc-primary:#3730A3;
+    --jc-primary-soft:#EEECFF;
+    --jc-bg:#F7F8FC;
+    --jc-white:#FFFFFF;
+    --jc-border:#E5E7EB;
+    --jc-text:#111827;
+    --jc-muted:#6B7280;
+    --jc-green:#15803D;
+    --jc-green-soft:#E8F7ED;
+}
+
+#student-dashboard-page{
+    min-height:100vh;
+    background:var(--jc-bg);
+    color:var(--jc-text);
+    font-family:Inter,Arial,sans-serif;
+}
+
+#student-dashboard-page *{
+    box-sizing:border-box;
+}
+
+.page-head,
+.page-header,
+.layout-side-section{
+    display:none !important;
+}
+
+.layout-main-section-wrapper,
+.layout-main-section{
+    width:100% !important;
+    max-width:none !important;
+    margin:0 !important;
+    padding:0 !important;
+    border:0 !important;
+}
+
+body{
+    background:var(--jc-bg) !important;
+}
+
+
+/* =========================================================
+   APP
+========================================================= */
+
+.jc-app{
+    display:flex;
+    min-height:100vh;
+}
+
+
+/* =========================================================
+   SIDEBAR
+========================================================= */
+
+.jc-sidebar{
+    width:245px;
+    min-width:245px;
+    min-height:100vh;
+    background:#fff;
+    border-right:1px solid var(--jc-border);
+    padding:20px 15px;
+    display:flex;
+    flex-direction:column;
+}
+
+
+/* BRAND */
+
+.jc-brand{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    padding:4px 7px 25px;
+}
+
+.jc-brand-mark{
+    width:38px;
+    height:38px;
+    min-width:38px;
+    border-radius:10px;
+    background:var(--jc-primary);
+    color:#fff;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:12px;
+    font-weight:800;
+}
+
+.jc-brand-name{
+    font-size:16px;
+    font-weight:800;
+}
+
+.jc-brand-sub{
+    margin-top:2px;
+    font-size:9.5px;
+    line-height:1.3;
+    color:var(--jc-muted);
+}
+
+
+/* STUDENT */
+
+.jc-student-box{
+    padding:12px;
+    margin-bottom:18px;
+    background:#F8F9FB;
+    border:1px solid var(--jc-border);
+    border-radius:11px;
+}
+
+.jc-student-name{
+    font-size:13px;
+    font-weight:700;
+}
+
+.jc-student-role{
+    margin-top:3px;
+    font-size:10.5px;
+    color:var(--jc-muted);
+}
+
+
+/* SECTION TITLE */
+
+.jc-section-title{
+    padding:0 9px 8px;
+    font-size:9px;
+    text-transform:uppercase;
+    letter-spacing:.8px;
+    font-weight:800;
+    color:var(--jc-muted);
+}
+
+
+/* NAV */
+
+.jc-nav{
+    display:flex;
+    flex-direction:column;
+    gap:3px;
+}
+
+.jc-nav .sidebar-item{
+    min-height:40px;
+    display:flex;
+    align-items:center;
+    gap:11px;
+    padding:9px 11px;
+    border-radius:8px;
+    color:#374151;
+    text-decoration:none !important;
+    font-size:12.5px;
+    font-weight:500;
+    cursor:pointer;
+}
+
+.jc-nav .sidebar-item:hover{
+    background:#F3F4F6;
+    color:var(--jc-primary);
+}
+
+.jc-nav .sidebar-item.active{
+    background:var(--jc-primary-soft);
+    color:var(--jc-primary);
+    font-weight:700;
+}
+
+.jc-nav-icon{
+    width:21px;
+    min-width:21px;
+    text-align:center;
+    font-size:15px;
+}
+
+.jc-nav-number{
+    width:21px;
+    height:21px;
+    min-width:21px;
+    border-radius:50%;
+    background:#EEF0F4;
+    color:#6B7280;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:10px;
+    font-weight:700;
+}
+
+.sidebar-item.active .jc-nav-number{
+    background:var(--jc-primary);
+    color:#fff;
+}
+
+
+/* SIDEBAR BOTTOM */
+
+.jc-sidebar-bottom{
+    margin-top:auto;
+    padding-top:15px;
+    border-top:1px solid var(--jc-border);
+}
+
+
+/* SIDEBAR PROFILE */
+
+.jc-sidebar-profile{
+    margin-top:15px;
+    padding:15px;
+    border-radius:12px;
+    background:var(--jc-primary-soft);
+}
+
+.jc-sidebar-profile-label{
+    font-size:9px;
+    text-transform:uppercase;
+    letter-spacing:.7px;
+    color:var(--jc-primary);
+    font-weight:800;
+}
+
+#sidebar-holland-code{
+    margin-top:4px;
+    font-size:25px;
+    font-weight:900;
+    letter-spacing:2px;
+    color:var(--jc-primary);
+}
+
+#sidebar-riasec-summary{
+    margin-top:3px;
+    font-size:10.5px;
+    color:#5E58A9;
+}
+
+.jc-sidebar-intelligence{
+    margin-top:11px;
+    padding-top:10px;
+    border-top:1px solid rgba(55,48,163,.12);
+    font-size:10px;
+}
+
+#sidebar-top-intelligence{
+    display:block;
+    margin-top:3px;
+    font-size:12px;
+}
+
+
+/* =========================================================
+   MAIN
+========================================================= */
+
+.jc-main{
+    flex:1;
+    min-width:0;
+    padding:32px 40px 60px;
+}
+
+.jc-content{
+    width:100%;
+    max-width:1120px;
+    margin:auto;
+}
+
+
+/* LOADING */
+
+#dashboard-loading{
+    padding:80px 20px;
+    text-align:center;
+    color:var(--jc-muted);
+}
+
+
+/* WELCOME */
+
+.jc-welcome{
+    margin-bottom:25px;
+}
+
+.jc-welcome h1{
+    margin:0;
+    font-size:29px;
+    line-height:1.25;
+    font-weight:800;
+}
+
+.jc-lede{
+    margin:8px 0 0;
+    font-size:13px;
+    color:var(--jc-muted);
+}
+
+
+/* =========================================================
+   SUMMARY CARDS
+========================================================= */
+
+.jc-summary-grid{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:16px;
+    margin-bottom:24px;
+}
+
+.jc-summary-card{
+    background:#fff;
+    border:1px solid var(--jc-border);
+    border-radius:14px;
+    padding:19px;
+}
+
+.jc-summary-label{
+    font-size:10px;
+    color:var(--jc-muted);
+    text-transform:uppercase;
+    letter-spacing:.7px;
+    font-weight:700;
+}
+
+.jc-summary-value{
+    margin-top:8px;
+    font-size:25px;
+    font-weight:900;
+    color:var(--jc-primary);
+}
+
+.jc-summary-title{
+    margin-top:4px;
+    font-size:11px;
+    color:var(--jc-muted);
+}
+
+.jc-progress-mini{
+    height:7px;
+    margin-top:14px;
+    border-radius:20px;
+    background:#ECEEF3;
+    overflow:hidden;
+}
+
+.jc-progress-mini-fill{
+    height:100%;
+    width:40%;
+    background:var(--jc-primary);
+    border-radius:20px;
+}
+
+
+/* =========================================================
+   CAREER PROFILE
+========================================================= */
+
+.jc-profile-card{
+    background:#fff;
+    border:1px solid var(--jc-border);
+    border-radius:15px;
+    padding:22px;
+    margin-bottom:26px;
+}
+
+.jc-profile-top{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:20px;
+}
+
+.jc-profile-left{
+    display:flex;
+    align-items:center;
+    gap:18px;
+}
+
+.jc-code{
+    width:100px;
+    height:88px;
+    border-radius:13px;
+    background:var(--jc-primary-soft);
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+}
+
+#hero-holland-code{
+    font-size:28px;
+    font-weight:900;
+    letter-spacing:2px;
+    color:var(--jc-primary);
+}
+
+.jc-code-label{
+    margin-top:5px;
+    font-size:8px;
+    text-transform:uppercase;
+    letter-spacing:.7px;
+    color:var(--jc-primary);
+    font-weight:800;
+}
+
+.jc-profile-title{
+    font-size:17px;
+    font-weight:800;
+}
+
+#hero-riasec-types{
+    display:block;
+    margin-top:5px;
+    font-size:12px;
+    font-weight:700;
+}
+
+#career-profile-description{
+    margin:5px 0 0;
+    max-width:650px;
+    font-size:11.5px;
+    line-height:1.5;
+    color:var(--jc-muted);
+}
+
+.jc-actions{
+    display:flex;
+    gap:8px;
+    margin-top:13px;
+}
+
+.jc-btn{
+    padding:9px 14px;
+    border-radius:8px;
+    font-size:11px;
+    font-weight:700;
+    cursor:pointer;
+}
+
+.jc-btn-primary{
+    border:1px solid var(--jc-primary);
+    background:var(--jc-primary);
+    color:#fff;
+}
+
+.jc-btn-secondary{
+    border:1px solid var(--jc-border);
+    background:#fff;
+    color:var(--jc-text);
+}
+
+
+/* =========================================================
+   SECTION HEADER
+========================================================= */
+
+.jc-section-heading{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin:25px 0 11px;
+}
+
+.jc-section-heading h2{
+    margin:0;
+    font-size:16px;
+    font-weight:800;
+}
+
+.jc-section-heading span{
+    font-size:10.5px;
+    color:var(--jc-muted);
+}
+
+
+/* =========================================================
+   PROGRAMME PROGRESS
+========================================================= */
+
+.jc-progress{
+    background:#fff;
+    border:1px solid var(--jc-border);
+    border-radius:14px;
+    overflow:hidden;
+}
+
+.jc-progress-row{
+    display:flex;
+    align-items:center;
+    gap:13px;
+    min-height:65px;
+    padding:12px 18px;
+    border-top:1px solid var(--jc-border);
+}
+
+.jc-progress-row:first-child{
+    border-top:0;
+}
+
+.jc-marker{
+    width:29px;
+    height:29px;
+    min-width:29px;
+    border-radius:50%;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:10px;
+    font-weight:800;
+}
+
+.jc-progress-row.done .jc-marker{
+    background:var(--jc-green-soft);
+    color:var(--jc-green);
+}
+
+.jc-progress-row.pending .jc-marker{
+    background:#EEF0F4;
+    color:#6B7280;
+}
+
+.jc-progress-info{
+    flex:1;
+}
+
+.jc-progress-title{
+    font-size:12.5px;
+    font-weight:700;
+}
+
+.jc-progress-meta{
+    margin-top:3px;
+    font-size:10.5px;
+    color:var(--jc-muted);
+}
+
+.jc-progress-action{
+    border:0;
+    background:transparent;
+    color:var(--jc-primary);
+    font-size:10.5px;
+    font-weight:700;
+    cursor:pointer;
+}
+
+.jc-progress-action.filled{
+    padding:7px 11px;
+    border-radius:7px;
+    background:var(--jc-primary);
+    color:#fff;
+}
+
+
+/* =========================================================
+   STRENGTHS
+========================================================= */
+
+.jc-strength-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:16px;
+    margin-top:16px;
+}
+
+.jc-strength-card{
+    background:#fff;
+    border:1px solid var(--jc-border);
+    border-radius:14px;
+    padding:19px;
+}
+
+.jc-strength-card h3{
+    margin:0;
+    font-size:14px;
+    font-weight:800;
+}
+
+.jc-card-sub{
+    margin-top:4px;
+    font-size:10.5px;
+    color:var(--jc-muted);
+}
+
+.jc-info-row{
+    padding:11px 0;
+    border-top:1px solid var(--jc-border);
+}
+
+.jc-info-row:first-of-type{
+    margin-top:12px;
+}
+
+.jc-info-top{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+
+.jc-info-name{
+    font-size:12px;
+    font-weight:600;
+}
+
+.jc-info-value{
+    font-size:12px;
+    font-weight:800;
+}
+
+.jc-pill{
+    display:inline-block;
+    margin-top:5px;
+    padding:3px 7px;
+    border-radius:20px;
+    background:var(--jc-green-soft);
+    color:var(--jc-green);
+    font-size:8.5px;
+    font-weight:800;
+}
+
+.jc-score-bar{
+    height:6px;
+    margin-top:8px;
+    background:#ECEEF3;
+    border-radius:10px;
+    overflow:hidden;
+}
+
+#mi-score-fill{
+    height:100%;
+    width:0;
+    background:var(--jc-primary);
+    border-radius:10px;
+}
+
+
+/* =========================================================
+   MOBILE
+========================================================= */
+
+@media(max-width:900px){
+
+    .jc-sidebar{
+        width:220px;
+        min-width:220px;
+    }
+
+    .jc-main{
+        padding:25px;
+    }
+
+    .jc-summary-grid{
+        grid-template-columns:1fr;
+    }
+
+    .jc-profile-top{
+        align-items:flex-start;
+        flex-direction:column;
+    }
+
+    .jc-profile-left{
+        width:100%;
+    }
+}
+
+@media(max-width:700px){
+
+    .jc-app{
+        display:block;
+    }
+
+    .jc-sidebar{
+        width:100%;
+        min-width:0;
+        min-height:auto;
+        border-right:0;
+        border-bottom:1px solid var(--jc-border);
+    }
+
+    .jc-sidebar-profile{
+        display:none;
+    }
+
+    .jc-nav{
+        display:grid;
+        grid-template-columns:1fr 1fr;
+    }
+
+    .jc-sidebar-bottom{
+        margin-top:15px;
+    }
+
+    .jc-main{
+        padding:20px 15px 40px;
+    }
+
+    .jc-summary-grid{
+        grid-template-columns:1fr;
+    }
+
+    .jc-profile-left{
+        flex-direction:column;
+        align-items:flex-start;
+    }
+
+    .jc-code{
+        width:100%;
+    }
+
+    .jc-actions{
+        flex-wrap:wrap;
+    }
+
+    .jc-strength-grid{
+        grid-template-columns:1fr;
+    }
+
+    .jc-progress-row{
+        align-items:flex-start;
+    }
+}
+</style>
+
+
+<div id="student-dashboard-page">
+
+    <div class="jc-app">
+
+        <!-- =================================================
+             SIDEBAR
+        ================================================== -->
+
+        <aside class="jc-sidebar">
+
+            <div class="jc-brand">
+
+                <div class="jc-brand-mark">
+                    JC
+                </div>
+
+                <div>
+                    <div class="jc-brand-name">
+                        JCNP
+                    </div>
+
+                    <div class="jc-brand-sub">
+                        Jain Career Navigation Programme
+                    </div>
+                </div>
+
+            </div>
+
+
+            <div class="jc-student-box">
+
+                <div class="jc-student-name">
+                    <span id="sidebar-student-name">Student</span>
+                </div>
+
+                <div class="jc-student-role">
+                    Student · Class <span id="sidebar-class">—</span>
+                </div>
+
+            </div>
+
+
+            <div class="jc-section-title">
+                Student Portal
+            </div>
+
+
+            <nav class="jc-nav">
+
+                <a href="/student-dashboard"
+                   class="sidebar-item active"
+                   data-section="home">
+
+                    <span class="jc-nav-icon">⌂</span>
+                    <span>Dashboard</span>
+
+                </a>
+
+
+                <a href="/mi-assessment-page"
+                   class="sidebar-item"
+                   data-section="mi">
+
+                    <span class="jc-nav-icon">🧠</span>
+                    <span>MI Assessment</span>
+
+                </a>
+
+
+                <a href="/riasec-assessment-"
+                   class="sidebar-item"
+                   data-section="riasec">
+
+                    <span class="jc-nav-icon">🎯</span>
+                    <span>RIASEC Assessment</span>
+
+                </a>
+
+
+                <a href="#career-profile"
+                   class="sidebar-item"
+                   data-section="profile">
+
+                    <span class="jc-nav-icon">💼</span>
+                    <span>Career Profile</span>
+
+                </a>
+
+
+                <a href="#navigator"
+                   class="sidebar-item"
+                   data-section="navigator">
+
+                    <span class="jc-nav-icon">👨‍🏫</span>
+                    <span>My Navigator</span>
+
+                </a>
+
+
+                <a href="#sessions"
+                   class="sidebar-item"
+                   data-section="sessions">
+
+                    <span class="jc-nav-icon">📅</span>
+                    <span>My Sessions</span>
+
+                </a>
+
+            </nav>
+
+
+            <div class="jc-sidebar-bottom">
+
+                <nav class="jc-nav">
+
+                    <a href="/me"
+                       class="sidebar-item"
+                       data-section="account">
+
+                        <span class="jc-nav-icon">⚙</span>
+                        <span>My Account</span>
+
+                    </a>
+
+
+                    <a href="#help"
+                       class="sidebar-item"
+                       data-section="help">
+
+                        <span class="jc-nav-icon">❓</span>
+                        <span>Help</span>
+
+                    </a>
+
+
+                    <a href="#"
+                       id="jcnp-logout"
+                       class="sidebar-item"
+                       data-section="logout">
+
+                        <span class="jc-nav-icon">→</span>
+                        <span>Logout</span>
+
+                    </a>
+
+                </nav>
+
+            </div>
+
+
+            <div class="jc-sidebar-profile">
+
+                <div class="jc-sidebar-profile-label">
+                    Your Holland Code
+                </div>
+
+                <div id="sidebar-holland-code">
+                    —
+                </div>
+
+                <div id="sidebar-riasec-summary">
+                    —
+                </div>
+
+                <div class="jc-sidebar-intelligence">
+
+                    Top intelligence
+
+                    <b id="sidebar-top-intelligence">
+                        —
+                    </b>
+
+                </div>
+
+            </div>
+
+        </aside>
+
+
+        <!-- =================================================
+             MAIN
+        ================================================== -->
+
+        <main class="jc-main">
+
+            <div class="jc-content">
+
+                <div id="dashboard-loading">
+                    Loading your dashboard...
+                </div>
+
+
+                <div id="dashboard-content"
+                     style="display:none;">
+
+
+                    <!-- WELCOME -->
+
+                    <div class="jc-welcome">
+
+                        <h1>
+                            Good morning,
+                            <span id="welcome-student-name">
+                                Student
+                            </span>
+                            👋
+                        </h1>
+
+                        <p class="jc-lede">
+                            Your career journey is progressing well.
+                            Here is your current JCNP progress.
+                        </p>
+
+                    </div>
+
+
+                    <!-- =================================================
+                         SUMMARY CARDS
+                    ================================================== -->
+
+                    <div class="jc-summary-grid">
+
+
+                        <!-- HOLLAND -->
+
+                        <div class="jc-summary-card">
+
+                            <div class="jc-summary-label">
+                                Holland Code
+                            </div>
+
+                            <div class="jc-summary-value"
+                                 id="summary-holland-code">
+                                —
+                            </div>
+
+                            <div class="jc-summary-title">
+                                Social · Artistic · Realistic
+                            </div>
+
+                        </div>
+
+
+                        <!-- MI -->
+
+                        <div class="jc-summary-card">
+
+                            <div class="jc-summary-label">
+                                Top Intelligence
+                            </div>
+
+                            <div class="jc-summary-value"
+                                 id="summary-mi-domain">
+                                —
+                            </div>
+
+                            <div class="jc-summary-title">
+                                Score
+                                <span id="summary-mi-score">—</span>
+                            </div>
+
+                        </div>
+
+
+                        <!-- PROGRESS -->
+
+                        <div class="jc-summary-card">
+
+                            <div class="jc-summary-label">
+                                Programme Progress
+                            </div>
+
+                            <div class="jc-summary-value"
+                                 id="summary-progress">
+                                40%
+                            </div>
+
+                            <div class="jc-summary-title">
+                                JCNP journey
+                            </div>
+
+                            <div class="jc-progress-mini">
+
+                                <div class="jc-progress-mini-fill"
+                                     id="summary-progress-fill">
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- =================================================
+                         CAREER PROFILE
+                    ================================================== -->
+
+                    <section class="jc-profile-card"
+                             id="career-profile">
+
+                        <div class="jc-profile-top">
+
+                            <div class="jc-profile-left">
+
+                                <div class="jc-code">
+
+                                    <div id="hero-holland-code">
+                                        —
+                                    </div>
+
+                                    <div class="jc-code-label">
+                                        Holland Code
+                                    </div>
+
+                                </div>
+
+
+                                <div>
+
+                                    <div class="jc-profile-title">
+                                        Your Career Profile
+                                    </div>
+
+                                    <span id="hero-riasec-types">
+                                        Your career profile
+                                    </span>
+
+                                    <p id="career-profile-description">
+                                        Your combined MI and RIASEC profile.
+                                    </p>
+
+                                    <div class="jc-actions">
+
+                                        <button
+                                            type="button"
+                                            class="jc-btn jc-btn-primary"
+                                            id="open-career-profile">
+
+                                            Open Career Profile →
+
+                                        </button>
+
+
+                                        <button
+                                            type="button"
+                                            class="jc-btn jc-btn-secondary"
+                                            id="download-career-pdf">
+
+                                            ↓ Download PDF
+
+                                        </button>
+
+                                    </div>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                    </section>
+
+
+                    <!-- =================================================
+                         PROGRAMME PROGRESS
+                    ================================================== -->
+
+                    <div class="jc-section-heading">
+
+                        <h2>
+                            Programme Progress
+                        </h2>
+
+                        <span>
+                            Progress
+                            <b id="programme-progress">40%</b>
+                        </span>
+
+                    </div>
+
+
+                    <section class="jc-progress">
+
+
+                        <!-- 1 -->
+
+                        <div class="jc-progress-row done">
+
+                            <div class="jc-marker">
+                                ✓
+                            </div>
+
+                            <div class="jc-progress-info">
+
+                                <div class="jc-progress-title">
+                                    Registration confirmed
+                                </div>
+
+                                <div class="jc-progress-meta">
+                                    Completed
+                                </div>
+
+                            </div>
+
+                        </div>
+
+
+                        <!-- 2 -->
+
+                        <div class="jc-progress-row done">
+
+                            <div class="jc-marker">
+                                ✓
+                            </div>
+
+                            <div class="jc-progress-info">
+
+                                <div class="jc-progress-title">
+                                    MI Assessment
+                                </div>
+
+                                <div class="jc-progress-meta">
+                                    80 questions · Assessment completed
+                                </div>
+
+                            </div>
+
+                            <button
+                                type="button"
+                                class="jc-progress-action"
+                                onclick="frappe.set_route('mi-assessment-page')">
+
+                                View results
+
+                            </button>
+
+                        </div>
+
+
+                        <!-- 3 -->
+
+                        <div class="jc-progress-row done">
+
+                            <div class="jc-marker">
+                                ✓
+                            </div>
+
+                            <div class="jc-progress-info">
+
+                                <div class="jc-progress-title">
+                                    RIASEC Assessment
+                                </div>
+
+                                <div class="jc-progress-meta">
+                                    42 questions · Assessment completed
+                                </div>
+
+                            </div>
+
+                            <button
+                                type="button"
+                                class="jc-progress-action"
+                                onclick="frappe.set_route('riasec-assessment-')">
+
+                                View results
+
+                            </button>
+
+                        </div>
+
+
+                        <!-- 4 -->
+
+                        <div class="jc-progress-row done">
+
+                            <div class="jc-marker">
+                                ✓
+                            </div>
+
+                            <div class="jc-progress-info">
+
+                                <div class="jc-progress-title">
+                                    Career Profile generated
+                                </div>
+
+                                <div class="jc-progress-meta"
+                                     id="report-status">
+
+                                    Report is being prepared
+
+                                </div>
+
+                            </div>
+
+                            <button
+                                type="button"
+                                class="jc-progress-action"
+                                id="open-profile-btn">
+
+                                Open
+
+                            </button>
+
+                        </div>
+
+
+                        <!-- 5 -->
+
+                        <div class="jc-progress-row pending">
+
+                            <div class="jc-marker">
+                                5
+                            </div>
+
+                            <div class="jc-progress-info">
+
+                                <div class="jc-progress-title">
+                                    Navigator assigned
+                                </div>
+
+                                <div class="jc-progress-meta">
+                                    Your navigator has not been assigned yet.
+                                </div>
+
+                            </div>
+
+                            <button
+                                type="button"
+                                class="jc-progress-action filled"
+                                id="contact-navigator">
+
+                                Contact
+
+                            </button>
+
+                        </div>
+
+
+                        <!-- 6 -->
+
+                        <div class="jc-progress-row pending">
+
+                            <div class="jc-marker">
+                                6
+                            </div>
+
+                            <div class="jc-progress-info">
+
+                                <div class="jc-progress-title">
+                                    First counselling session
+                                </div>
+
+                                <div class="jc-progress-meta">
+                                    Not yet scheduled
+                                </div>
+
+                            </div>
+
+                            <button
+                                type="button"
+                                class="jc-progress-action filled"
+                                id="book-session">
+
+                                Book
+
+                            </button>
+
+                        </div>
+
+                    </section>
+
+
+                    <!-- =================================================
+                         YOUR STRENGTHS
+                    ================================================== -->
+
+                    <div class="jc-section-heading">
+
+                        <h2>
+                            Your Strengths
+                        </h2>
+
+                        <span>
+                            Assessment summary
+                        </span>
+
+                    </div>
+
+
+                    <div class="jc-strength-grid">
+
+
+                        <!-- MI CARD -->
+
+                        <section class="jc-strength-card">
+
+                            <h3>
+                                Top Intelligences
+                            </h3>
+
+                            <div class="jc-card-sub">
+                                All 8 intelligences
+                            </div>
+
+
+                            <div class="jc-info-row">
+
+                                <div class="jc-info-top">
+
+                                    <span class="jc-info-name"
+                                          id="mi-top-domain">
+                                        —
+                                    </span>
+
+                                    <span class="jc-info-value"
+                                          id="mi-score">
+                                        —
+                                    </span>
+
+                                </div>
+
+                                <span class="jc-pill"
+                                      id="mi-profile-band">
+                                    —
+                                </span>
+
+                                <div class="jc-score-bar">
+
+                                    <div id="mi-score-fill">
+                                    </div>
+
+                                </div>
+
+                            </div>
+
+
+                            <div class="jc-info-row">
+
+                                <div class="jc-info-top">
+
+                                    <span class="jc-info-name">
+                                        Assessment status
+                                    </span>
+
+                                    <span class="jc-info-value">
+                                        Completed
+                                    </span>
+
+                                </div>
+
+                            </div>
+
+                        </section>
+
+
+                        <!-- RIASEC CARD -->
+
+                        <section class="jc-strength-card">
+
+                            <h3>
+                                Top Interests
+                            </h3>
+
+                            <div class="jc-card-sub">
+                                All 6 interest types
+                            </div>
+
+
+                            <div class="jc-info-row">
+
+                                <div class="jc-info-top">
+
+                                    <span class="jc-info-name"
+                                          id="riasec-top-domain">
+                                        —
+                                    </span>
+
+                                    <span class="jc-info-value"
+                                          id="holland-code">
+                                        —
+                                    </span>
+
+                                </div>
+
+                                <span class="jc-pill">
+                                    Top interest
+                                </span>
+
+                            </div>
+
+
+                            <div class="jc-info-row">
+
+                                <div class="jc-info-top">
+
+                                    <span class="jc-info-name"
+                                          id="riasec-second-domain">
+                                        —
+                                    </span>
+
+                                    <span class="jc-info-value">
+                                        2nd
+                                    </span>
+
+                                </div>
+
+                            </div>
+
+
+                            <div class="jc-info-row">
+
+                                <div class="jc-info-top">
+
+                                    <span class="jc-info-name"
+                                          id="riasec-third-domain">
+                                        —
+                                    </span>
+
+                                    <span class="jc-info-value">
+                                        3rd
+                                    </span>
+
+                                </div>
+
+                            </div>
+
+                        </section>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </main>
+
+    </div>
+
+</div>

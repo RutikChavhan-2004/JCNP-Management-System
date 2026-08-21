@@ -1,0 +1,273 @@
+{
+ "actions": [],
+ "allow_rename": 1,
+ "creation": "2026-08-14 21:00:25.851442",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "section_break_etsp",
+  "amended_from",
+  "student",
+  "assessment_status",
+  "started_on",
+  "completed_on",
+  "total_score",
+  "percentage",
+  "section_break_udwv",
+  "linguistic_average",
+  "linguistic_percentage",
+  "logical_mathematical_average",
+  "logical_mathematical_percentage",
+  "spatial_average",
+  "spatial_percentage",
+  "bodily_kinesthetic_average",
+  "bodily_kinesthetic_percentage",
+  "musical_average",
+  "musical_percentage",
+  "interpersonal_average",
+  "interpersonal_percentage",
+  "intrapersonal_average",
+  "intrapersonal_percentage",
+  "naturalistic_average",
+  "naturalistic_percentage",
+  "section_break_liga",
+  "top_mi_domain",
+  "profile_band",
+  "section_break_dfie",
+  "assessment_items"
+ ],
+ "fields": [
+  {
+   "fieldname": "section_break_etsp",
+   "fieldtype": "Section Break",
+   "label": "Basic Information"
+  },
+  {
+   "fieldname": "amended_from",
+   "fieldtype": "Link",
+   "label": "Amended From",
+   "no_copy": 1,
+   "options": "MI Assessment",
+   "print_hide": 1,
+   "read_only": 1,
+   "search_index": 1
+  },
+  {
+   "fieldname": "student",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Student",
+   "options": "Student",
+   "reqd": 1
+  },
+  {
+   "fieldname": "assessment_status",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "label": "Assessment Status",
+   "options": "Not Started\nIn Progress\nCompleted",
+   "reqd": 1
+  },
+  {
+   "fieldname": "started_on",
+   "fieldtype": "Datetime",
+   "label": "Started On"
+  },
+  {
+   "fieldname": "completed_on",
+   "fieldtype": "Datetime",
+   "label": "Completed On"
+  },
+  {
+   "fieldname": "total_score",
+   "fieldtype": "Float",
+   "label": "Total Score"
+  },
+  {
+   "fieldname": "percentage",
+   "fieldtype": "Percent",
+   "label": "Percentage"
+  },
+  {
+   "fieldname": "section_break_udwv",
+   "fieldtype": "Section Break",
+   "label": "MI Results"
+  },
+  {
+   "fieldname": "linguistic_average",
+   "fieldtype": "Float",
+   "label": "Linguistic Average"
+  },
+  {
+   "fieldname": "linguistic_percentage",
+   "fieldtype": "Percent",
+   "label": "Linguistic Percentage"
+  },
+  {
+   "fieldname": "logical_mathematical_average",
+   "fieldtype": "Float",
+   "label": "Logical Mathematical Average"
+  },
+  {
+   "fieldname": "logical_mathematical_percentage",
+   "fieldtype": "Percent",
+   "label": "Logical Mathematical Percentage"
+  },
+  {
+   "fieldname": "spatial_average",
+   "fieldtype": "Float",
+   "label": "Spatial Average"
+  },
+  {
+   "fieldname": "spatial_percentage",
+   "fieldtype": "Percent",
+   "label": "Spatial Percentage"
+  },
+  {
+   "fieldname": "bodily_kinesthetic_average",
+   "fieldtype": "Float",
+   "label": "Bodily Kinesthetic Average"
+  },
+  {
+   "fieldname": "bodily_kinesthetic_percentage",
+   "fieldtype": "Percent",
+   "label": "Bodily Kinesthetic Percentage"
+  },
+  {
+   "fieldname": "musical_average",
+   "fieldtype": "Percent",
+   "label": "Musical Average"
+  },
+  {
+   "fieldname": "musical_percentage",
+   "fieldtype": "Percent",
+   "label": "Musical Percentage"
+  },
+  {
+   "fieldname": "interpersonal_average",
+   "fieldtype": "Float",
+   "label": "Interpersonal Average"
+  },
+  {
+   "fieldname": "interpersonal_percentage",
+   "fieldtype": "Percent",
+   "label": "Interpersonal Percentage"
+  },
+  {
+   "fieldname": "intrapersonal_average",
+   "fieldtype": "Float",
+   "label": "Intrapersonal Average"
+  },
+  {
+   "fieldname": "intrapersonal_percentage",
+   "fieldtype": "Float",
+   "label": "Intrapersonal Percentage"
+  },
+  {
+   "fieldname": "naturalistic_average",
+   "fieldtype": "Float",
+   "label": "Naturalistic Average"
+  },
+  {
+   "fieldname": "naturalistic_percentage",
+   "fieldtype": "Percent",
+   "label": "Naturalistic Percentage"
+  },
+  {
+   "fieldname": "section_break_liga",
+   "fieldtype": "Section Break",
+   "label": "Profile"
+  },
+  {
+   "fieldname": "top_mi_domain",
+   "fieldtype": "Data",
+   "label": "Top MI Domain"
+  },
+  {
+   "fieldname": "profile_band",
+   "fieldtype": "Select",
+   "label": "Profile Band",
+   "options": "High\nModerate\nEmerging"
+  },
+  {
+   "fieldname": "section_break_dfie",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "assessment_items",
+   "fieldtype": "Table",
+   "label": "Assessment Items",
+   "options": "MI Assessment Item"
+  }
+ ],
+ "grid_page_length": 50,
+ "index_web_pages_for_search": 1,
+ "is_submittable": 1,
+ "links": [],
+ "modified": "2026-08-15 09:37:45.935215",
+ "modified_by": "Administrator",
+ "module": "JCNP Management",
+ "name": "MI Assessment",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "submit": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "JCNP Admin",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "JCNP Student",
+   "share": 1,
+   "submit": 1,
+   "write": 1
+  },
+  {
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "JCNP Parent",
+   "share": 1
+  },
+  {
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "JCNP Navigator",
+   "share": 1
+  }
+ ],
+ "row_format": "Dynamic",
+ "rows_threshold_for_grid_search": 20,
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": []
+}

@@ -1,0 +1,34 @@
+{% extends "templates/web.html" %}
+
+{% block page_content %}
+<link rel="stylesheet" href="/assets/jcnp_management/css/jcnp_login.css">
+
+<main class="jcnp-login-page">
+    <section class="jcnp-login-card" aria-labelledby="jcnp-login-title">
+        <div class="jcnp-login-logo">JCNP</div>
+        <h1 id="jcnp-login-title">Welcome back</h1>
+        <p class="jcnp-login-subtitle">Sign in to your JCNP student or parent portal</p>
+
+        <form class="jcnp-login-form" id="jcnp-login-form" novalidate>
+            <div class="jcnp-field">
+                <label for="jcnp-email">Email address</label>
+                <input type="email" id="jcnp-email" class="form-control" autocomplete="username" placeholder="Enter your email address" required>
+            </div>
+
+            <div class="jcnp-field">
+                <div class="jcnp-password-label"><label for="jcnp-password">Password</label><a href="/login#forgot">Forgot password?</a></div>
+                <div class="jcnp-password-wrapper">
+                    <input type="password" id="jcnp-password" class="form-control" autocomplete="current-password" placeholder="Enter your password" required>
+                    <button type="button" id="jcnp-show-password" class="jcnp-show-password">Show</button>
+                </div>
+            </div>
+
+            <button type="submit" id="jcnp-login-button">Sign in</button>
+            <div id="jcnp-login-message" class="jcnp-login-message" role="status" aria-live="polite"></div>
+        </form>
+
+        <div class="jcnp-register">New to JCNP?<a href="/parent-registration">Register as Parent</a></div>
+        <div class="jcnp-login-footer">Jain Career Navigation Programme <span>·</span> Student &amp; Parent Portal</div>
+    </section>
+</main>
+{% endblock %}

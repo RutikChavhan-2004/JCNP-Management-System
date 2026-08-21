@@ -1,0 +1,149 @@
+.jcnp-mi-assessment {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 30px 20px;
+}
+
+.mi-header {
+    display: flex;
+    justify-content: space-between;
+    gap: 30px;
+    margin-bottom: 30px;
+}
+
+.mi-header h2 {
+    margin-top: 0;
+}
+
+.mi-progress-wrapper {
+    width: 260px;
+}
+
+.mi-progress-text {
+    text-align: right;
+    margin-bottom: 8px;
+    font-size: 13px;
+}
+
+.mi-domain-badge {
+    display: inline-block;
+    padding: 7px 14px;
+    border-radius: 20px;
+    background: var(--subtle-fg);
+    margin-bottom: 20px;
+    font-weight: 600;
+}
+
+.mi-question-card {
+    padding: 35px;
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    background: var(--card-bg);
+    box-shadow: var(--card-shadow);
+}
+
+.mi-question-number {
+    font-size: 13px;
+    color: var(--text-muted);
+    margin-bottom: 15px;
+}
+
+.mi-question-card h3 {
+    line-height: 1.5;
+    margin-bottom: 15px;
+}
+
+#mi-options {
+    margin-top: 30px;
+}
+
+.mi-option {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    text-align: left;
+    padding: 16px;
+    margin-bottom: 12px;
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    background: var(--card-bg);
+    cursor: pointer;
+    transition: 0.15s;
+}
+
+.mi-option:hover {
+    border-color: var(--primary);
+}
+
+.mi-option.selected {
+    border-color: var(--primary);
+    background: var(--control-bg);
+}
+
+.mi-option-number {
+    width: 32px;
+    height: 32px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    border: 1px solid var(--border-color);
+    font-weight: 600;
+}
+
+.mi-navigation {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 25px;
+}
+
+.mi-result-card {
+    padding: 40px;
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    background: var(--card-bg);
+}
+
+.mi-result-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+    margin-top: 30px;
+}
+
+.mi-result-item {
+    padding: 25px;
+    border: 1px solid var(--border-color);
+    border-radius: 10px;
+}
+
+.mi-result-item span {
+    display: block;
+    color: var(--text-muted);
+    margin-bottom: 8px;
+}
+
+.mi-result-item strong {
+    font-size: 20px;
+}
+
+@media (max-width: 700px) {
+
+    .mi-header {
+        display: block;
+    }
+
+    .mi-progress-wrapper {
+        width: 100%;
+        margin-top: 20px;
+    }
+
+    .mi-question-card {
+        padding: 22px;
+    }
+
+    .mi-result-grid {
+        grid-template-columns: 1fr;
+    }
+}

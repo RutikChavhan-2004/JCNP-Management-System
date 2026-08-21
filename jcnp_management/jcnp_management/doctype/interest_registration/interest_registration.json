@@ -1,0 +1,177 @@
+{
+ "actions": [],
+ "allow_rename": 1,
+ "autoname": "naming_series:naming_series",
+ "creation": "2026-08-17 17:01:38.427220",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "student_section",
+  "first_name",
+  "last_name",
+  "email_id",
+  "class",
+  "city",
+  "mobile_no",
+  "parent1_section",
+  "parent_first_name",
+  "parent_last_name",
+  "parent_email_id",
+  "parent_mobile_no",
+  "section_break_yqll",
+  "status",
+  "naming_series",
+  "consent_token"
+ ],
+ "fields": [
+  {
+   "fieldname": "student_section",
+   "fieldtype": "Section Break",
+   "label": "Student"
+  },
+  {
+   "fieldname": "first_name",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "First Name",
+   "reqd": 1
+  },
+  {
+   "fieldname": "last_name",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Last Name",
+   "reqd": 1
+  },
+  {
+   "fieldname": "email_id",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Email ID",
+   "reqd": 1
+  },
+  {
+   "fieldname": "class",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Class",
+   "reqd": 1
+  },
+  {
+   "fieldname": "city",
+   "fieldtype": "Data",
+   "label": "City",
+   "reqd": 1
+  },
+  {
+   "fieldname": "mobile_no",
+   "fieldtype": "Data",
+   "label": "Mobile No",
+   "reqd": 1
+  },
+  {
+   "fieldname": "parent1_section",
+   "fieldtype": "Section Break",
+   "label": "Parent"
+  },
+  {
+   "fieldname": "parent_first_name",
+   "fieldtype": "Data",
+   "label": "Parent First Name",
+   "reqd": 1
+  },
+  {
+   "fieldname": "parent_last_name",
+   "fieldtype": "Data",
+   "label": "Parent Last Name",
+   "reqd": 1
+  },
+  {
+   "fieldname": "parent_email_id",
+   "fieldtype": "Data",
+   "label": "Parent Email ID",
+   "options": "Email",
+   "reqd": 1
+  },
+  {
+   "fieldname": "parent_mobile_no",
+   "fieldtype": "Data",
+   "label": "Parent Mobile No",
+   "reqd": 1
+  },
+  {
+   "fieldname": "section_break_yqll",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "label": "Status",
+   "options": "Pending Consent\nConsent Sent\nConsent Received\nRejected\nCompleted",
+   "reqd": 1
+  },
+  {
+   "fieldname": "naming_series",
+   "fieldtype": "Select",
+   "label": "Naming Series",
+   "options": "Interest Registration-.#####"
+  },
+  {
+   "fieldname": "consent_token",
+   "fieldtype": "Data",
+   "hidden": 1,
+   "label": "Consent Token",
+   "read_only": 1
+  }
+ ],
+ "grid_page_length": 50,
+ "index_web_pages_for_search": 1,
+ "links": [],
+ "modified": "2026-08-18 16:00:46.914259",
+ "modified_by": "Administrator",
+ "module": "JCNP Management",
+ "name": "Interest Registration",
+ "naming_rule": "By \"Naming Series\" field",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "JCNP Admin",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "JCNP Student",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "row_format": "Dynamic",
+ "rows_threshold_for_grid_search": 20,
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": []
+}

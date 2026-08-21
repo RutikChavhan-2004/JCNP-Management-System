@@ -1,0 +1,405 @@
+/* =========================================================
+   JCNP LOGIN PAGE
+   ========================================================= */
+
+body:has(.jcnp-login-page) {
+    margin: 0;
+    background: #f4f6fb !important;
+}
+
+body:has(.jcnp-login-page) .navbar,
+body:has(.jcnp-login-page) .web-footer {
+    display: none !important;
+}
+
+body:has(.jcnp-login-page) .container,
+body:has(.jcnp-login-page) .page_content,
+body:has(.jcnp-login-page) .page-content {
+    width: 100% !important;
+    max-width: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+}
+
+.jcnp-login-page {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 40px 20px;
+    background: radial-gradient(circle at 50% 0%, #eef2ff 0%, #f7f8fc 45%, #f7f8fc 100%);
+}
+
+
+/* =========================================================
+   LOGIN CARD
+   ========================================================= */
+
+.jcnp-login-card {
+    width: 100%;
+    max-width: 430px;
+    background: #ffffff;
+    border: 1px solid #e5e7eb;
+    border-radius: 16px;
+    padding: 40px;
+    box-shadow: 0 10px 35px rgba(0, 0, 0, 0.08);
+}
+
+
+/* =========================================================
+   LOGO
+   ========================================================= */
+
+.jcnp-login-logo {
+    width: 58px;
+    height: 58px;
+    margin: 0 auto 20px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 14px;
+
+    background: #2563eb;
+    color: #ffffff;
+
+    font-size: 18px;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+
+/* =========================================================
+   TITLE
+   ========================================================= */
+
+.jcnp-login-card h1 {
+    margin: 0;
+
+    text-align: center;
+
+    font-size: 30px;
+    line-height: 1.2;
+    font-weight: 700;
+
+    color: #111827;
+}
+
+
+.jcnp-login-subtitle {
+    margin: 10px 0 30px;
+
+    text-align: center;
+
+    font-size: 14px;
+    line-height: 1.5;
+
+    color: #6b7280;
+}
+
+
+/* =========================================================
+   FORM
+   ========================================================= */
+
+.jcnp-login-form {
+    width: 100%;
+}
+
+
+.jcnp-field {
+    margin-bottom: 20px;
+}
+
+
+.jcnp-field label {
+    display: block;
+
+    margin-bottom: 8px;
+
+    font-size: 14px;
+    font-weight: 600;
+
+    color: #374151;
+}
+
+
+.jcnp-field .form-control {
+    width: 100%;
+    height: 48px;
+
+    padding: 0 14px;
+
+    border: 1px solid #d1d5db;
+    border-radius: 8px;
+
+    background: #ffffff;
+
+    font-size: 14px;
+
+    box-shadow: none;
+}
+
+
+.jcnp-field .form-control:focus {
+    border-color: #2563eb;
+
+    box-shadow:
+        0 0 0 3px rgba(37, 99, 235, 0.12);
+}
+
+
+/* =========================================================
+   PASSWORD
+   ========================================================= */
+
+.jcnp-password-wrapper {
+    position: relative;
+}
+
+
+.jcnp-password-wrapper .form-control {
+    padding-right: 65px;
+}
+
+
+.jcnp-show-password {
+    position: absolute;
+
+    right: 12px;
+    top: 50%;
+
+    transform: translateY(-50%);
+
+    border: none;
+    background: transparent;
+
+    color: #2563eb;
+
+    font-size: 13px;
+    font-weight: 600;
+
+    cursor: pointer;
+
+    padding: 4px 6px;
+}
+
+
+.jcnp-show-password:hover {
+    color: #1d4ed8;
+}
+
+
+/* =========================================================
+   LOGIN BUTTON
+   ========================================================= */
+
+#jcnp-login-button {
+    width: 100%;
+    height: 48px;
+
+    margin-top: 5px;
+
+    border: none;
+    border-radius: 8px;
+
+    background: #2563eb;
+
+    color: #ffffff;
+
+    font-size: 15px;
+    font-weight: 600;
+
+    transition:
+        background 0.2s ease,
+        transform 0.1s ease;
+}
+
+
+#jcnp-login-button:hover {
+    background: #1d4ed8;
+}
+
+
+#jcnp-login-button:active {
+    transform: translateY(1px);
+}
+
+
+#jcnp-login-button:disabled {
+    opacity: 0.65;
+    cursor: not-allowed;
+}
+
+
+/* =========================================================
+   LOGIN MESSAGE
+   ========================================================= */
+
+.jcnp-login-message {
+    margin-top: 15px;
+
+    text-align: center;
+
+    font-size: 13px;
+}
+
+.jcnp-login-message.error {
+    color: #b42318;
+}
+
+.jcnp-login-message.success {
+    color: #15803d;
+}
+
+.jcnp-password-label {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 8px;
+}
+
+.jcnp-password-label label {
+    margin: 0;
+}
+
+.jcnp-password-label a {
+    color: #2563eb;
+    font-size: 12px;
+    text-decoration: none;
+}
+
+.jcnp-login-footer {
+    margin: 25px -40px -40px;
+    padding: 18px 20px;
+    border-top: 1px solid #eef0f3;
+    color: #9aa3b2;
+    text-align: center;
+    font-size: 10px;
+}
+
+
+/* =========================================================
+   REGISTER
+   ========================================================= */
+
+.jcnp-register {
+    margin-top: 28px;
+
+    padding-top: 24px;
+
+    border-top: 1px solid #e5e7eb;
+
+    text-align: center;
+
+    font-size: 14px;
+
+    color: #6b7280;
+}
+
+
+.jcnp-register a {
+    margin-left: 4px;
+
+    color: #2563eb;
+
+    font-weight: 600;
+
+    text-decoration: none;
+}
+
+
+.jcnp-register a:hover {
+    text-decoration: underline;
+}
+
+
+/* =========================================================
+   DESK PAGE CLEANUP
+   ========================================================= */
+
+[data-page-route="jcnp-login"] .layout-main-section {
+    padding: 0 !important;
+}
+
+
+[data-page-route="jcnp-login"] .page-head {
+    display: none;
+}
+
+
+/* =========================================================
+   MOBILE
+   ========================================================= */
+
+@media (max-width: 600px) {
+
+    .jcnp-login-page {
+        min-height: calc(100vh - 60px);
+        padding: 25px 15px;
+    }
+
+
+    .jcnp-login-card {
+        padding: 30px 22px;
+        border-radius: 14px;
+    }
+
+
+    .jcnp-login-card h1 {
+        font-size: 26px;
+    }
+
+    .jcnp-login-footer {
+        margin: 24px -22px -30px;
+    }
+
+}
+
+/* =========================================================
+   JCNP LOGIN - HIDE DESK SIDEBAR
+   ========================================================= */
+
+[data-page-route="jcnp-login"] .layout-side-section {
+    display: none !important;
+}
+
+[data-page-route="jcnp-login"] .layout-main-section-wrapper {
+    width: 100% !important;
+    margin-left: 0 !important;
+}
+
+[data-page-route="jcnp-login"] .layout-main-section {
+    width: 100% !important;
+    margin-left: 0 !important;
+}
+
+[data-page-route="jcnp-login"] .page-head {
+    display: none !important;
+}
+
+/* =========================================================
+   JCNP LOGIN - HIDE DESK SIDEBAR
+   ========================================================= */
+
+body[data-route="jcnp-login"] .layout-side-section,
+body[data-route="jcnp-login"] .desk-sidebar,
+body[data-route="jcnp-login"] .sidebar-items {
+    display: none !important;
+}
+
+body[data-route="jcnp-login"] .layout-main-section-wrapper {
+    margin-left: 0 !important;
+    width: 100% !important;
+}
+
+body[data-route="jcnp-login"] .layout-main-section {
+    width: 100% !important;
+    margin-left: 0 !important;
+}
+
+/* Hide Desk navbar/header for standalone JCNP login */
+body[data-route="jcnp-login"] .navbar {
+    display: none !important;
+}

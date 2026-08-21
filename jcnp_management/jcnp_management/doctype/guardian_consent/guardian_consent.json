@@ -1,0 +1,229 @@
+{
+ "actions": [],
+ "allow_rename": 1,
+ "autoname": "naming_series:naming_series",
+ "creation": "2026-08-14 14:30:20.788864",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "student",
+  "consent_version",
+  "parent_profile",
+  "consent_text_snapshot",
+  "amended_from",
+  "consented_on",
+  "consent_ip",
+  "consent_user_agent",
+  "assessment_participation",
+  "report_generation",
+  "share_report_with_navigator",
+  "contact_by_navigator",
+  "anonymised_programme_statistics",
+  "withdrawn_on",
+  "withdrawal_reason",
+  "consent_status",
+  "naming_series",
+  "interest_registration",
+  "consent_date",
+  "consent_token",
+  "token_expires_on",
+  "token_used"
+ ],
+ "fields": [
+  {
+   "fieldname": "amended_from",
+   "fieldtype": "Link",
+   "label": "Amended From",
+   "no_copy": 1,
+   "options": "Guardian Consent",
+   "print_hide": 1,
+   "read_only": 1,
+   "search_index": 1
+  },
+  {
+   "fieldname": "student",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Student",
+   "options": "Student"
+  },
+  {
+   "fieldname": "consent_version",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Consent Version",
+   "reqd": 1
+  },
+  {
+   "fieldname": "consent_text_snapshot",
+   "fieldtype": "Long Text",
+   "label": "Consent Text Snapshot",
+   "read_only": 1
+  },
+  {
+   "fieldname": "consented_on",
+   "fieldtype": "Datetime",
+   "label": "Consented On"
+  },
+  {
+   "fieldname": "consent_ip",
+   "fieldtype": "Data",
+   "label": "Consent IP"
+  },
+  {
+   "fieldname": "consent_user_agent",
+   "fieldtype": "Small Text",
+   "label": "Consent User Agent"
+  },
+  {
+   "default": "0",
+   "fieldname": "assessment_participation",
+   "fieldtype": "Check",
+   "label": "Assessment Participation"
+  },
+  {
+   "default": "0",
+   "fieldname": "report_generation",
+   "fieldtype": "Check",
+   "label": "Report Generation"
+  },
+  {
+   "default": "0",
+   "fieldname": "share_report_with_navigator",
+   "fieldtype": "Check",
+   "label": "Share Report with Navigator"
+  },
+  {
+   "default": "0",
+   "fieldname": "contact_by_navigator",
+   "fieldtype": "Check",
+   "label": "Contact by Navigator"
+  },
+  {
+   "default": "0",
+   "fieldname": "anonymised_programme_statistics",
+   "fieldtype": "Check",
+   "label": "Anonymised Programme Statistics"
+  },
+  {
+   "fieldname": "withdrawn_on",
+   "fieldtype": "Datetime",
+   "label": "Withdrawn On"
+  },
+  {
+   "fieldname": "withdrawal_reason",
+   "fieldtype": "Small Text",
+   "label": "Withdrawal Reason"
+  },
+  {
+   "fieldname": "naming_series",
+   "fieldtype": "Select",
+   "label": "Naming Series",
+   "options": "GuardianConsent-.#####"
+  },
+  {
+   "fieldname": "consent_status",
+   "fieldtype": "Select",
+   "label": "Consent Status",
+   "options": "Pending\nApproved\nRejected\nWithdrawn",
+   "reqd": 1
+  },
+  {
+   "allow_on_submit": 1,
+   "fieldname": "consent_date",
+   "fieldtype": "Datetime",
+   "label": "Consent Date",
+   "read_only": 1
+  },
+  {
+   "fieldname": "parent_profile",
+   "fieldtype": "Link",
+   "label": "Parent Profile",
+   "options": "Parent Profile"
+  },
+  {
+   "fieldname": "interest_registration",
+   "fieldtype": "Link",
+   "label": "Interest Registration",
+   "options": "Interest Registration",
+   "reqd": 1
+  },
+  {
+   "fieldname": "consent_token",
+   "fieldtype": "Data",
+   "hidden": 1,
+   "in_list_view": 1,
+   "label": "Consent Token",
+   "read_only": 1,
+   "unique": 1
+  },
+  {
+   "fieldname": "token_expires_on",
+   "fieldtype": "Date",
+   "hidden": 1,
+   "in_list_view": 1,
+   "label": "Token Expires On",
+   "read_only": 1
+  },
+  {
+   "default": "0",
+   "fieldname": "token_used",
+   "fieldtype": "Check",
+   "hidden": 1,
+   "in_list_view": 1,
+   "label": "Token Used",
+   "read_only": 1
+  }
+ ],
+ "grid_page_length": 50,
+ "index_web_pages_for_search": 1,
+ "is_submittable": 1,
+ "links": [],
+ "modified": "2026-08-18 16:15:47.973638",
+ "modified_by": "Administrator",
+ "module": "JCNP Management",
+ "name": "Guardian Consent",
+ "naming_rule": "By \"Naming Series\" field",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "cancel": 1,
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "submit": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "JCNP Admin",
+   "share": 1
+  },
+  {
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "JCNP Parent",
+   "share": 1
+  }
+ ],
+ "row_format": "Dynamic",
+ "rows_threshold_for_grid_search": 20,
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": [],
+ "track_changes": 1
+}

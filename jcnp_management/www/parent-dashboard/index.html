@@ -1,0 +1,13 @@
+{% extends "templates/web.html" %}
+
+{% block page_content %}
+<link rel="stylesheet" href="/assets/jcnp_management/css/parent_dashboard.css">
+
+<div id="parent-dashboard-page">
+    {% include "jcnp_management/page/parent_dashboard/parent_dashboard.html" %}
+</div>
+
+<script>
+{% include "jcnp_management/page/parent_dashboard/parent_dashboard.js" %}
+</script>
+{% endblock %}

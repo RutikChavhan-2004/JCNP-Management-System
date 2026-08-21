@@ -1,0 +1,22 @@
+{
+    "doctype": "Page",
+    "name": "jcnp-login",
+    "page_name": "jcnp-login",
+    "title": "JCNP Portal Login",
+    "module": "JCNP Management",
+    "standard": "Yes",
+    "roles": [
+        {
+            "role": "All"
+        },
+        {
+            "role": "Guest"
+        },
+        {
+            "role": "JCNP Student"
+        },
+        {
+            "role": "JCNP Parent"
+        }
+    ]
+}

@@ -1,0 +1,174 @@
+{
+ "actions": [],
+ "allow_rename": 1,
+ "creation": "2026-08-14 21:18:53.094834",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "basic_information_section",
+  "student",
+  "mi_assessment",
+  "riasec_assessment",
+  "report_status",
+  "generated_on",
+  "section_break_ffof",
+  "holland_code",
+  "top_mi_domain",
+  "second_mi_domain",
+  "third_mi_domain",
+  "profile_summary",
+  "report_file_section",
+  "report_pdf",
+  "report_version"
+ ],
+ "fields": [
+  {
+   "fieldname": "student",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Student",
+   "options": "Student",
+   "reqd": 1
+  },
+  {
+   "fieldname": "basic_information_section",
+   "fieldtype": "Section Break",
+   "label": "Basic Information"
+  },
+  {
+   "fieldname": "mi_assessment",
+   "fieldtype": "Link",
+   "label": "MI Assessment",
+   "options": "MI Assessment"
+  },
+  {
+   "fieldname": "riasec_assessment",
+   "fieldtype": "Link",
+   "label": "RIASEC Assessment",
+   "options": "RIASEC Assessment"
+  },
+  {
+   "fieldname": "report_status",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "label": "Report Status",
+   "options": "Pending\nGenerating\nGenerated\nFailed",
+   "reqd": 1
+  },
+  {
+   "fieldname": "generated_on",
+   "fieldtype": "Datetime",
+   "label": "Generated On"
+  },
+  {
+   "fieldname": "section_break_ffof",
+   "fieldtype": "Section Break",
+   "label": "Career Profile"
+  },
+  {
+   "fieldname": "holland_code",
+   "fieldtype": "Data",
+   "label": "Holland Code"
+  },
+  {
+   "fieldname": "top_mi_domain",
+   "fieldtype": "Data",
+   "label": "Top MI Domain"
+  },
+  {
+   "fieldname": "second_mi_domain",
+   "fieldtype": "Data",
+   "label": "Second MI Domain"
+  },
+  {
+   "fieldname": "third_mi_domain",
+   "fieldtype": "Data",
+   "label": "Third MI Domain"
+  },
+  {
+   "fieldname": "profile_summary",
+   "fieldtype": "Long Text",
+   "label": "Profile Summary"
+  },
+  {
+   "fieldname": "report_file_section",
+   "fieldtype": "Section Break",
+   "label": "Report File"
+  },
+  {
+   "fieldname": "report_pdf",
+   "fieldtype": "Attach",
+   "label": "Report PDF"
+  },
+  {
+   "fieldname": "report_version",
+   "fieldtype": "Data",
+   "label": "Report Version"
+  }
+ ],
+ "grid_page_length": 50,
+ "index_web_pages_for_search": 1,
+ "links": [],
+ "modified": "2026-08-14 21:55:41.644991",
+ "modified_by": "Administrator",
+ "module": "JCNP Management",
+ "name": "Career Report",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "JCNP Admin",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "JCNP Parent",
+   "share": 1
+  },
+  {
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "JCNP Student",
+   "share": 1
+  },
+  {
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "JCNP Navigator",
+   "share": 1
+  }
+ ],
+ "row_format": "Dynamic",
+ "rows_threshold_for_grid_search": 20,
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": []
+}

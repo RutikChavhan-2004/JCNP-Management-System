@@ -1,0 +1,758 @@
+<div class="mi-page">
+
+    <!-- Header -->
+    <div class="mi-header">
+        <div class="mi-brand">
+            <div class="mi-logo">JC</div>
+            <div>
+                <div class="mi-brand-name">JCNP</div>
+                <div class="mi-brand-subtitle">
+                    Jain Career Navigation Programme
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- Main -->
+    <div class="mi-wrapper">
+
+        <!-- Loading -->
+        <div id="mi-loading" class="mi-loading">
+            <div class="mi-spinner"></div>
+            <div>Loading your assessment...</div>
+        </div>
+
+
+        <!-- Error -->
+        <div id="mi-error" class="mi-error"></div>
+
+
+        <!-- Assessment -->
+        <div
+            id="mi-assessment-container"
+            class="mi-assessment-container"
+            style="display:none;"
+        >
+
+            <!-- Intro -->
+            <div class="mi-intro">
+
+                <div class="mi-intro-badge">
+                    MULTIPLE INTELLIGENCE ASSESSMENT
+                </div>
+
+                <h1>
+                    Discover your natural strengths
+                </h1>
+
+                <p>
+                    Answer each question based on what feels
+                    most like you.
+                </p>
+
+            </div>
+
+
+            <!-- Progress -->
+            <div class="mi-progress-section">
+
+                <div class="mi-progress-top">
+
+                    <span id="mi-progress-count">
+                        Question 1 of 80
+                    </span>
+
+                    <span id="mi-progress-percent">
+                        0%
+                    </span>
+
+                </div>
+
+                <div class="mi-progress-track">
+                    <div
+                        id="mi-progress-bar"
+                        class="mi-progress-bar"
+                    ></div>
+                </div>
+
+            </div>
+
+
+            <!-- Question Card -->
+            <div class="mi-question-card">
+
+                <div class="mi-question-meta">
+
+                    <span
+                        id="mi-question-number"
+                        class="mi-question-number"
+                    >
+                        Question 1
+                    </span>
+
+                    <span
+                        id="mi-domain"
+                        class="mi-domain"
+                    >
+                        Bodily Kinesthetic
+                    </span>
+
+                </div>
+
+
+                <h2
+                    id="mi-question"
+                    class="mi-question"
+                >
+                    Loading question...
+                </h2>
+
+
+                <!-- Answers -->
+                <div class="mi-answer-section">
+
+                    <div class="mi-answer-title">
+                        How much do you agree?
+                    </div>
+
+
+                    <div class="mi-options">
+
+                        <button
+                            type="button"
+                            class="mi-option"
+                            data-score="1"
+                        >
+                            <span class="mi-score">1</span>
+
+                            <span class="mi-option-text">
+                                <strong>Strongly Disagree</strong>
+                                <small>Not like me at all</small>
+                            </span>
+                        </button>
+
+
+                        <button
+                            type="button"
+                            class="mi-option"
+                            data-score="2"
+                        >
+                            <span class="mi-score">2</span>
+
+                            <span class="mi-option-text">
+                                <strong>Disagree</strong>
+                                <small>Usually not like me</small>
+                            </span>
+                        </button>
+
+
+                        <button
+                            type="button"
+                            class="mi-option"
+                            data-score="3"
+                        >
+                            <span class="mi-score">3</span>
+
+                            <span class="mi-option-text">
+                                <strong>Agree</strong>
+                                <small>Usually like me</small>
+                            </span>
+                        </button>
+
+
+                        <button
+                            type="button"
+                            class="mi-option"
+                            data-score="4"
+                        >
+                            <span class="mi-score">4</span>
+
+                            <span class="mi-option-text">
+                                <strong>Strongly Agree</strong>
+                                <small>Very much like me</small>
+                            </span>
+                        </button>
+
+                    </div>
+
+                </div>
+
+
+                <!-- Navigation -->
+                <div class="mi-navigation">
+
+                    <button
+                        type="button"
+                        id="mi-prev"
+                        class="mi-btn mi-btn-secondary"
+                        disabled
+                    >
+                        ← Previous
+                    </button>
+
+
+                    <button
+                        type="button"
+                        id="mi-next"
+                        class="mi-btn mi-btn-primary"
+                    >
+                        Next →
+                    </button>
+
+
+                    <button
+                        type="button"
+                        id="mi-submit"
+                        class="mi-btn mi-btn-submit"
+                        style="display:none;"
+                    >
+                        Submit Assessment
+                    </button>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- Result -->
+        <div
+            id="mi-result"
+            class="mi-result"
+            style="display:none;"
+        >
+
+            <div class="mi-result-icon">
+                ✓
+            </div>
+
+            <div class="mi-result-badge">
+                ASSESSMENT COMPLETED
+            </div>
+
+            <h1>
+                Great job!
+            </h1>
+
+            <p>
+                Your Multiple Intelligence Assessment
+                has been completed successfully.
+            </p>
+
+
+            <div class="mi-result-grid">
+
+                <div class="mi-result-card">
+                    <span>Total Score</span>
+                    <strong id="mi-result-score">-</strong>
+                </div>
+
+                <div class="mi-result-card">
+                    <span>Percentage</span>
+                    <strong id="mi-result-percentage">-</strong>
+                </div>
+
+                <div class="mi-result-card">
+                    <span>Top Intelligence</span>
+                    <strong id="mi-result-domain">-</strong>
+                </div>
+
+                <div class="mi-result-card">
+                    <span>Profile</span>
+                    <strong id="mi-result-band">-</strong>
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<style>
+
+* {
+    box-sizing: border-box;
+}
+
+.mi-page {
+    min-height: 100vh;
+    background: #f7f8fc;
+    color: #172033;
+    font-family:
+        Inter,
+        -apple-system,
+        BlinkMacSystemFont,
+        "Segoe UI",
+        sans-serif;
+}
+
+
+/* HEADER */
+
+.mi-header {
+    height: 72px;
+    background: #ffffff;
+    border-bottom: 1px solid #e8eaf0;
+    display: flex;
+    align-items: center;
+    padding: 0 32px;
+}
+
+.mi-brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.mi-logo {
+    width: 40px;
+    height: 40px;
+    border-radius: 10px;
+    background: #1f3c88;
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 15px;
+}
+
+.mi-brand-name {
+    font-size: 17px;
+    font-weight: 700;
+}
+
+.mi-brand-subtitle {
+    font-size: 11px;
+    color: #7a8294;
+    margin-top: 2px;
+}
+
+
+/* WRAPPER */
+
+.mi-wrapper {
+    width: min(900px, calc(100% - 32px));
+    margin: 42px auto 70px;
+}
+
+
+/* INTRO */
+
+.mi-intro {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.mi-intro-badge {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.2px;
+    color: #3156a3;
+    background: #edf2ff;
+    padding: 7px 12px;
+    border-radius: 20px;
+    margin-bottom: 13px;
+}
+
+.mi-intro h1 {
+    margin: 0;
+    font-size: 31px;
+    font-weight: 750;
+    color: #18243b;
+}
+
+.mi-intro p {
+    margin: 9px 0 0;
+    color: #737c90;
+    font-size: 15px;
+}
+
+
+/* PROGRESS */
+
+.mi-progress-section {
+    background: #ffffff;
+    padding: 18px 20px;
+    border-radius: 14px;
+    border: 1px solid #e6e9f0;
+    margin-bottom: 18px;
+}
+
+.mi-progress-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 13px;
+    font-weight: 600;
+    color: #586176;
+    margin-bottom: 10px;
+}
+
+#mi-progress-percent {
+    color: #3156a3;
+}
+
+.mi-progress-track {
+    height: 8px;
+    background: #edf0f5;
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+.mi-progress-bar {
+    height: 100%;
+    width: 0%;
+    background: #3156a3;
+    border-radius: 20px;
+    transition: width 0.3s ease;
+}
+
+
+/* QUESTION CARD */
+
+.mi-question-card {
+    background: #ffffff;
+    border: 1px solid #e5e8ef;
+    border-radius: 18px;
+    padding: 36px;
+    box-shadow: 0 8px 30px rgba(25, 35, 55, 0.05);
+}
+
+.mi-question-meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 22px;
+}
+
+.mi-question-number {
+    font-size: 13px;
+    font-weight: 700;
+    color: #687188;
+}
+
+.mi-domain {
+    font-size: 12px;
+    font-weight: 700;
+    color: #3156a3;
+    background: #edf2ff;
+    padding: 7px 12px;
+    border-radius: 20px;
+}
+
+.mi-question {
+    font-size: 25px;
+    line-height: 1.45;
+    font-weight: 650;
+    color: #18243b;
+    margin: 0 0 32px;
+}
+
+
+/* ANSWERS */
+
+.mi-answer-section {
+    border-top: 1px solid #edf0f4;
+    padding-top: 25px;
+}
+
+.mi-answer-title {
+    font-size: 13px;
+    font-weight: 700;
+    color: #5f687b;
+    margin-bottom: 14px;
+}
+
+.mi-options {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+}
+
+.mi-option {
+    width: 100%;
+    min-height: 82px;
+    background: #ffffff;
+    border: 2px solid #e3e7ef;
+    border-radius: 13px;
+    padding: 14px 16px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    text-align: left;
+    cursor: pointer;
+    transition:
+        border-color 0.18s ease,
+        background 0.18s ease,
+        transform 0.18s ease,
+        box-shadow 0.18s ease;
+}
+
+.mi-option:hover {
+    border-color: #8da3d2;
+    background: #f8faff;
+    transform: translateY(-1px);
+}
+
+.mi-option.selected {
+    border-color: #3156a3;
+    background: #eef3ff;
+    box-shadow: 0 4px 15px rgba(49, 86, 163, 0.12);
+}
+
+.mi-score {
+    width: 42px;
+    height: 42px;
+    min-width: 42px;
+    border-radius: 50%;
+    background: #f0f2f6;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 15px;
+    font-weight: 750;
+    color: #3f485b;
+}
+
+.mi-option.selected .mi-score {
+    background: #3156a3;
+    color: #ffffff;
+}
+
+.mi-option-text {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.mi-option-text strong {
+    font-size: 14px;
+    color: #263149;
+}
+
+.mi-option-text small {
+    font-size: 12px;
+    color: #858da0;
+}
+
+
+/* NAVIGATION */
+
+.mi-navigation {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 32px;
+    padding-top: 25px;
+    border-top: 1px solid #edf0f4;
+}
+
+.mi-btn {
+    border: none;
+    border-radius: 10px;
+    padding: 12px 22px;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.18s ease;
+}
+
+.mi-btn:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+}
+
+.mi-btn-secondary {
+    background: #f0f2f6;
+    color: #475168;
+}
+
+.mi-btn-secondary:hover:not(:disabled) {
+    background: #e7eaf0;
+}
+
+.mi-btn-primary,
+.mi-btn-submit {
+    background: #3156a3;
+    color: #ffffff;
+}
+
+.mi-btn-primary:hover,
+.mi-btn-submit:hover {
+    background: #27488c;
+    transform: translateY(-1px);
+}
+
+.mi-btn-submit {
+    padding-left: 26px;
+    padding-right: 26px;
+}
+
+
+/* LOADING */
+
+.mi-loading {
+    text-align: center;
+    padding: 80px 20px;
+    color: #737c90;
+    font-size: 14px;
+}
+
+.mi-spinner {
+    width: 34px;
+    height: 34px;
+    border: 3px solid #e5e9f1;
+    border-top-color: #3156a3;
+    border-radius: 50%;
+    animation: mi-spin 0.8s linear infinite;
+    margin: 0 auto 14px;
+}
+
+@keyframes mi-spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+
+/* ERROR */
+
+.mi-error {
+    display: none;
+    background: #fff0f0;
+    border: 1px solid #f2caca;
+    color: #b42323;
+    padding: 15px 18px;
+    border-radius: 10px;
+    margin-bottom: 20px;
+    font-size: 13px;
+}
+
+
+/* RESULT */
+
+.mi-result {
+    background: #ffffff;
+    border: 1px solid #e5e8ef;
+    border-radius: 18px;
+    padding: 50px 35px;
+    text-align: center;
+    box-shadow: 0 8px 30px rgba(25, 35, 55, 0.05);
+}
+
+.mi-result-icon {
+    width: 64px;
+    height: 64px;
+    border-radius: 50%;
+    background: #eaf7ef;
+    color: #21874a;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 18px;
+    font-size: 28px;
+    font-weight: 700;
+}
+
+.mi-result-badge {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    color: #21874a;
+    background: #eaf7ef;
+    padding: 7px 12px;
+    border-radius: 20px;
+}
+
+.mi-result h1 {
+    font-size: 30px;
+    margin: 15px 0 8px;
+}
+
+.mi-result p {
+    color: #737c90;
+    margin-bottom: 30px;
+}
+
+.mi-result-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+}
+
+.mi-result-card {
+    border: 1px solid #e5e8ef;
+    border-radius: 12px;
+    padding: 18px;
+    text-align: left;
+}
+
+.mi-result-card span {
+    display: block;
+    color: #7b8497;
+    font-size: 12px;
+    margin-bottom: 7px;
+}
+
+.mi-result-card strong {
+    font-size: 17px;
+    color: #202b42;
+}
+
+
+/* MOBILE */
+
+@media (max-width: 700px) {
+
+    .mi-header {
+        padding: 0 18px;
+    }
+
+    .mi-wrapper {
+        width: calc(100% - 20px);
+        margin-top: 25px;
+    }
+
+    .mi-intro h1 {
+        font-size: 25px;
+    }
+
+    .mi-question-card {
+        padding: 23px 18px;
+        border-radius: 14px;
+    }
+
+    .mi-question {
+        font-size: 21px;
+    }
+
+    .mi-options {
+        grid-template-columns: 1fr;
+    }
+
+    .mi-option {
+        min-height: 72px;
+    }
+
+    .mi-navigation {
+        gap: 10px;
+    }
+
+    .mi-btn {
+        padding: 11px 15px;
+    }
+
+    .mi-result-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+</style>
