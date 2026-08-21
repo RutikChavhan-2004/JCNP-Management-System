@@ -5,6 +5,13 @@ __pycache__/
 *.pyc
 *.py~
 
+# Local backup copies
+*.backup*
+*.bak*
+*.before_*
+*.old
+*.company-backup
+
 # Distribution / packaging
 .Python
 develop-eggs/
