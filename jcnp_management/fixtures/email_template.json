@@ -1,0 +1,22 @@
+[
+ {
+  "docstatus": 0,
+  "doctype": "Email Template",
+  "modified": "2026-08-18 15:54:08.465032",
+  "name": "JCNP Parent Consent",
+  "response": "<div class=\"ql-editor read-mode\"><p>&lt;h3&gt;Jain Career Navigation Programme&lt;/h3&gt;</p><p><br></p><p>&lt;p&gt;Dear {{ parent_name }},&lt;/p&gt;</p><p><br></p><p>&lt;p&gt;</p><p>{{ student_name }} has expressed interest in the</p><p>Jain Career Navigation Programme.</p><p>&lt;/p&gt;</p><p><br></p><p>&lt;p&gt;</p><p>Please confirm that you are the parent/guardian and provide your consent</p><p>to proceed with the programme.</p><p>&lt;/p&gt;</p><p><br></p><p>&lt;p&gt;</p><p>Please review the information and complete the consent process using the</p><p>secure link below.</p><p>&lt;/p&gt;</p><p><br></p><p>&lt;p&gt;</p><p>&lt;a href=\"{{ consent_link }}\"</p><p>style=\"display:inline-block;</p><p>padding:12px 22px;</p><p>background:#1f4b99;</p><p>color:#ffffff;</p><p>text-decoration:none;</p><p>border-radius:6px;\"&gt;</p><p>REVIEW &amp;amp; GIVE CONSENT</p><p>&lt;/a&gt;</p><p>&lt;/p&gt;</p><p><br></p><p>&lt;p&gt;</p><p>This secure one-time link will expire after 48 hours.</p><p>&lt;/p&gt;</p><p><br></p><p>&lt;p&gt;</p><p>Your consent is required to create the Student and Parent portal accounts.</p><p>&lt;/p&gt;</p><p><br></p><p>&lt;p&gt;</p><p>Regards,&lt;br&gt;</p><p>&lt;strong&gt;Jain Career Navigation Programme&lt;/strong&gt;</p><p>&lt;/p&gt;</p></div>",
+  "response_html": "\n    <div style=\"max-width:620px;margin:0 auto;padding:28px;border:1px solid #e4e6e8;border-radius:10px;font-family:Arial,sans-serif;color:#171717;line-height:1.6;\">\n        <div style=\"font-size:20px;font-weight:700;color:#1e1b4b;\">Jain Career Navigation Programme</div>\n        <p>Dear {{ parent_name }},</p>\n        <p><strong>{{ student_name }}</strong> has expressed interest in the Jain Career Navigation Programme.</p>\n        <p>Please confirm that you are the parent or guardian and provide consent to continue with the programme.</p>\n        <p style=\"margin:26px 0;\">\n            <a href=\"{{ consent_link }}\" style=\"display:inline-block;padding:12px 20px;background:#1e1b4b;color:#ffffff;text-decoration:none;border-radius:6px;font-weight:700;\">Review &amp; Give Consent</a>\n        </p>\n        <p style=\"font-size:13px;color:#6e7276;\">This secure one-time link will expire after 48 hours. Student and Parent portal accounts will be prepared after consent is approved.</p>\n        <p>Regards,<br><strong>Jain Career Navigation Programme</strong></p>\n    </div>\n    ",
+  "subject": "JCNP Parent Consent Required",
+  "use_html": 1
+ },
+ {
+  "docstatus": 0,
+  "doctype": "Email Template",
+  "modified": "2026-08-18 14:57:49.988876",
+  "name": "JCNP Portal Login Credentials",
+  "response": "<div class=\"ql-editor read-mode\"><p>Dear {{ first_name }},</p><p><br></p><p>Your JCNP portal account has been successfully created.</p><p><br></p><p>Account Type: {{ account_type }}</p><p>Email: {{ email }}</p><p>Temporary Password: {{ password }}</p><p><br></p><p>Login here:</p><p>{{ portal_url }}</p><p><br></p><p>Regards,</p><p>Jain Career Navigation Programme</p></div>",
+  "response_html": null,
+  "subject": "CNP Portal Login Information",
+  "use_html": 0
+ }
+]
