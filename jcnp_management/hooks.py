@@ -7,6 +7,22 @@ app_license = "mit"
 
 after_migrate = "jcnp_management.api.configure_jcnp_registration_flow"
 
+fixtures = [
+    {
+        "dt": "Email Template",
+        "filters": [
+            [
+                "name",
+                "in",
+                [
+                    "JCNP Parent Consent",
+                    "JCNP Portal Login Credentials",
+                ],
+            ]
+        ],
+    }
+]
+
 # Apps
 # ------------------
 
