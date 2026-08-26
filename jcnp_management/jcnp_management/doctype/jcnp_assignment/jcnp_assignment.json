@@ -1,10 +1,12 @@
 {
  "actions": [],
  "allow_rename": 1,
+ "autoname": "naming_series:naming_series",
  "creation": "2026-08-19 13:18:31.676772",
  "doctype": "DocType",
  "engine": "InnoDB",
  "field_order": [
+  "naming_series",
   "assignment_title",
   "description",
   "assigned_to",
@@ -14,6 +16,12 @@
   "questions"
  ],
  "fields": [
+  {
+   "fieldname": "naming_series",
+   "fieldtype": "Select",
+   "label": "Naming Series",
+   "options": "JCNP-Assignment-.#####"
+  },
   {
    "fieldname": "assignment_title",
    "fieldtype": "Data",
@@ -59,6 +67,7 @@
  "modified_by": "Administrator",
  "module": "JCNP Management",
  "name": "JCNP Assignment",
+ "naming_rule": "By \"Naming Series\" field",
  "owner": "Administrator",
  "permissions": [
   {

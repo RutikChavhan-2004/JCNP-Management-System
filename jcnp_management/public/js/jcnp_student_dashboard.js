@@ -24,6 +24,208 @@
         return [navigator.navigator_name, navigator.navigator_last_name].filter(Boolean).join(" ").trim();
     }
 
+    const careerStreams = {
+        Realistic: {
+            title: "Health, sport & physical wellbeing",
+            paths: ["Physiotherapy", "Sports science", "Occupational therapy", "Nursing & allied health"]
+        },
+        Investigative: {
+            title: "Research & applied sciences",
+            paths: ["Environmental studies", "Life sciences", "Data research", "Engineering"]
+        },
+        Artistic: {
+            title: "Design, media & creative expression",
+            paths: ["Visual design", "Media & content", "Writing & publishing", "UX design"]
+        },
+        Social: {
+            title: "People, communication & social impact",
+            paths: ["Psychology & counselling", "Teaching", "Media & journalism", "Social work"]
+        },
+        Enterprising: {
+            title: "Business, leadership & enterprise",
+            paths: ["Management", "Entrepreneurship", "Sales & marketing", "Event management"]
+        },
+        Conventional: {
+            title: "Finance, systems & organisation",
+            paths: ["Accounting & audit", "Banking & compliance", "Business operations", "Process administration"]
+        }
+    };
+
+    const intelligenceStyles = {
+        Linguistic: "clear communication and word-based learning",
+        "Logical-Mathematical": "structured and analytical problem-solving",
+        Spatial: "visual thinking, diagrams and design",
+        "Bodily-Kinesthetic": "movement and hands-on learning",
+        Musical: "rhythm, sound and musical patterns",
+        Interpersonal: "collaboration and understanding people",
+        Intrapersonal: "self-reflection and independent goal-setting",
+        Naturalistic: "patterns in nature and outdoor environments"
+    };
+
+    function scoreOutOfFour(item) {
+        const score = Number(item && item.score);
+        const value = Number.isFinite(score) ? score : Number(item && item.percentage) / 25;
+        return Number.isFinite(value) ? value.toFixed(2).replace(/0$/, "").replace(/\.0$/, "") : "—";
+    }
+
+    function renderCareerProfile(data) {
+        const student = data.student || {};
+        const profile = data.career_profile || {};
+        const holland = data.holland_code || {};
+        const intelligences = data.intelligences || data.top_intelligences || [];
+        const interests = data.interests || data.top_interests || [];
+        const firstName = String(student.full_name || "Student").trim().split(/\s+/)[0];
+        const navigatorName = fullNavigatorName(data.navigator);
+        const generatedOn = formatDate(profile.generated_on);
+
+        let intro = "A short read of what your two assessments say together.";
+        if (generatedOn) intro += ` Generated ${generatedOn}`;
+        if (navigatorName) intro += " and shared with your navigator.";
+        else if (generatedOn) intro += ".";
+        setText("career-view-intro", intro);
+
+        if (!profile.ready || !intelligences.length || !interests.length) {
+            setText("career-view-summary", "Complete both assessments to generate your career profile.");
+            return;
+        }
+
+        const topMi = intelligences.slice(0, 3);
+        const topRi = interests.slice(0, 3);
+        const topMiText = topMi.slice(0, 2).map(function (item) {
+            return `${item.name} (${scoreOutOfFour(item)})`;
+        }).join(", ");
+        const supporting = topMi[2] ? `${topMi[2].name} (${scoreOutOfFour(topMi[2])})` : "—";
+        const hollandText = `${holland.code || "—"} · ${topRi.map(function (item) { return item.name; }).join(" → ")}`;
+        const naturalStyle = `${intelligenceStyles[topMi[0].name] || topMi[0].name}, comfortable with ${topRi.slice(0, 2).map(function (item) { return item.name.toLowerCase(); }).join(" and ")} activities`;
+        const growthItems = intelligences.slice(-2).concat(interests.slice(-1)).map(function (item) { return item.name; });
+        const summary = profile.description || `${firstName}'s strongest intelligences are ${topMi.map(function (item) { return item.name; }).join(", ")}. The leading career interests are ${topRi.map(function (item) { return item.name; }).join(", ")}.`;
+
+        setText("career-view-summary", summary);
+        setText("career-view-holland", hollandText);
+        setText("career-view-mi", topMiText);
+        setText("career-view-supporting", supporting);
+        setText("career-view-style", naturalStyle.charAt(0).toUpperCase() + naturalStyle.slice(1));
+        setText("career-view-growth", `${Array.from(new Set(growthItems)).join(" and ")} currently show lighter preference`);
+
+        const grid = document.getElementById("career-view-streams");
+        if (!grid) return;
+        grid.replaceChildren();
+        interests.slice(0, 4).forEach(function (interest) {
+            const stream = careerStreams[interest.name];
+            if (!stream) return;
+            const card = document.createElement("article");
+            card.className = "career-stream-card";
+            const title = document.createElement("h4");
+            title.textContent = stream.title;
+            const reason = document.createElement("p");
+            reason.textContent = `${interest.name} is a leading interest (${scoreOutOfFour(interest)}), paired with ${topMi[0].name} (${scoreOutOfFour(topMi[0])}) intelligence.`;
+            const tags = document.createElement("div");
+            tags.className = "career-tags";
+            stream.paths.forEach(function (path) {
+                const tag = document.createElement("span");
+                tag.className = "career-tag";
+                tag.textContent = path;
+                tags.appendChild(tag);
+            });
+            card.append(title, reason, tags);
+            grid.appendChild(card);
+        });
+    }
+
+    const studentViews = new Set(["home", "career-profile", "navigator", "sessions", "account", "help"]);
+
+    function viewFromHash() {
+        const view = window.location.hash.replace(/^#/, "");
+        return studentViews.has(view) ? view : "home";
+    }
+
+    function showStudentView(view) {
+        const activeView = studentViews.has(view) ? view : "home";
+        document.querySelectorAll("[data-student-page]").forEach(function (page) {
+            page.hidden = page.dataset.studentPage !== activeView;
+        });
+        document.querySelectorAll("[data-student-nav]").forEach(function (link) {
+            link.classList.toggle("active", link.dataset.studentNav === activeView);
+        });
+        window.scrollTo({ top: 0, behavior: "auto" });
+    }
+
+    function renderNavigator(navigator) {
+        const empty = document.getElementById("navigator-empty");
+        const profile = document.getElementById("navigator-profile");
+        const name = fullNavigatorName(navigator);
+
+        if (!navigator || !name) {
+            if (empty) empty.hidden = false;
+            if (profile) profile.hidden = true;
+            return;
+        }
+
+        if (empty) empty.hidden = true;
+        if (profile) profile.hidden = false;
+
+        const initials = [navigator.navigator_name, navigator.navigator_last_name]
+            .filter(Boolean)
+            .map(function (part) { return String(part).trim().charAt(0).toUpperCase(); })
+            .join("") || "N";
+        const assignedOn = navigator.assignment && navigator.assignment.assigned_on;
+        const experience = Number(navigator.years_of_experience || 0);
+        const status = String(navigator.status || "").trim();
+
+        setText("navigator-name", name);
+        setText("navigator-avatar", initials);
+        setText("navigator-meta", `Career navigator${assignedOn ? ` · assigned ${formatDate(assignedOn)}` : ""}`);
+        setText("navigator-verified", status === "Active" || navigator.active ? "✓ Verified volunteer" : "JCNP navigator");
+        setText("navigator-city", navigator.city || "Not specified");
+        setText("navigator-languages", navigator.languages || "Not specified");
+        setText("navigator-experience", experience ? `${experience} year${experience === 1 ? "" : "s"}` : "Not specified");
+        setText("navigator-students", String(Number(navigator.students_guided || 0)));
+        setText("navigator-availability", navigator.availability || (navigator.hours_per_month ? `${navigator.hours_per_month} hours per month` : "By appointment"));
+        setText("navigator-age-group", navigator.preferred_student_age_group || "JCNP students");
+        setText("navigator-qualification", navigator.qualification || "JCNP navigator");
+        setText("navigator-specialization", navigator.specialization || "Student career guidance");
+
+        const verifiedOn = formatDate(navigator.verified_on);
+        setText("navigator-verification", `JCNP programme coordinator${verifiedOn ? ` · ${verifiedOn}` : ""}`);
+
+        const bioParts = [`${name} is your assigned JCNP career navigator.`];
+        if (navigator.specialization) bioParts.push(`Their guidance focus includes ${navigator.specialization}.`);
+        if (experience) bioParts.push(`They bring ${experience} year${experience === 1 ? "" : "s"} of experience.`);
+        setText("navigator-bio", bioParts.join(" "));
+        setText("navigator-intro", `${name} will help you understand what your results mean and decide what to explore next.`);
+
+        const message = document.getElementById("navigator-message");
+        if (message) {
+            if (navigator.email) {
+                message.hidden = false;
+                message.href = `mailto:${navigator.email}?subject=${encodeURIComponent("JCNP student portal message")}`;
+            } else {
+                message.hidden = true;
+            }
+        }
+
+        const tags = document.getElementById("navigator-tags");
+        if (tags) {
+            tags.replaceChildren();
+            const specialties = String(navigator.specialization || "")
+                .split(/[,;\n]+/)
+                .map(function (item) { return item.trim(); })
+                .filter(Boolean);
+            const items = specialties.concat([
+                "Understanding assessment results",
+                "Subject and stream choices",
+                "Career exploration",
+                navigator.preferred_student_age_group ? `Guidance for ${navigator.preferred_student_age_group}` : "Planning practical next steps"
+            ]);
+            Array.from(new Set(items)).slice(0, 8).forEach(function (item) {
+                const tag = document.createElement("span");
+                tag.className = "navigator-tag";
+                tag.textContent = item;
+                tags.appendChild(tag);
+            });
+        }
+    }
+
     function renderRankedList(id, items) {
         const list = document.getElementById(id);
         if (!list) return;
@@ -63,6 +265,53 @@
             track.appendChild(fill);
             top.append(name, band, score);
             row.append(top, track);
+            list.appendChild(row);
+        });
+    }
+
+    function renderSessions(sessions, navigator) {
+        const list = document.getElementById("session-list");
+        if (!list) return;
+        list.replaceChildren();
+
+        if (!sessions || !sessions.length) {
+            const row = document.createElement("div");
+            row.className = "session-row";
+            const marker = document.createElement("span");
+            marker.textContent = "1";
+            const copy = document.createElement("div");
+            const title = document.createElement("strong");
+            title.textContent = "First counselling session — not booked yet";
+            const detail = document.createElement("small");
+            const navigatorName = fullNavigatorName(navigator);
+            detail.textContent = navigatorName
+                ? `${navigatorName} is assigned. A session time can now be agreed.`
+                : "A session can be booked after your Navigator is assigned.";
+            copy.append(title, detail);
+            row.append(marker, copy);
+            list.appendChild(row);
+            return;
+        }
+
+        sessions.forEach(function (session, index) {
+            const row = document.createElement("div");
+            row.className = "session-row";
+            const marker = document.createElement("span");
+            marker.textContent = String(index + 1);
+            const copy = document.createElement("div");
+            const title = document.createElement("strong");
+            title.textContent = `Session ${index + 1} · ${session.status || "Scheduled"}`;
+            const detail = document.createElement("small");
+            const details = [];
+            if (session.session_date) details.push(formatDate(session.session_date));
+            if (session.start_time) details.push(String(session.start_time).slice(0, 5));
+            if (session.session_mode) details.push(session.session_mode);
+            if (session.follow_up_required) {
+                details.push(session.follow_up_date ? `Follow-up ${formatDate(session.follow_up_date)}` : "Follow-up required");
+            }
+            detail.textContent = details.join(" · ") || "Schedule details will appear here.";
+            copy.append(title, detail);
+            row.append(marker, copy);
             list.appendChild(row);
         });
     }
@@ -158,6 +407,20 @@
         setText("sidebar-mi", data.top_intelligences && data.top_intelligences.length ? data.top_intelligences[0].name : "—");
         setText("profile-title", holland.code ? `Your ${holland.code} career profile` : "Your career profile");
         setText("profile-description", profile.description || "Complete both assessments to generate your career profile.");
+        renderCareerProfile(data);
+        setText("account-student-id", student.name);
+        setText("account-student-name", name);
+        setText("account-student-class", student.class ? `Class ${student.class}` : "Not specified");
+        setText("account-student-school", student.school || "Not specified");
+        setText("account-student-city", student.city || "Not specified");
+        setText("account-student-email", student.email || "Not specified");
+        setText("account-student-phone", student.phone || "Not specified");
+        setText("account-student-created", formatDate(student.creation) || "—");
+        setText("account-student-status", student.status || "Active");
+        setText("account-parent-profile", student.parent_profile || "Not linked");
+        setText("account-mi-status", progress.mi && progress.mi.status ? progress.mi.status : "Not Started");
+        setText("account-riasec-status", progress.riasec && progress.riasec.status ? progress.riasec.status : "Not Started");
+        setText("account-profile-status", profile.status || "Pending");
 
         const miDone = progress.mi && progress.mi.status === "Completed";
         const riasecDone = progress.riasec && progress.riasec.status === "Completed";
@@ -172,32 +435,22 @@
             setText("welcome-message", "Complete your RIASEC Assessment to generate your Holland career profile.");
         }
 
-        const download = document.getElementById("download-profile");
-        if (download && profile.pdf_url) {
-            download.href = profile.pdf_url;
-            download.removeAttribute("aria-disabled");
-            download.setAttribute("download", "");
-        }
+        ["download-profile", "career-view-download"].forEach(function (id) {
+            const download = document.getElementById(id);
+            if (download && profile.pdf_url) {
+                download.href = profile.pdf_url;
+                download.removeAttribute("aria-disabled");
+                download.setAttribute("download", "");
+            }
+        });
 
         renderProgress(data);
         renderRankedList("top-intelligences", data.top_intelligences);
         renderRankedList("top-interests", data.top_interests);
 
-        const navigatorName = fullNavigatorName(data.navigator);
-        if (navigatorName) {
-            const contact = [data.navigator.email, data.navigator.mobile_number].filter(Boolean).join(" · ");
-            setText("navigator-details", `${navigatorName}${contact ? ` · ${contact}` : ""}`);
-        } else {
-            setText("navigator-details", "Your navigator has not been assigned yet.");
-        }
-
-        const sessions = data.sessions || [];
-        if (sessions.length) {
-            const first = sessions[0];
-            setText("session-details", `${first.status || "Scheduled"}${first.session_date ? ` · ${formatDate(first.session_date)}` : ""}${first.session_mode ? ` · ${first.session_mode}` : ""}`);
-        } else {
-            setText("session-details", "Your first counselling session has not been scheduled yet.");
-        }
+        renderNavigator(data.navigator);
+        renderSessions(data.sessions || [], data.navigator);
+        showStudentView(viewFromHash());
 
         console.log("Student loaded:", name);
     }
@@ -225,11 +478,26 @@
     }
 
     document.addEventListener("click", function (event) {
-        const disabledDownload = event.target.closest('#download-profile[aria-disabled="true"]');
+        const disabledDownload = event.target.closest('#download-profile[aria-disabled="true"], #career-view-download[aria-disabled="true"]');
         if (disabledDownload) {
             event.preventDefault();
             if (window.frappe && frappe.show_alert) frappe.show_alert({ message: "Your PDF report is not available yet.", indicator: "orange" });
         }
+    });
+
+    document.addEventListener("click", function (event) {
+        const link = event.target.closest("[data-student-nav]");
+        if (!link) return;
+        event.preventDefault();
+        const view = link.dataset.studentNav;
+        if (window.location.hash !== `#${view}`) {
+            window.history.pushState(null, "", `#${view}`);
+        }
+        showStudentView(view);
+    });
+
+    window.addEventListener("hashchange", function () {
+        showStudentView(viewFromHash());
     });
 
     document.addEventListener("click", function (event) {

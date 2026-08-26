@@ -1,7 +1,7 @@
 (function () {
     "use strict";
 
-    const validViews = new Set(["home", "children", "consent", "assessments", "reports", "navigator", "sessions", "help"]);
+    const validViews = new Set(["home", "children", "consent", "assessments", "reports", "navigator", "sessions", "profile", "help"]);
     let dashboardData = { children: [], attention_items: [] };
     let selectedStudent = null;
     let currentView = "home";
@@ -28,6 +28,21 @@
         return Number.isNaN(date.getTime()) ? String(value) : date.toLocaleDateString(
             undefined, { day: "numeric", month: "short", year: "numeric" }
         );
+    }
+
+    const careerStreams = {
+        Realistic: ["Health, sport & physical wellbeing", ["Physiotherapy", "Sports science", "Occupational therapy", "Nursing & allied health"]],
+        Investigative: ["Research & applied sciences", ["Environmental studies", "Life sciences", "Data research", "Engineering"]],
+        Artistic: ["Design, media & creative expression", ["Visual design", "Media & content", "Writing & publishing", "UX design"]],
+        Social: ["People, communication & social impact", ["Psychology & counselling", "Teaching", "Media & journalism", "Social work"]],
+        Enterprising: ["Business, leadership & enterprise", ["Management", "Entrepreneurship", "Sales & marketing", "Event management"]],
+        Conventional: ["Finance, systems & organisation", ["Accounting & audit", "Banking & compliance", "Business operations", "Process administration"]]
+    };
+
+    function scoreOutOfFour(item) {
+        const score = Number(item && item.score);
+        const value = Number.isFinite(score) ? score : Number(item && item.percentage) / 25;
+        return Number.isFinite(value) ? value.toFixed(2).replace(/0$/, "").replace(/\.0$/, "") : "—";
     }
 
     function allChildren() {
@@ -202,20 +217,63 @@
     }
 
     function renderReports() {
-        const cards = allChildren().map(function (child) {
-            const report = child.career_profile || {};
-            return `<article class="jcnp-list-card"><div><strong>${escapeHtml(childName(child))}</strong><p>${report.ready ? `Career report${report.version ? ` · ${escapeHtml(report.version)}` : ""}${report.generated_on ? ` · ${escapeHtml(formatDate(report.generated_on))}` : ""}` : "Career report is not generated yet."}</p></div>${report.ready ? `<button type="button" class="jcnp-action-primary" data-action="report" data-student="${escapeHtml(child.student.name)}">Read report</button>` : '<span class="jcnp-table-status waiting">Waiting</span>'}</article>`;
+        const child = selectedChild();
+        if (!child) return pageHead("Career reports", "Career reports", "No child is linked to this account.");
+        const report = child.career_profile || {};
+        const student = child.student || {};
+        const tabs = allChildren().map(function (item) {
+            const itemReport = item.career_profile || {};
+            return `<button type="button" class="jcnp-child-tab ${item.student.name === student.name ? "active" : ""}" data-action="select-child" data-student="${escapeHtml(item.student.name)}"><span>${escapeHtml(initials(item.student.full_name))}</span>${escapeHtml(item.student.full_name)} <small>Class ${escapeHtml(item.student.class || "—")}${itemReport.ready ? " · report ready" : ""}</small></button>`;
         }).join("");
-        return `${pageHead("Career reports", "Career reports", "Career profiles generated from completed assessments.")}<div class="jcnp-list-stack">${cards || "No children linked."}</div>`;
+        if (!report.ready) {
+            return `${pageHead("Career reports", `Career report — ${childName(child)}`, "The report will appear after both assessments are completed.")}<div class="jcnp-child-tabs">${tabs}</div><div class="jcnp-empty-children"><h3>Career report not ready</h3><p>${escapeHtml(childName(child))} must complete both assessments before the report can be generated.</p></div>`;
+        }
+
+        const intelligences = report.intelligences || [];
+        const interests = report.interests || [];
+        const topMi = intelligences.slice(0, 3);
+        const topRi = interests.slice(0, 3);
+        const hollandCode = report.holland_code || topRi.map(function (item) { return item.code; }).join("");
+        const summary = report.summary || `${childName(child)}'s strongest intelligences are ${topMi.map(function (item) { return item.name; }).join(", ")}. The leading interests are ${topRi.map(function (item) { return item.name; }).join(", ")}.`;
+        const streamCards = interests.slice(0, 4).map(function (interest) {
+            const stream = careerStreams[interest.name];
+            if (!stream) return "";
+            const reason = `${interest.name} is a leading interest (${scoreOutOfFour(interest)}), paired with ${topMi[0] ? `${topMi[0].name} (${scoreOutOfFour(topMi[0])})` : "the student's strongest intelligence"}.`;
+            return `<article class="jcnp-report-stream"><h3>${escapeHtml(stream[0])}</h3><p>${escapeHtml(reason)}</p><div class="jcnp-report-tags">${stream[1].map(function (path) { return `<span>${escapeHtml(path)}</span>`; }).join("")}</div></article>`;
+        }).join("");
+        const generated = formatDate(report.generated_on);
+        const title = `Career report — ${childName(child)}`;
+        const description = `${generated ? `Generated ${generated} from both assessments. ` : ""}Written for you and your child to read together.`;
+        const topMiText = topMi.map(function (item) { return `${item.name} (${scoreOutOfFour(item)})`; }).join(", ");
+
+        return `<header class="jcnp-report-head"><div>${pageHead("Career reports", title, description)}</div><a class="jcnp-action-primary jcnp-report-download" href="${escapeHtml(report.pdf_url || "#")}" download>↓&nbsp; Download PDF</a></header>
+            <div class="jcnp-child-tabs">${tabs}</div>
+            <article class="jcnp-report-hero"><div class="jcnp-report-code"><strong>${escapeHtml(hollandCode || "—")}</strong><span>Holland code</span></div><div><h2>${escapeHtml(topRi.map(function (item) { return item.name; }).join(" · ") || "Career profile")}</h2><p>Top intelligences: ${escapeHtml(topMiText || "Assessment results pending")}.</p></div></article>
+            <article class="jcnp-report-panel"><h2>What this says about ${escapeHtml(String(student.full_name || "the student").split(/\s+/)[0])}</h2><div class="jcnp-report-body"><p>${escapeHtml(summary)}</p><p>Use these results as a starting point for discussion. Interests and strengths can grow with exposure, practice and experience.</p></div></article>
+            <article class="jcnp-report-panel"><h2>Streams worth exploring <small>for discussion, not a decision</small></h2><div class="jcnp-report-stream-grid">${streamCards}</div></article>
+            <article class="jcnp-report-panel"><h2>How to talk about this at home</h2><div class="jcnp-report-body"><ul class="jcnp-report-list"><li>Ask which part sounds most like them, and which part does not</li><li>Treat the streams as things to try, not things to commit to</li><li>Avoid comparing scores between siblings — the scales are not competitive</li><li>Bring any disagreement to the navigator session; it is useful material</li></ul></div></article>
+            <div class="jcnp-report-note">Full item-level answers are in the appendix of the PDF. This report is based on self-reported responses and is not a clinical or psychological evaluation.</div>`;
     }
 
     function renderNavigator() {
-        const cards = allChildren().map(function (child) {
-            const nav = child.navigator || {};
-            const name = [nav.navigator_name, nav.navigator_last_name].filter(Boolean).join(" ");
-            return `<article class="jcnp-list-card"><div><strong>${escapeHtml(childName(child))}</strong><p>${name ? `Navigator: ${escapeHtml(name)}${nav.specialization ? ` · ${escapeHtml(nav.specialization)}` : ""}` : "Navigator has not been assigned yet."}</p></div>${name ? '<span class="jcnp-table-status complete">Assigned</span>' : '<span class="jcnp-table-status waiting">Not assigned</span>'}</article>`;
+        const child = selectedChild();
+        if (!child) return pageHead("My navigator", "My navigator", "No child is linked to this account.");
+        const tabs = allChildren().map(function (item) {
+            return `<button type="button" class="jcnp-child-tab ${item.student.name === child.student.name ? "active" : ""}" data-action="select-child" data-student="${escapeHtml(item.student.name)}"><span>${escapeHtml(initials(item.student.full_name))}</span>${escapeHtml(item.student.full_name)} <small>Class ${escapeHtml(item.student.class || "—")}</small></button>`;
         }).join("");
-        return `${pageHead("My navigator", "My navigator", "Navigator assignment for each child.")}<div class="jcnp-list-stack">${cards || "No children linked."}</div>`;
+        const nav = child.navigator || {};
+        const name = [nav.navigator_name, nav.navigator_last_name].filter(Boolean).join(" ");
+        if (!name) {
+            return `${pageHead("My navigator", "Know your navigator", "Who is guiding your child, how they were verified, and how they work.")}<div class="jcnp-child-tabs">${tabs}</div><div class="jcnp-empty-children"><h3>No navigator for ${escapeHtml(childName(child))} yet</h3><p>A Navigator is assigned by the coordinator when the student is ready for counselling. Their verified profile will appear here.</p></div>`;
+        }
+        const experience = Number(nav.years_of_experience || 0);
+        const specialties = String(nav.specialization || "Student career guidance").split(/[,;\n]+/).map(function (item) { return item.trim(); }).filter(Boolean);
+        return `${pageHead("My navigator", "Know your navigator", `Who is guiding ${childName(child)}, how they were verified, and how they work.`)}<div class="jcnp-child-tabs">${tabs}</div>
+            <article class="jcnp-navigator-card"><div class="jcnp-navigator-avatar">${escapeHtml(initials(name))}</div><div><div class="jcnp-navigator-title"><strong>${escapeHtml(name)}</strong><span class="jcnp-permission-pill on">Verified volunteer</span></div><p>Career navigator · assigned ${escapeHtml(formatDate(nav.assigned_on) || "by JCNP")}</p><div class="jcnp-navigator-bio">${escapeHtml(name)} is the assigned JCNP Navigator for ${escapeHtml(childName(child))}.${nav.specialization ? ` Their guidance focus includes ${escapeHtml(nav.specialization)}.` : ""}${experience ? ` They bring ${experience} years of experience.` : ""}</div>${nav.email ? `<a class="jcnp-action-primary jcnp-email-link" href="mailto:${escapeHtml(nav.email)}">Send a message</a>` : ""}</div></article>
+            <div class="jcnp-profile-grid"><article class="jcnp-profile-card"><h2>Quick facts</h2><dl class="jcnp-profile-facts"><dt>Based in</dt><dd>${escapeHtml(nav.city || "Not specified")}</dd><dt>Speaks</dt><dd>${escapeHtml(nav.languages || "Not specified")}</dd><dt>Experience</dt><dd>${escapeHtml(experience ? `${experience} years` : "Not specified")}</dd><dt>Students guided</dt><dd>${escapeHtml(nav.students_guided || 0)}</dd><dt>Meets</dt><dd>${escapeHtml(nav.availability || (nav.hours_per_month ? `${nav.hours_per_month} hours per month` : "By appointment"))}</dd><dt>Age group</dt><dd>${escapeHtml(nav.preferred_student_age_group || "JCNP students")}</dd></dl></article>
+            <article class="jcnp-profile-card"><h2>Background</h2><dl class="jcnp-profile-facts"><dt>Qualification</dt><dd>${escapeHtml(nav.qualification || "JCNP Navigator")}</dd><dt>Specialisation</dt><dd>${escapeHtml(nav.specialization || "Student career guidance")}</dd><dt>Verified</dt><dd>${escapeHtml(formatDate(nav.verified_on) || "By the JCNP coordinator")}</dd><dt>Assignment</dt><dd>${escapeHtml(nav.assignment_status || "Assigned")}</dd></dl></article></div>
+            <article class="jcnp-profile-card jcnp-full-card"><h2>What ${escapeHtml(name)} usually helps with</h2><div class="jcnp-navigator-tags">${specialties.concat(["Understanding assessment results", "Subject and stream choices", "Career exploration", "Planning practical next steps"]).map(function (item) { return `<span>${escapeHtml(item)}</span>`; }).join("")}</div></article>
+            <div class="jcnp-programme-note"><p><strong>Good to know.</strong> JCNP Navigators are verified volunteers. A parent or guardian may join a session, and career decisions remain with the student and family.</p></div>`;
     }
 
     function renderSessions() {
@@ -228,6 +286,14 @@
         return `${pageHead("Sessions", "Sessions", "Counselling sessions scheduled for your children.")}<div class="jcnp-list-stack">${rows.join("") || '<div class="jcnp-empty-children"><h3>No sessions scheduled</h3><p>Your navigator will contact you when a session is ready to book.</p></div>'}</div>`;
     }
 
+    function renderProfile() {
+        const parent = dashboardData.parent || {};
+        const enrolled = allChildren().map(childName).join(", ") || "No children linked";
+        return `${pageHead("My profile", "My profile", "Your contact details and how the programme reaches you.")}
+            <div class="jcnp-profile-grid"><article class="jcnp-profile-card"><h2>Parent details</h2><dl class="jcnp-profile-facts"><dt>Parent ID</dt><dd>${escapeHtml(parent.name || "—")}</dd><dt>Name</dt><dd>${escapeHtml(parent.full_name || "Parent")}</dd><dt>Relationship</dt><dd>${escapeHtml(parent.relationship || "Not specified")}</dd><dt>Email</dt><dd>${escapeHtml(parent.email || "Not specified")}</dd><dt>Phone</dt><dd>${escapeHtml(parent.mobile_no || "Not specified")}</dd><dt>City</dt><dd>${escapeHtml(parent.city || "Not specified")}</dd><dt>Language</dt><dd>${escapeHtml(parent.preferred_language || "Not specified")}</dd></dl></article>
+            <article class="jcnp-profile-card"><h2>Programme access</h2><dl class="jcnp-profile-facts"><dt>Account type</dt><dd>Parent</dd><dt>Children enrolled</dt><dd>${escapeHtml(String(allChildren().length))}</dd><dt>Student profiles</dt><dd>${escapeHtml(enrolled)}</dd><dt>Reports ready</dt><dd>${escapeHtml(String((dashboardData.counts || {}).reports_ready || 0))}</dd><dt>Pending assessments</dt><dd>${escapeHtml(String((dashboardData.counts || {}).children_with_pending_assessments || 0))}</dd></dl><div class="jcnp-consent-note">Contact the JCNP programme coordinator if any locked registration detail needs to be corrected.</div></article></div>`;
+    }
+
     function renderHelp() {
         return `${pageHead("Help & FAQ", "Help & FAQ", "Help with the JCNP Parent Portal.")}<section class="jcnp-permission-card"><h2>Need help?</h2><div class="jcnp-permission-row"><div><strong>Assessment or consent support</strong><p>Contact your JCNP coordinator for secure links, consent changes, or account access.</p></div></div></section>${programmeNote()}`;
     }
@@ -235,7 +301,7 @@
     function renderCurrentView() {
         const target = document.getElementById("parent-dashboard-view");
         if (!target) return;
-        const renderers = { home: renderHome, children: renderChildren, consent: renderConsent, assessments: renderAssessments, reports: renderReports, navigator: renderNavigator, sessions: renderSessions, help: renderHelp };
+        const renderers = { home: renderHome, children: renderChildren, consent: renderConsent, assessments: renderAssessments, reports: renderReports, navigator: renderNavigator, sessions: renderSessions, profile: renderProfile, help: renderHelp };
         target.innerHTML = (renderers[currentView] || renderHome)();
         document.querySelectorAll(".jcnp-parent-nav[data-view]").forEach(function (link) { link.classList.toggle("active", link.dataset.view === currentView); });
         window.scrollTo({ top: 0, behavior: "auto" });
@@ -265,9 +331,11 @@
             return;
         }
         if (button.dataset.action === "report") {
-            const url = child.career_profile && child.career_profile.pdf_url;
-            if (url) window.open(url, "_blank", "noopener");
-            else frappe.msgprint({ title: "Career Report", message: "The report is generated, but no PDF is attached yet.", indicator: "orange" });
+            selectedStudent = child.student.name;
+            const selector = document.getElementById("parent-child-selector");
+            if (selector) selector.value = selectedStudent;
+            updateSelectedChildSummary();
+            setView("reports", true);
             return;
         }
         if (button.dataset.action === "reminder") {

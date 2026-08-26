@@ -7,7 +7,7 @@
  "allow_print": 0,
  "anonymous": 0,
  "apply_document_permissions": 0,
- "button_label": "Save",
+ "button_label": "Submit",
  "condition_json": "[]",
  "creation": "2026-08-17 17:12:18.646982",
  "doc_type": "Interest Registration",

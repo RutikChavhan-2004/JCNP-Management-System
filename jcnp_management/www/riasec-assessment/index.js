@@ -892,10 +892,37 @@ frappe.ready(function () {
         const tieNote = tied.length > 1
             ? $("<div>", { class: "riasec-note", text: `${tied.map(function (item) { return item.name; }).join(", ")} have the same score. Ties are normal; the order between tied interests is not meaningful on its own.` })
             : null;
+
+        const tbody = $("<tbody>");
+        (result.questions || []).forEach(function (question) {
+            tbody.append($("<tr>").append(
+                $("<td>", { text: question.question || "—" }),
+                $("<td>", { text: question.domain || "—" }),
+                $("<td>", { text: question.score == null ? "—" : String(question.score) })
+            ));
+        });
+        const responsesCard = $("<section>", { class: "riasec-card" }).append(
+            $("<div>", { class: "riasec-card-head" }).append(
+                $("<h3>", { text: "Item responses" }),
+                $("<small>", { text: `${(result.questions || []).length} answers` })
+            ),
+            $("<div>", { class: "riasec-card-body" }).append(
+                $("<div>", { class: "riasec-table-wrap" }).append(
+                    $("<table>", { class: "riasec-table" }).append(
+                        $("<thead>").append($("<tr>").append(
+                            $("<th>", { text: "Statement" }),
+                            $("<th>", { text: "Category" }),
+                            $("<th>", { text: "Score" })
+                        )),
+                        tbody
+                    )
+                )
+            )
+        );
         const back = $("<a>", { class: "riasec-btn riasec-back", href: "/student-dashboard", text: "← Back to dashboard" });
         const app = $("#riasec-app").empty().append(hero, scores);
         if (tieNote) app.append(tieNote);
-        app.append(back).show();
+        app.append(responsesCard, back).show();
     }
     function show_result(result) {
 

@@ -1,43 +1,85 @@
 {
  "actions": [],
  "allow_rename": 1,
- "autoname": "autoincrement",
+ "autoname": "naming_series:naming_series",
  "creation": "2026-08-13 14:17:07.548527",
  "doctype": "DocType",
  "engine": "InnoDB",
  "field_order": [
+  "naming_series",
   "navigator_name",
   "navigator_last_name",
   "email",
   "mobile_number",
   "city",
+  "current_profession_designation",
+  "industry_sector",
+  "years_of_experience",
   "qualification",
+  "professional_qualification_name",
   "specialization",
+  "career_change",
+  "career_transition_details",
+  "mentoring_experience",
+  "people_mentored_last_2_years",
+  "age_groups_worked_with",
+  "counselling_training",
+  "counselling_training_details",
+  "career_decision_example",
+  "career_conversation_challenge",
+  "volunteering_experience",
+  "volunteering_details",
+  "expertise_science_pcm",
+  "expertise_science_pcb",
+  "expertise_allied_health",
+  "expertise_commerce_professional",
+  "expertise_finance_banking",
+  "expertise_business_management",
+  "expertise_law",
+  "expertise_media",
+  "expertise_psychology_social",
+  "expertise_design",
+  "expertise_vocational",
+  "expertise_family_business",
+  "confident_career_paths",
+  "class_8_12_relatives",
+  "school_student_experience",
+  "explain_complex_topics",
+  "languages",
+  "preferred_session_mode",
+  "students_per_month",
+  "minimum_commitment",
+  "availability",
+  "preferred_session_time",
+  "motivation",
+  "hours_per_month",
+  "preferred_student_age_group",
+  "safeguarding_declaration",
   "active",
   "notes",
   "user",
-  "years_of_experience",
-  "languages",
-  "availability",
-  "hours_per_month",
-  "preferred_student_age_group",
   "verified_by",
   "verified_on",
-  "status",
-  "safeguarding_declaration"
+  "status"
  ],
  "fields": [
+  {
+   "fieldname": "naming_series",
+   "fieldtype": "Select",
+   "label": "Naming Series",
+   "options": "Navigator-.####"
+  },
   {
    "fieldname": "navigator_name",
    "fieldtype": "Data",
    "in_list_view": 1,
-   "label": "Navigator First Name",
+   "label": "First Name",
    "reqd": 1
   },
   {
    "fieldname": "email",
    "fieldtype": "Data",
-   "label": "Email"
+   "label": "Email Address"
   },
   {
    "fieldname": "mobile_number",
@@ -84,8 +126,9 @@
   },
   {
    "fieldname": "years_of_experience",
-   "fieldtype": "Int",
-   "label": "Years of Experience"
+   "fieldtype": "Select",
+   "label": "Total Years of Professional Experience",
+   "options": "Less than 2 years\n2\u20135 years\n6\u201310 years\nMore than 10 years"
   },
   {
    "fieldname": "languages",
@@ -106,6 +149,204 @@
    "fieldname": "preferred_student_age_group",
    "fieldtype": "Data",
    "label": "Preferred Student Age Group"
+  },
+  {
+   "fieldname": "current_profession_designation",
+   "fieldtype": "Data",
+   "label": "Current Profession / Designation"
+  },
+  {
+   "fieldname": "industry_sector",
+   "fieldtype": "Data",
+   "label": "Industry / Sector"
+  },
+  {
+   "fieldname": "professional_qualification_name",
+   "fieldtype": "Data",
+   "label": "Name of Professional Qualification"
+  },
+  {
+   "fieldname": "career_change",
+   "fieldtype": "Select",
+   "label": "Have You Changed Careers at Any Point?",
+   "options": "No \u2014 same field throughout\nYes \u2014 minor change\nYes \u2014 significant change"
+  },
+  {
+   "fieldname": "career_transition_details",
+   "fieldtype": "Small Text",
+   "label": "Career Transition Details"
+  },
+  {
+   "fieldname": "mentoring_experience",
+   "fieldtype": "Select",
+   "label": "Have You Formally Mentored or Counselled Anyone?",
+   "options": "No \u2014 not yet\nYes \u2014 informally with colleagues, juniors or family\nYes \u2014 formally as a mentor or counsellor"
+  },
+  {
+   "fieldname": "people_mentored_last_2_years",
+   "fieldtype": "Select",
+   "label": "People Mentored in the Last 2 Years",
+   "options": "None\n1\u20135 people\n6\u201310 people\nMore than 10 people"
+  },
+  {
+   "fieldname": "age_groups_worked_with",
+   "fieldtype": "Small Text",
+   "label": "Age Groups You Have Worked With"
+  },
+  {
+   "fieldname": "counselling_training",
+   "fieldtype": "Select",
+   "label": "Formal Training in Counselling or Coaching",
+   "options": "No \u2014 self-taught through experience\nYes \u2014 short course or workshop\nYes \u2014 formal certification or degree"
+  },
+  {
+   "fieldname": "counselling_training_details",
+   "fieldtype": "Small Text",
+   "label": "Counselling or Coaching Training Details"
+  },
+  {
+   "fieldname": "career_decision_example",
+   "fieldtype": "Text",
+   "label": "Example of Helping Someone Make a Career Decision"
+  },
+  {
+   "fieldname": "career_conversation_challenge",
+   "fieldtype": "Text",
+   "label": "Most Challenging Part of Career Conversations With Young People"
+  },
+  {
+   "fieldname": "volunteering_experience",
+   "fieldtype": "Select",
+   "label": "Past Volunteering or Community Service",
+   "options": "No \u2014 not yet but interested\nYes \u2014 occasionally\nYes \u2014 regularly"
+  },
+  {
+   "fieldname": "volunteering_details",
+   "fieldtype": "Small Text",
+   "label": "Volunteering Experience Details"
+  },
+  {
+   "fieldname": "expertise_science_pcm",
+   "fieldtype": "Select",
+   "label": "Science PCM \u2014 Engineering, Technology, Data Science, Architecture",
+   "options": "1\n2\n3\n4\n5"
+  },
+  {
+   "fieldname": "expertise_science_pcb",
+   "fieldtype": "Select",
+   "label": "Science PCB \u2014 Medicine, MBBS, Dentistry, Pharmacy, Nursing",
+   "options": "1\n2\n3\n4\n5"
+  },
+  {
+   "fieldname": "expertise_allied_health",
+   "fieldtype": "Select",
+   "label": "Allied Health \u2014 Physiotherapy, Occupational Therapy, Dietetics",
+   "options": "1\n2\n3\n4\n5"
+  },
+  {
+   "fieldname": "expertise_commerce_professional",
+   "fieldtype": "Select",
+   "label": "Commerce \u2014 Chartered Accountancy (CA), CMA, CS",
+   "options": "1\n2\n3\n4\n5"
+  },
+  {
+   "fieldname": "expertise_finance_banking",
+   "fieldtype": "Select",
+   "label": "Commerce \u2014 Finance, Banking, Investment, Actuarial Science",
+   "options": "1\n2\n3\n4\n5"
+  },
+  {
+   "fieldname": "expertise_business_management",
+   "fieldtype": "Select",
+   "label": "Commerce \u2014 Business Management, Entrepreneurship, Marketing",
+   "options": "1\n2\n3\n4\n5"
+  },
+  {
+   "fieldname": "expertise_law",
+   "fieldtype": "Select",
+   "label": "Humanities \u2014 Law (LLB, CLAT, NLU)",
+   "options": "1\n2\n3\n4\n5"
+  },
+  {
+   "fieldname": "expertise_media",
+   "fieldtype": "Select",
+   "label": "Humanities \u2014 Journalism, Mass Communication, Media",
+   "options": "1\n2\n3\n4\n5"
+  },
+  {
+   "fieldname": "expertise_psychology_social",
+   "fieldtype": "Select",
+   "label": "Humanities \u2014 Psychology, Counselling, Social Work",
+   "options": "1\n2\n3\n4\n5"
+  },
+  {
+   "fieldname": "expertise_design",
+   "fieldtype": "Select",
+   "label": "Design \u2014 NID, NIFT, UCEED, Fashion, Product, UX Design",
+   "options": "1\n2\n3\n4\n5"
+  },
+  {
+   "fieldname": "expertise_vocational",
+   "fieldtype": "Select",
+   "label": "Vocational \u2014 ITI, Polytechnic, Skill-Based Trades",
+   "options": "1\n2\n3\n4\n5"
+  },
+  {
+   "fieldname": "expertise_family_business",
+   "fieldtype": "Select",
+   "label": "Jain Family Business \u2014 Succession, Trade, Manufacturing",
+   "options": "1\n2\n3\n4\n5"
+  },
+  {
+   "fieldname": "confident_career_paths",
+   "fieldtype": "Small Text",
+   "label": "2\u20133 Career Paths You Feel Most Confident Guiding"
+  },
+  {
+   "fieldname": "class_8_12_relatives",
+   "fieldtype": "Select",
+   "label": "Children or Relatives Currently in Class 8\u201312",
+   "options": "No\nYes \u2014 my own children\nYes \u2014 younger siblings or relatives"
+  },
+  {
+   "fieldname": "school_student_experience",
+   "fieldtype": "Select",
+   "label": "Experience Speaking to or Working With School Students",
+   "options": "No \u2014 not yet\nYes \u2014 occasionally\nYes \u2014 regularly"
+  },
+  {
+   "fieldname": "explain_complex_topics",
+   "fieldtype": "Select",
+   "label": "Comfort Explaining Complex Topics to a 14-Year-Old",
+   "options": "1\n2\n3\n4\n5"
+  },
+  {
+   "fieldname": "preferred_session_mode",
+   "fieldtype": "Select",
+   "label": "Preferred Session Mode",
+   "options": "Online (Google Meet) only\nIn-person only\nBoth / Flexible"
+  },
+  {
+   "fieldname": "students_per_month",
+   "fieldtype": "Select",
+   "label": "Students You Can Commit to per Month",
+   "options": "1\u20132\n3\u20135\n6\u201310\nMore than 10"
+  },
+  {
+   "fieldname": "minimum_commitment",
+   "fieldtype": "Select",
+   "label": "Minimum Commitment You Can Guarantee",
+   "options": "1 month\n3 months\n6 months\n12 months\nOngoing"
+  },
+  {
+   "fieldname": "preferred_session_time",
+   "fieldtype": "Data",
+   "label": "Preferred Session Time"
+  },
+  {
+   "fieldname": "motivation",
+   "fieldtype": "Text",
+   "label": "Motivation for Joining This Programme"
   },
   {
    "fieldname": "verified_by",
@@ -134,11 +375,11 @@
  "grid_page_length": 50,
  "index_web_pages_for_search": 1,
  "links": [],
- "modified": "2026-08-15 09:28:39.305417",
+ "modified": "2026-08-25 17:02:30.950035",
  "modified_by": "Administrator",
  "module": "JCNP Management",
  "name": "Navigator Profile",
- "naming_rule": "Autoincrement",
+ "naming_rule": "By \"Naming Series\" field",
  "owner": "Administrator",
  "permissions": [
   {

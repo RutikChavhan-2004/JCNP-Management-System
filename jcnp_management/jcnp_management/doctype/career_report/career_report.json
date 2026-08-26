@@ -1,10 +1,12 @@
 {
  "actions": [],
  "allow_rename": 1,
+ "autoname": "naming_series:naming_series",
  "creation": "2026-08-14 21:18:53.094834",
  "doctype": "DocType",
  "engine": "InnoDB",
  "field_order": [
+  "naming_series",
   "basic_information_section",
   "student",
   "mi_assessment",
@@ -22,6 +24,12 @@
   "report_version"
  ],
  "fields": [
+  {
+   "fieldname": "naming_series",
+   "fieldtype": "Select",
+   "label": "Naming Series",
+   "options": "Career-Report-.#####"
+  },
   {
    "fieldname": "student",
    "fieldtype": "Link",
@@ -113,6 +121,7 @@
  "modified_by": "Administrator",
  "module": "JCNP Management",
  "name": "Career Report",
+ "naming_rule": "By \"Naming Series\" field",
  "owner": "Administrator",
  "permissions": [
   {

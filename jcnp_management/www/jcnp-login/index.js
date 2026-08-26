@@ -25,7 +25,7 @@
             .then(function (response) {
                 const route = response.message && response.message.route;
                 if (!route || route === "/jcnp-login") {
-                    throw new Error("This account is not configured as a JCNP Student or Parent.");
+                    throw new Error("This account is not configured as a JCNP Student, Parent, Navigator, or Admin.");
                 }
                 window.location.replace(route);
             });
@@ -55,16 +55,25 @@
 
         setSubmitting(true);
         showMessage("", "");
+        let loginSucceeded = false;
         frappe.call({ method: "login", args: { usr: user, pwd: secret } })
             .then(function (response) {
                 if (!response.message) throw new Error("Invalid email address or password.");
+                loginSucceeded = true;
                 showMessage("Login successful. Redirecting...", "success");
+
+                const route = response.redirect_to;
+                if (route && route !== "/jcnp-login") {
+                    window.location.replace(route);
+                    return;
+                }
+
                 return redirectForRole();
             })
             .catch(function (error) {
                 console.error("JCNP login error:", error);
-                const text = error && error.message && error.message.includes("not configured")
-                    ? error.message
+                const text = loginSucceeded
+                    ? "Login successful, but the portal could not redirect. Please refresh this page."
                     : "Invalid email address or password.";
                 showMessage(text, "error");
                 setSubmitting(false);

@@ -1,10 +1,12 @@
 {
  "actions": [],
  "allow_rename": 1,
+ "autoname": "naming_series:naming_series",
  "creation": "2026-08-14 21:12:21.654501",
  "doctype": "DocType",
  "engine": "InnoDB",
  "field_order": [
+  "naming_series",
   "section_break_wwrb",
   "amended_from",
   "student",
@@ -34,6 +36,12 @@
   "assessment_items"
  ],
  "fields": [
+  {
+   "fieldname": "naming_series",
+   "fieldtype": "Select",
+   "label": "Naming Series",
+   "options": "RIASEC-Assessment-.#####"
+  },
   {
    "fieldname": "section_break_wwrb",
    "fieldtype": "Section Break",
@@ -191,6 +199,7 @@
  "modified_by": "Administrator",
  "module": "JCNP Management",
  "name": "RIASEC Assessment",
+ "naming_rule": "By \"Naming Series\" field",
  "owner": "Administrator",
  "permissions": [
   {
