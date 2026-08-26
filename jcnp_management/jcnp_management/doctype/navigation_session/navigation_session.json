@@ -14,6 +14,7 @@
   "end_time",
   "session_mode",
   "status",
+  "proposed_by",
   "discussion_notes",
   "follow_up_required",
   "follow_up_date",
@@ -65,8 +66,15 @@
    "fieldname": "status",
    "fieldtype": "Select",
    "label": "Status",
-   "options": "Scheduled\nIn Progress\nCompleted\nCancelled",
+   "options": "Proposed\nConfirmed\nScheduled\nIn Progress\nCompleted\nCancelled",
    "reqd": 1
+  },
+  {
+   "fieldname": "proposed_by",
+   "fieldtype": "Select",
+   "label": "Proposed By",
+   "options": "Student\nNavigator",
+   "read_only": 1
   },
   {
    "fieldname": "discussion_notes",

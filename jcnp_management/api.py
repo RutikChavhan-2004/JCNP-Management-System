@@ -2197,7 +2197,9 @@ def get_student_dashboard():
         filters={"student": student_name},
         fields=[
             "name", "navigator", "session_date", "start_time", "end_time",
-            "session_mode", "status", "follow_up_required", "follow_up_date",
+            "session_mode", "status", "proposed_by", "discussion_notes",
+            "student_questions", "action_items", "navigator_remarks",
+            "follow_up_required", "follow_up_date",
         ],
         order_by="session_date asc",
     )
@@ -2368,6 +2370,83 @@ def require_assigned_navigator_student(navigator_name, student):
         frappe.throw("This student is not assigned to your navigator profile")
 
 
+def _validate_session_schedule(session_date, session_mode):
+    """Validate values shared by student and navigator session proposals."""
+
+    if session_mode not in ("Online", "Offline", "Phone", "Video Call"):
+        frappe.throw("Please select a valid session mode")
+
+    session_datetime = get_datetime(session_date)
+    if not session_datetime:
+        frappe.throw("Session date and time are required")
+    if session_datetime <= now_datetime():
+        frappe.throw("Please select a future session date and time")
+    return session_datetime
+
+
+@frappe.whitelist()
+def propose_student_session(session_date, session_mode="Online", student_questions=""):
+    """Allow a student to propose a session to their assigned navigator."""
+
+    student = get_current_student_id()
+    assignment = frappe.db.get_value(
+        "Navigator Assignment",
+        {"student": student, "assignment_status": ["!=", "Cancelled"]},
+        ["name", "navigator_profile"],
+        as_dict=True,
+        order_by="creation desc",
+    )
+    if not assignment or not assignment.navigator_profile:
+        frappe.throw("A Navigator must be assigned before you can propose a session")
+
+    existing = frappe.db.exists(
+        "Navigation Session",
+        {
+            "student": student,
+            "status": ["in", ["Proposed", "Confirmed", "Scheduled", "In Progress"]],
+        },
+    )
+    if existing:
+        frappe.throw("You already have an active session. Please respond to or complete it first")
+
+    session_datetime = _validate_session_schedule(session_date, session_mode)
+    session = frappe.get_doc({
+        "doctype": "Navigation Session",
+        "student": student,
+        "navigator": assignment.navigator_profile,
+        "session_date": session_datetime,
+        "session_mode": session_mode,
+        "status": "Proposed",
+        "proposed_by": "Student",
+        "student_questions": str(student_questions or "").strip(),
+    })
+    session.insert(ignore_permissions=True)
+    return {"success": True, "session": session.name, "status": session.status}
+
+
+@frappe.whitelist()
+def respond_student_session(session, action):
+    """Allow a student to confirm/decline a Navigator proposal or cancel their own."""
+
+    student = get_current_student_id()
+    doc = frappe.get_doc("Navigation Session", session)
+    if doc.student != student:
+        frappe.throw("You are not authorized to update this session")
+    if doc.status != "Proposed":
+        frappe.throw("This session proposal has already been handled")
+
+    action = str(action or "").strip().lower()
+    if doc.proposed_by == "Navigator" and action in ("accept", "confirm"):
+        doc.status = "Confirmed"
+    elif action in ("decline", "reject", "cancel"):
+        doc.status = "Cancelled"
+    else:
+        frappe.throw("Please select a valid session action")
+
+    doc.save(ignore_permissions=True)
+    return {"success": True, "session": doc.name, "status": doc.status}
+
+
 @frappe.whitelist()
 def update_navigator_profile(**values):
     """Update the editable public details of the logged-in navigator."""
@@ -2412,24 +2491,26 @@ def save_navigator_session(
     student,
     session_date,
     session_mode="Online",
-    status="Scheduled",
+    status="Proposed",
     discussion_notes="",
     follow_up_required=0,
     follow_up_date=None,
 ):
-    """Create a scheduled or completed session from the Navigator portal."""
+    """Create a proposal or completed session from the Navigator portal."""
 
     navigator = get_current_navigator()
     require_assigned_navigator_student(navigator.name, student)
 
-    if session_mode not in ("Online", "Offline", "Phone", "Video Call"):
-        frappe.throw("Please select a valid session mode")
-    if status not in ("Scheduled", "In Progress", "Completed"):
+    if status not in ("Proposed", "Scheduled", "In Progress", "Completed"):
         frappe.throw("Please select a valid session status")
 
-    session_datetime = get_datetime(session_date)
-    if not session_datetime:
-        frappe.throw("Session date and time are required")
+    if status == "Completed":
+        session_datetime = get_datetime(session_date)
+        if not session_datetime:
+            frappe.throw("Session date and time are required")
+    else:
+        session_datetime = _validate_session_schedule(session_date, session_mode)
+        status = "Proposed"
 
     session = frappe.get_doc({
         "doctype": "Navigation Session",
@@ -2438,12 +2519,37 @@ def save_navigator_session(
         "session_date": session_datetime,
         "session_mode": session_mode,
         "status": status,
+        "proposed_by": "Navigator",
         "discussion_notes": str(discussion_notes or "").strip(),
         "follow_up_required": cint(follow_up_required),
         "follow_up_date": follow_up_date or None,
     })
     session.insert(ignore_permissions=True)
     return {"success": True, "session": session.name}
+
+
+@frappe.whitelist()
+def respond_navigator_session(session, action):
+    """Allow the assigned navigator to confirm or decline a student proposal."""
+
+    navigator = get_current_navigator()
+    doc = frappe.get_doc("Navigation Session", session)
+    require_assigned_navigator_student(navigator.name, doc.student)
+    if doc.navigator != navigator.name:
+        frappe.throw("You are not authorized to update this session")
+    if doc.status != "Proposed" or doc.proposed_by != "Student":
+        frappe.throw("This student proposal has already been handled")
+
+    action = str(action or "").strip().lower()
+    if action in ("accept", "confirm"):
+        doc.status = "Confirmed"
+    elif action in ("decline", "reject", "cancel"):
+        doc.status = "Cancelled"
+    else:
+        frappe.throw("Please select a valid session action")
+
+    doc.save(ignore_permissions=True)
+    return {"success": True, "session": doc.name, "status": doc.status}
 
 
 @frappe.whitelist()
@@ -2492,7 +2598,7 @@ def get_navigator_dashboard():
             filters={"student": student.name, "navigator": navigator.name},
             fields=[
                 "name", "session_date", "start_time", "end_time",
-                "session_mode", "status", "discussion_notes",
+                "session_mode", "status", "proposed_by", "discussion_notes",
                 "follow_up_required", "follow_up_date",
             ],
             order_by="session_date desc",
@@ -2510,7 +2616,7 @@ def get_navigator_dashboard():
         filters={"navigator": navigator.name},
         fields=[
             "name", "student", "session_date", "start_time", "end_time",
-            "session_mode", "status", "discussion_notes",
+            "session_mode", "status", "proposed_by", "discussion_notes",
             "follow_up_required", "follow_up_date",
         ],
         order_by="session_date desc",
@@ -2523,7 +2629,7 @@ def get_navigator_dashboard():
 
     upcoming_sessions = [
         session for session in all_sessions
-        if session.status in ("Scheduled", "In Progress")
+        if session.status in ("Proposed", "Confirmed", "Scheduled", "In Progress")
     ]
     completed_sessions = [
         session for session in all_sessions if session.status == "Completed"
