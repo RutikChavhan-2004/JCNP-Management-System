@@ -1948,7 +1948,7 @@ def generate_career_report(student=None, force=0):
 
 
 def populate_assessment_questions(assessment):
-    """Populate an empty MI/RIASEC assessment from existing question rows."""
+    """Populate an empty assessment from a saved template or bundled question bank."""
 
     if assessment.assessment_items:
         return len(assessment.assessment_items)
@@ -1985,6 +1985,33 @@ def populate_assessment_questions(assessment):
                 "assessment_items",
                 {fieldname: template_row.get(fieldname) for fieldname in row_fields},
             )
+        return len(assessment.assessment_items)
+
+    question_bank = {
+        "MI Assessment": (
+            "mi_assessment_item.json",
+            "MI Assessment Item",
+        ),
+        "RIASEC Assessment": (
+            "riasec_assessment_item.json",
+            "RIASEC Assessment Item",
+        ),
+    }
+    filename, child_doctype = question_bank[assessment.doctype]
+    bank_path = frappe.get_app_path("jcnp_management", "fixtures", filename)
+
+    with open(bank_path, encoding="utf-8") as bank_file:
+        bundled_questions = json.load(bank_file)
+
+    for question in bundled_questions:
+        if question.get("doctype") != child_doctype:
+            continue
+        assessment.append(
+            "assessment_items",
+            {fieldname: question.get(fieldname) for fieldname in row_fields},
+        )
+
+    if assessment.assessment_items:
         return len(assessment.assessment_items)
 
     frappe.throw(f"No {assessment.doctype} question template is available")

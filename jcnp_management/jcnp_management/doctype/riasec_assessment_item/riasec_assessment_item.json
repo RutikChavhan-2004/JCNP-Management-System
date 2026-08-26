@@ -30,8 +30,7 @@
    "fieldname": "score",
    "fieldtype": "Select",
    "label": "Score",
-   "options": "1\n2\n3\n4",
-   "reqd": 1
+   "options": "1\n2\n3\n4"
   }
  ],
  "grid_page_length": 50,
