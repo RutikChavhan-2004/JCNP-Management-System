@@ -20,7 +20,18 @@ fixtures = [
                 ],
             ]
         ],
-    }
+    }, {
+        "dt": "MI Assessment Item",
+        "filters": [
+            ["name", "is", "set"]
+        ],
+    },
+    {
+        "dt": "RIASEC Assessment Item",
+        "filters": [
+            ["name", "is", "set"]
+        ],
+    },
 ]
 
 # Apps
