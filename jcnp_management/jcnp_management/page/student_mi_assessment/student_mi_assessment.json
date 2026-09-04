@@ -1,0 +1,17 @@
+{
+ "content": null,
+ "docstatus": 0,
+ "doctype": "Page",
+ "module": "JCNP Management",
+ "name": "student-mi-assessment",
+ "page_name": "student-mi-assessment",
+ "roles": [
+  {"role": "JCNP Student"},
+  {"role": "System Manager"}
+ ],
+ "script": null,
+ "standard": "Yes",
+ "style": null,
+ "system_page": 0,
+ "title": "MI Assessment"
+}

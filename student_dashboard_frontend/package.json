@@ -1,0 +1,23 @@
+{
+  "name": "jcnp-student-dashboard",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build && node scripts/copy-entry.mjs"
+  },
+  "dependencies": {
+    "frappe-ui": "1.0.0-beta.29",
+    "lucide-vue-next": "0.383.0",
+    "vue": "^3.5.27",
+    "vue-router": "^4.6.4"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-vue": "5.0.3",
+    "autoprefixer": "10.4.2",
+    "postcss": "8.4.5",
+    "tailwindcss": "^3.4.15",
+    "vite": "5.0.11"
+  }
+}

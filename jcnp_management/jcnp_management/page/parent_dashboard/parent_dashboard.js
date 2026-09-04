@@ -1,7 +1,69 @@
-(function () {
+function mountParentDeskPage(wrapper) {
+    "use strict";
+
+    const page = frappe.ui.make_app_page({
+        parent: wrapper,
+        title: "Parent Dashboard",
+        single_column: true,
+    });
+
+    page.set_title_sub("JCNP Parent Portal");
+    frappe.app.sidebar.setup("JCNP Parent Portal");
+    page.main.empty();
+    page.main.addClass("jcnp-parent-desk-page");
+
+    const stylesheetUrl = "/assets/jcnp_management/css/parent_dashboard.css?v=20260902-2";
+    if (!document.querySelector(`link[href="${stylesheetUrl}"]`)) {
+        const stylesheet = document.createElement("link");
+        stylesheet.rel = "stylesheet";
+        stylesheet.href = stylesheetUrl;
+        document.head.appendChild(stylesheet);
+    }
+
+    $(frappe.render_template("parent_dashboard")).appendTo(page.main);
+
+    frappe.app.sidebar.wrapper
+        .off("click.jcnpParentNavigation")
+        .on("click.jcnpParentNavigation", 'a[href^="/desk/parent-dashboard#"]', function (event) {
+            event.preventDefault();
+            if (this.hash === "#logout") {
+                frappe.confirm("Are you sure you want to log out?", function () {
+                    frappe.call({ method: "logout" }).then(function () {
+                        window.location.replace("/jcnp-login");
+                    });
+                });
+                return;
+            }
+            window.location.assign(this.href);
+        });
+    frappe.app.sidebar.wrapper.find('a[href^="/desk/parent-dashboard#"]').removeAttr("target");
+
+    initializeParentDashboard();
+}
+
+if (frappe.pages) {
+    frappe.pages["parent-dashboard"].on_page_load = mountParentDeskPage;
+} else if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", initializeParentDashboard, { once: true });
+} else {
+    initializeParentDashboard();
+}
+
+function initializeParentDashboard() {
     "use strict";
 
     const validViews = new Set(["home", "children", "consent", "assessments", "reports", "navigator", "sessions", "profile", "help"]);
+    const sidebarLabels = {
+        home: "Home",
+        children: "My Children",
+        consent: "Consent & Permissions",
+        assessments: "Assessment Status",
+        reports: "Career Reports",
+        navigator: "My Navigator",
+        sessions: "Sessions",
+        profile: "My Profile",
+        help: "Help & FAQ",
+    };
     let dashboardData = { children: [], attention_items: [] };
     let selectedStudent = null;
     let currentView = "home";
@@ -303,8 +365,30 @@
         if (!target) return;
         const renderers = { home: renderHome, children: renderChildren, consent: renderConsent, assessments: renderAssessments, reports: renderReports, navigator: renderNavigator, sessions: renderSessions, profile: renderProfile, help: renderHelp };
         target.innerHTML = (renderers[currentView] || renderHome)();
-        document.querySelectorAll(".jcnp-parent-nav[data-view]").forEach(function (link) { link.classList.toggle("active", link.dataset.view === currentView); });
+        document.querySelectorAll(".jcnp-parent-nav[data-view]").forEach(function (link) {
+            const isActive = link.dataset.view === currentView;
+            link.classList.toggle("active", isActive);
+            if (isActive) link.setAttribute("aria-current", "page");
+            else link.removeAttribute("aria-current");
+        });
+        updateParentSidebarActive();
         window.scrollTo({ top: 0, behavior: "auto" });
+    }
+
+    function updateParentSidebarActive() {
+        const applyActiveState = function () {
+            document.querySelectorAll(".body-sidebar .standard-sidebar-item.active-sidebar")
+                .forEach(function (item) { item.classList.remove("active-sidebar"); });
+
+            const activeLabel = sidebarLabels[currentView] || sidebarLabels.home;
+            const activeItem = Array.from(document.querySelectorAll(".body-sidebar .sidebar-item-container"))
+                .find(function (item) { return item.getAttribute("item-name") === activeLabel; });
+            activeItem?.querySelector(":scope > .standard-sidebar-item")?.classList.add("active-sidebar");
+        };
+
+        applyActiveState();
+        requestAnimationFrame(applyActiveState);
+        setTimeout(applyActiveState, 150);
     }
 
     function setView(view, updateHash) {
@@ -373,7 +457,7 @@
     function showError(error) {
         console.error("Parent Dashboard Error:", error);
         const loading = document.getElementById("parent-dashboard-loading");
-        if (loading) loading.innerHTML = '<div class="jcnp-parent-error"><h3>Unable to load dashboard</h3><p>Please refresh and try again.</p></div>';
+        if (loading) loading.innerHTML = '<div class="jcnp-parent-error"><h3>Unable to load dashboard</h3><p>Please try again.</p><button type="button" class="jcnp-action-secondary" data-parent-retry>Try again</button></div>';
     }
 
     function loadDashboard() {
@@ -393,6 +477,12 @@
             frappe.call({ method: "logout", callback: function () { window.location.href = "/jcnp-login"; } });
         });
         document.addEventListener("click", function (event) {
+            if (event.target.closest("[data-parent-retry]")) {
+                const loading = document.getElementById("parent-dashboard-loading");
+                if (loading) loading.textContent = "Loading dashboard...";
+                loadDashboard();
+                return;
+            }
             const nav = event.target.closest(".jcnp-parent-nav[data-view]");
             if (nav) { event.preventDefault(); setView(nav.dataset.view, true); return; }
             const button = event.target.closest("[data-action][data-student]");
@@ -401,7 +491,6 @@
         window.addEventListener("hashchange", function () { setView(window.location.hash.slice(1), false); });
     }
 
-    function init() { bindEvents(); loadDashboard(); }
-    if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
-    else init();
-})();
+    bindEvents();
+    loadDashboard();
+}

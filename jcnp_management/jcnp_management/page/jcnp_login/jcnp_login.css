@@ -1,0 +1,575 @@
+/* =========================================================
+   JCNP — PORTAL LOGIN
+   Clean Frappe Page UI
+   ========================================================= */
+
+
+/* =========================================================
+   HIDE FRAPPE DESK CHROME
+   ========================================================= */
+
+body:has(.jcnp-login-page) {
+    background: #f7f8fc !important;
+}
+
+body:has(.jcnp-login-page) .navbar,
+body:has(.jcnp-login-page) .desk-sidebar,
+body:has(.jcnp-login-page) .layout-side-section,
+body:has(.jcnp-login-page) .standard-sidebar,
+body:has(.jcnp-login-page) .sidebar-items,
+body:has(.jcnp-login-page) .page-head,
+body:has(.jcnp-login-page) .page-head-content {
+    display: none !important;
+}
+
+body:has(.jcnp-login-page) .layout-main-section-wrapper {
+    width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+}
+
+body:has(.jcnp-login-page) .layout-main-section {
+    width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border: 0 !important;
+}
+
+body:has(.jcnp-login-page) .page-container {
+    width: 100% !important;
+    max-width: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+}
+
+
+/* =========================================================
+   PAGE BACKGROUND
+   ========================================================= */
+
+.jcnp-login-page {
+    width: 100%;
+    min-height: 100vh;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 32px 20px;
+
+    box-sizing: border-box;
+
+    background:
+        radial-gradient(
+            circle at 50% 0%,
+            #eef2ff 0%,
+            #f7f8fc 42%,
+            #f7f8fc 100%
+        );
+}
+
+
+/* =========================================================
+   LOGIN CARD
+   ========================================================= */
+
+.jcnp-login-card {
+    width: 100%;
+    max-width: 450px;
+
+    background: #ffffff;
+
+    border: 1px solid #e8eaf0;
+    border-radius: 20px;
+
+    overflow: hidden;
+
+    box-shadow:
+        0 20px 60px rgba(15, 23, 42, 0.08),
+        0 4px 14px rgba(15, 23, 42, 0.04);
+}
+
+
+/* =========================================================
+   BRAND
+   ========================================================= */
+
+.jcnp-login-brand {
+    display: flex;
+    align-items: center;
+
+    gap: 14px;
+
+    padding: 28px 34px;
+
+    border-bottom: 1px solid #f0f1f5;
+}
+
+.jcnp-logo {
+    width: 50px;
+    height: 50px;
+
+    flex: 0 0 50px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 14px;
+
+    background: #111827;
+
+    color: #ffffff;
+
+    font-size: 15px;
+    font-weight: 800;
+
+    letter-spacing: 0.4px;
+
+    box-shadow:
+        0 5px 12px rgba(17, 24, 39, 0.16);
+}
+
+.jcnp-brand-text {
+    display: flex;
+    flex-direction: column;
+
+    gap: 3px;
+}
+
+.jcnp-brand-text strong {
+    color: #111827;
+
+    font-size: 15px;
+    line-height: 1.3;
+
+    font-weight: 700;
+}
+
+.jcnp-brand-text span {
+    color: #737b8c;
+
+    font-size: 12px;
+    line-height: 1.4;
+}
+
+
+/* =========================================================
+   LOGIN CONTENT
+   ========================================================= */
+
+.jcnp-login-content {
+    padding: 36px 34px 30px;
+}
+
+.jcnp-login-content h1 {
+    margin: 0;
+
+    color: #111827;
+
+    font-size: 30px;
+    line-height: 1.2;
+
+    font-weight: 750;
+
+    letter-spacing: -0.5px;
+}
+
+.jcnp-login-subtitle {
+    margin: 10px 0 30px;
+
+    color: #6b7280;
+
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+
+/* =========================================================
+   FORM GROUP
+   ========================================================= */
+
+.jcnp-form-group {
+    margin-bottom: 20px;
+}
+
+.jcnp-form-group label {
+    display: block;
+
+    margin-bottom: 8px;
+
+    color: #374151;
+
+    font-size: 13px;
+    line-height: 1.4;
+
+    font-weight: 600;
+}
+
+
+/* =========================================================
+   PASSWORD LABEL
+   ========================================================= */
+
+.jcnp-password-label {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    margin-bottom: 8px;
+}
+
+.jcnp-password-label label {
+    margin: 0;
+}
+
+.jcnp-forgot-password {
+    color: #2563eb;
+
+    font-size: 12px;
+    font-weight: 600;
+
+    text-decoration: none;
+}
+
+.jcnp-forgot-password:hover {
+    color: #1d4ed8;
+    text-decoration: underline;
+}
+
+
+/* =========================================================
+   INPUT
+   ========================================================= */
+
+.jcnp-input,
+.jcnp-login-page .form-control {
+    width: 100%;
+    height: 48px;
+
+    box-sizing: border-box;
+
+    padding: 0 14px;
+
+    border: 1px solid #d7dbe3;
+    border-radius: 10px;
+
+    background: #ffffff;
+
+    color: #111827;
+
+    font-family: inherit;
+
+    font-size: 14px;
+
+    outline: none;
+
+    box-shadow: none;
+
+    transition:
+        border-color 0.15s ease,
+        box-shadow 0.15s ease,
+        background 0.15s ease;
+}
+
+.jcnp-input::placeholder,
+.jcnp-login-page .form-control::placeholder {
+    color: #a0a7b4;
+}
+
+.jcnp-input:hover,
+.jcnp-login-page .form-control:hover {
+    border-color: #b9bfca;
+}
+
+.jcnp-input:focus,
+.jcnp-login-page .form-control:focus {
+    border-color: #2563eb !important;
+
+    background: #ffffff !important;
+
+    box-shadow:
+        0 0 0 3px rgba(37, 99, 235, 0.10) !important;
+}
+
+
+/* =========================================================
+   PASSWORD WRAPPER
+   ========================================================= */
+
+.jcnp-password-wrapper {
+    position: relative;
+
+    width: 100%;
+}
+
+.jcnp-password-wrapper .jcnp-input,
+.jcnp-password-wrapper .form-control {
+    padding-right: 72px;
+}
+
+
+/* =========================================================
+   SHOW / HIDE PASSWORD
+   ========================================================= */
+
+.jcnp-password-toggle,
+.jcnp-show-password {
+    position: absolute;
+
+    right: 12px;
+    top: 50%;
+
+    transform: translateY(-50%);
+
+    height: 30px;
+
+    padding: 0 5px;
+
+    border: 0;
+
+    background: transparent;
+
+    color: #2563eb;
+
+    font-family: inherit;
+
+    font-size: 12px;
+    font-weight: 600;
+
+    cursor: pointer;
+
+    outline: none;
+}
+
+.jcnp-password-toggle:hover,
+.jcnp-show-password:hover {
+    color: #1d4ed8;
+}
+
+
+/* =========================================================
+   LOGIN BUTTON
+   ========================================================= */
+
+.jcnp-login-button {
+    width: 100%;
+    height: 48px;
+
+    margin-top: 4px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border: 0;
+    border-radius: 10px;
+
+    background: #111827;
+
+    color: #ffffff;
+
+    font-family: inherit;
+
+    font-size: 14px;
+    font-weight: 650;
+
+    cursor: pointer;
+
+    box-shadow:
+        0 4px 10px rgba(17, 24, 39, 0.12);
+
+    transition:
+        background 0.15s ease,
+        box-shadow 0.15s ease,
+        transform 0.1s ease;
+}
+
+.jcnp-login-button:hover {
+    background: #1f2937;
+
+    box-shadow:
+        0 6px 14px rgba(17, 24, 39, 0.16);
+}
+
+.jcnp-login-button:active {
+    transform: translateY(1px);
+}
+
+.jcnp-login-button:disabled {
+    opacity: 0.65;
+
+    cursor: not-allowed;
+
+    box-shadow: none;
+}
+
+
+/* =========================================================
+   LOGIN MESSAGE
+   ========================================================= */
+
+.jcnp-login-message {
+    min-height: 20px;
+
+    margin-top: 12px;
+
+    text-align: center;
+
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+.jcnp-login-message.error {
+    color: #dc2626;
+}
+
+.jcnp-login-message.success {
+    color: #16a34a;
+}
+
+
+/* =========================================================
+   REGISTER
+   ========================================================= */
+
+.jcnp-register {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 5px;
+
+    margin-top: 26px;
+
+    color: #737b8c;
+
+    font-size: 13px;
+}
+
+.jcnp-register a {
+    color: #2563eb;
+
+    font-weight: 650;
+
+    text-decoration: none;
+}
+
+.jcnp-register a:hover {
+    color: #1d4ed8;
+
+    text-decoration: underline;
+}
+
+
+/* =========================================================
+   FOOTER
+   ========================================================= */
+
+.jcnp-login-footer {
+    padding: 18px 24px;
+
+    border-top: 1px solid #f0f1f5;
+
+    color: #9aa1ad;
+
+    text-align: center;
+
+    font-size: 11px;
+    line-height: 1.5;
+}
+
+.jcnp-login-footer span {
+    margin: 0 5px;
+}
+
+
+/* =========================================================
+   REMOVE FRAPPE DEFAULT EFFECTS
+   ========================================================= */
+
+.jcnp-login-page .btn {
+    box-shadow: none;
+}
+
+.jcnp-login-page input,
+.jcnp-login-page button {
+    font-family: inherit;
+}
+
+.jcnp-login-page button:focus {
+    outline: none;
+}
+
+
+/* =========================================================
+   MOBILE
+   ========================================================= */
+
+@media (max-width: 600px) {
+
+    .jcnp-login-page {
+        min-height: 100vh;
+
+        padding: 18px 14px;
+    }
+
+    .jcnp-login-card {
+        max-width: 100%;
+
+        border-radius: 16px;
+    }
+
+    .jcnp-login-brand {
+        padding: 24px 22px;
+    }
+
+    .jcnp-logo {
+        width: 46px;
+        height: 46px;
+
+        flex-basis: 46px;
+    }
+
+    .jcnp-login-content {
+        padding: 28px 22px 24px;
+    }
+
+    .jcnp-login-content h1 {
+        font-size: 26px;
+    }
+
+    .jcnp-login-subtitle {
+        margin-bottom: 26px;
+    }
+}
+
+
+/* =========================================================
+   SMALL MOBILE
+   ========================================================= */
+
+@media (max-width: 380px) {
+
+    .jcnp-login-page {
+        padding: 12px 10px;
+    }
+
+    .jcnp-login-brand {
+        padding: 20px 18px;
+    } 
+
+    .jcnp-login-content {
+        padding: 24px 18px 22px;
+    }
+
+    .jcnp-login-content h1 {
+        font-size: 24px;
+    }
+
+    .jcnp-register {
+        flex-direction: column;
+
+        gap: 3px;
+    }
+}

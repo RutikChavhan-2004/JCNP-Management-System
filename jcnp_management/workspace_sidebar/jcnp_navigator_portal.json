@@ -1,0 +1,22 @@
+{
+ "app": "jcnp_management",
+ "docstatus": 0,
+ "doctype": "Workspace Sidebar",
+ "header_icon": "compass",
+ "items": [
+  {"icon": "home", "label": "My Work", "link_type": "URL", "type": "Link", "url": "/desk/navigator-dashboard#home"},
+  {"icon": "users", "label": "My Students", "link_type": "URL", "type": "Link", "url": "/desk/navigator-dashboard#students"},
+  {"icon": "calendar", "label": "Upcoming Sessions", "link_type": "URL", "type": "Link", "url": "/desk/navigator-dashboard#upcoming"},
+  {"icon": "clock", "label": "Session Log", "link_type": "URL", "type": "Link", "url": "/desk/navigator-dashboard#sessions"},
+  {"icon": "file-text", "label": "Student Reports", "link_type": "URL", "type": "Link", "url": "/desk/navigator-dashboard#reports"},
+  {"link_type": "URL", "type": "Spacer"},
+  {"icon": "user", "label": "My Profile", "link_type": "URL", "type": "Link", "url": "/desk/navigator-dashboard#profile"},
+  {"icon": "settings", "label": "Availability", "link_type": "URL", "type": "Link", "url": "/desk/navigator-dashboard#availability"},
+  {"icon": "log-out", "label": "Logout", "link_type": "URL", "type": "Link", "url": "/desk/navigator-dashboard#logout"},
+  {"icon": "help", "label": "Programme Resources", "link_type": "URL", "type": "Link", "url": "/desk/navigator-dashboard#resources"}
+ ],
+ "module": "JCNP Management",
+ "name": "JCNP Navigator Portal",
+ "standard": 1,
+ "title": "JCNP Navigator Portal"
+}

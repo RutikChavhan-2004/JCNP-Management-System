@@ -1,0 +1,25 @@
+<!-- jinja -->
+{% include "www/student_dashboard/student_dashboard.html" %}
+<style>
+#student-dashboard-page > .portal-header,
+#student-dashboard-page > .portal-body > .sidebar { display: none !important; }
+#student-dashboard-page > .portal-body { display: block; min-height: 0; }
+#student-dashboard-page .main { padding: 20px 0 60px; }
+#student-dashboard-page .content { max-width: 980px; }
+#student-dashboard-page {
+    min-height: 0;
+    --text: var(--text-color, #171717);
+    --muted: var(--text-muted, #6b7280);
+    --line: var(--border-color, #dfe1e5);
+    font-family: var(--font-stack, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif);
+}
+#student-dashboard-page .welcome h1,
+#student-dashboard-page .student-page-heading h1,
+#student-dashboard-page .navigator-heading h2 { font-weight: 600; }
+#student-dashboard-page .section-title,
+#student-dashboard-page .navigator-heading small,
+#student-dashboard-page .career-stream-title { color: var(--text-muted, #6b7280); font-weight: 500; }
+#student-dashboard-page .progress-row strong,
+#student-dashboard-page .rank-top strong,
+#student-dashboard-page .session-row strong { font-weight: 500; }
+</style>

@@ -26,7 +26,8 @@
     }
 
     function head(crumb, title, subtitle) {
-        return `<div class="a-crumb">${escapeHtml(crumb)}</div><h1 class="a-title">${escapeHtml(title)}</h1><p class="a-subtitle">${escapeHtml(subtitle)}</p>`;
+        const notificationCount = (data && data.notifications || []).length;
+        return `<div class="a-page-head"><div><div class="a-crumb">${escapeHtml(crumb)}</div><h1 class="a-title">${escapeHtml(title)}</h1><p class="a-subtitle">${escapeHtml(subtitle)}</p></div><div class="a-page-actions"><button class="a-btn" data-open-calendar>Calendar</button><button class="a-btn" data-open-notifications>Notifications${notificationCount ? ` (${notificationCount})` : ""}</button></div></div>`;
     }
 
     function pill(value, display) {
@@ -37,18 +38,35 @@
         return pill(status === "Completed" ? "done" : status, status || "Not Started");
     }
 
-    function table(headers, rows, emptyText) {
+    function assessmentResultButton(student, type, assessment, compact) {
+        const status = (assessment || {}).assessment_status || "Not Started";
+        if (status !== "Completed") return assessmentPill(status);
+        return `<button type="button" class="a-btn${compact ? " compact" : ""}" data-assessment-result data-student="${escapeHtml(student)}" data-assessment-type="${escapeHtml(type)}">${compact ? (type === "mi" ? "MI result" : "RIASEC result") : "View result"}</button>`;
+    }
+
+    function docLink(doctype, name, label) {
+        if (!name) return escapeHtml(label || "—");
+        return `<a class="a-record-link" href="/app/${encodeURIComponent(doctype)}/${encodeURIComponent(name)}">${escapeHtml(label || name)}</a>`;
+    }
+
+    function table(headers, rows, emptyText, statusColumn) {
         if (!rows.length) return `<div class="a-card"><div class="a-empty">${escapeHtml(emptyText || "No records found.")}</div></div>`;
-        return `<div class="a-card a-table-wrap"><table class="a-table"><thead><tr>${headers.map(function (header) { return `<th>${escapeHtml(header)}</th>`; }).join("")}</tr></thead><tbody>${rows.map(function (row) { return `<tr>${row.map(function (cell) { return `<td>${cell}</td>`; }).join("")}</tr>`; }).join("")}</tbody></table></div>`;
+        const statusFilter = Number.isInteger(statusColumn) ? '<select class="a-search" data-table-status aria-label="Filter by status"><option value="">All statuses</option><option>Proposed</option><option>Confirmed</option><option>Scheduled</option><option>In Progress</option><option>Completed</option><option>Cancelled</option></select>' : "";
+        return `<div class="a-table-group"><div class="a-table-tools">${statusFilter}<input type="search" class="a-search" data-table-search placeholder="Search records…" aria-label="Search records"></div><div class="a-card a-table-wrap"><table class="a-table"><thead><tr>${headers.map(function (header) { return `<th>${escapeHtml(header)}</th>`; }).join("")}</tr></thead><tbody>${rows.map(function (row) { const status = Number.isInteger(statusColumn) ? String(row[statusColumn] || "").replace(/<[^>]*>/g, "").trim().toLowerCase() : ""; return `<tr data-status="${escapeHtml(status)}">${row.map(function (cell) { return `<td>${cell}</td>`; }).join("")}</tr>`; }).join("")}</tbody></table></div></div>`;
     }
 
     function renderHome() {
         const c = data.counts || {};
         const recent = (data.sessions || []).slice(0, 8).map(function (session) {
-            return [escapeHtml(session.navigator_name || "—"), escapeHtml(session.student_name || "—"), formatDate(session.session_date), pill(session.status)];
+            return [
+                docLink("navigator-profile", session.navigator, session.navigator_name || session.navigator || "—"),
+                docLink("student", session.student, session.student_name || session.student || "—"),
+                docLink("navigation-session", session.name, formatDate(session.session_date)),
+                pill(session.status),
+            ];
         });
         return head("Programme", "Programme dashboard", "A live snapshot of JCNP — enrolment, testing progress, and what needs action today.")
-            + `<div class="a-grid3"><div class="a-number"><label>Students enrolled</label><strong>${c.students || 0}</strong><small>programme total</small></div><div class="a-number"><label>Both tests done</label><strong>${c.both_tests_done || 0}</strong><small>of ${c.students || 0} enrolled</small></div><div class="a-number"><label>Sessions held</label><strong>${c.sessions || 0}</strong><small>across all navigators</small></div></div>`
+            + `<div class="a-grid3"><button type="button" class="a-number a-clickable" data-go="students"><label>Students enrolled</label><strong>${c.students || 0}</strong><small>Open Student Register</small></button><button type="button" class="a-number a-clickable" data-go="assessments"><label>Both tests done</label><strong>${c.both_tests_done || 0}</strong><small>Open Assessments · ${c.students || 0} enrolled</small></button><button type="button" class="a-number a-clickable" data-go="sessions"><label>Sessions held</label><strong>${c.sessions || 0}</strong><small>Open Counselling Sessions</small></button></div>`
             + `<section class="a-section"><div class="a-section-title">Needs attention</div><div class="a-shortcuts"><button class="a-shortcut" data-go="assignments"><span class="a-shortcut-icon">⚑</span><span><strong>${c.awaiting_assignment || 0}</strong><small>Awaiting assignment</small></span></button><button class="a-shortcut" data-go="students"><span class="a-shortcut-icon">▤</span><span><strong>${c.tests_pending || 0}</strong><small>Tests pending</small></span></button><button class="a-shortcut" data-go="navigators"><span class="a-shortcut-icon">✓</span><span><strong>${c.navigator_applications || 0}</strong><small>Navigator applications</small></span></button></div></section>`
             + `<section class="a-section"><div class="a-section-title">Recent activity</div>${table(["Navigator", "Student", "Date", "Status"], recent, "No counselling sessions have been logged yet.")}</section>`;
     }
@@ -58,10 +76,10 @@
             const student = row.student || {};
             const navigator = row.navigator || {};
             return [
-                `<strong>${escapeHtml(student.full_name || student.name)}</strong>`,
+                docLink("student", student.name, student.full_name || student.name),
                 escapeHtml(student.class ? `Class ${student.class}` : "—"),
-                assessmentPill((row.mi || {}).assessment_status),
-                assessmentPill((row.riasec || {}).assessment_status),
+                assessmentResultButton(student.name, "mi", row.mi, true),
+                assessmentResultButton(student.name, "riasec", row.riasec, true),
                 escapeHtml(fullName(navigator, "navigator_name", "navigator_last_name", "Unassigned")),
             ];
         });
@@ -74,7 +92,7 @@
             const children = students.filter(function (row) { return row.student.parent_profile === parent.name; }).map(function (row) { return row.student.full_name; });
             const relevantConsent = (data.consents || []).find(function (consent) { return consent.parent_profile === parent.name; });
             return [
-                `<strong>${escapeHtml(fullName(parent, "first_name", "last_name", parent.name))}</strong>`,
+                docLink("parent-profile", parent.name, fullName(parent, "first_name", "last_name", parent.name)),
                 escapeHtml(children.join(", ") || "—"),
                 relevantConsent ? pill(relevantConsent.consent_status) : pill("Pending"),
                 escapeHtml(parent.email || "—"),
@@ -94,7 +112,7 @@
                 ? `<a class="a-btn" href="/app/navigator-profile/${encodeURIComponent(nav.name)}">Review</a> <button class="a-btn primary" data-approve-navigator="${escapeHtml(nav.name)}">Approve</button>`
                 : `<a class="a-btn" href="/app/navigator-profile/${encodeURIComponent(nav.name)}">View</a>`;
             return [
-                `<strong>${escapeHtml(name)}</strong>`,
+                docLink("navigator-profile", nav.name, name),
                 escapeHtml(nav.assigned_students || 0),
                 escapeHtml(nav.hours_per_month ? `${nav.hours_per_month} hours/month` : "—"),
                 escapeHtml(nav.city || "—"),
@@ -110,16 +128,19 @@
     function renderAssessments() {
         const rows = (data.students || []).map(function (row) {
             const assessment = assessmentTab === "mi" ? row.mi || {} : row.riasec || {};
+            const result = assessmentTab === "mi" ? assessment.top_mi_domain : assessment.holland_code;
+            const status = assessmentPill(assessment.assessment_status);
             return [
-                `<strong>${escapeHtml(row.student.full_name || row.student.name)}</strong>`,
+                docLink("student", row.student.name, row.student.full_name || row.student.name),
                 escapeHtml(row.student.class ? `Class ${row.student.class}` : "—"),
-                assessmentPill(assessment.assessment_status),
+                status,
+                assessment.assessment_status === "Completed" ? `${result ? `<strong>${escapeHtml(result)}</strong> ` : ""}${assessmentResultButton(row.student.name, assessmentTab, assessment)}` : "—",
                 formatDate(assessment.completed_on),
             ];
         });
         return head("Assessments", "Assessments", "MI and RIASEC completion across all students.")
             + `<div class="a-tabs"><button class="a-tab ${assessmentTab === "mi" ? "active" : ""}" data-assessment-tab="mi">MI Results</button><button class="a-tab ${assessmentTab === "riasec" ? "active" : ""}" data-assessment-tab="riasec">RIASEC Results</button></div>`
-            + table(["Student", "Class", "Status", "Completed"], rows, "No assessment records found.");
+            + table(["Student", "Class", "Status", "Result", "Completed"], rows, "No assessment records found.");
     }
 
     function renderReports() {
@@ -127,10 +148,10 @@
             const report = row.report || {};
             const navigator = row.navigator || {};
             return [
-                `<strong>${escapeHtml(row.student.full_name || row.student.name)}</strong>`,
+                docLink("student", row.student.name, row.student.full_name || row.student.name),
                 `<strong>${escapeHtml(report.holland_code || (row.riasec || {}).holland_code || "—")}</strong>`,
                 escapeHtml(fullName(navigator, "navigator_name", "navigator_last_name", "Unassigned")),
-                report.report_pdf ? `<a class="a-btn" href="${escapeHtml(report.report_pdf)}" target="_blank" rel="noopener">↓ PDF</a>` : pill(report.report_status || "Pending"),
+                `${docLink("career-report", report.name, "View details")} <a class="a-btn" href="${escapeHtml(report.report_pdf || `/printview?doctype=Career%20Report&name=${encodeURIComponent(report.name)}&format=Standard&no_letterhead=0`)}" target="_blank" rel="noopener">↓ PDF</a>`,
             ];
         });
         return head("Career Reports", "Career reports", "Reports are generated automatically after both assessments are completed.") + `<section class="a-section">${table(["Student", "Holland code", "Navigator", "Action"], rows, "No career reports have been generated yet.")}</section>`;
@@ -143,30 +164,51 @@
     }
 
     function renderAssignments() {
+        const assigned = (data.students || []).filter(function (row) {
+            return row.assignment;
+        });
         const waiting = (data.students || []).filter(function (row) {
             return (row.mi || {}).assessment_status === "Completed" && (row.riasec || {}).assessment_status === "Completed" && !row.assignment;
         });
-        const rows = waiting.map(function (row) {
+        const assignedRows = assigned.map(function (row) {
+            const navigator = row.navigator || {};
             return [
-                `<strong>${escapeHtml(row.student.full_name || row.student.name)}</strong>`,
+                docLink("student", row.student.name, row.student.full_name || row.student.name),
+                docLink("navigator-profile", navigator.name, fullName(navigator, "navigator_name", "navigator_last_name", navigator.name)),
+                formatDate(row.assignment.assigned_on),
+                pill(row.assignment.assignment_status || "Assigned"),
+                `<button class="a-btn" data-cancel-assignment="${escapeHtml(row.assignment.name)}" data-student-name="${escapeHtml(row.student.full_name || row.student.name)}">Cancel</button>`,
+            ];
+        });
+        const waitingRows = waiting.map(function (row) {
+            return [
+                docLink("student", row.student.name, row.student.full_name || row.student.name),
                 escapeHtml(row.student.class ? `Class ${row.student.class}` : "—"),
                 `<strong>${escapeHtml((row.riasec || {}).holland_code || "—")}</strong>`,
                 `<select class="a-select" data-nav-for="${escapeHtml(row.student.name)}"><option value="">Choose navigator…</option>${activeNavigatorOptions()}</select> <button class="a-btn primary" data-assign="${escapeHtml(row.student.name)}">Assign</button>`,
             ];
         });
-        return head("Assignments", "Navigator assignments", "Students who completed both assessments and are waiting for a navigator.") + `<section class="a-section">${table(["Student", "Class", "Holland code", "Assign to"], rows, "Every assessment-ready student has a navigator assigned.")}</section>`;
+        return head("Assignments", "Navigator assignments", "Assign, review, or cancel a student's current Navigator assignment.")
+            + `<section class="a-section"><div class="a-section-title">Current assignments</div>${table(["Student", "Navigator", "Assigned", "Status", "Action"], assignedRows, "No active Navigator assignments.")}</section>`
+            + `<section class="a-section"><div class="a-section-title">Awaiting assignment</div>${table(["Student", "Class", "Holland code", "Assign to"], waitingRows, "Every assessment-ready student has a Navigator assigned.")}</section>`;
     }
 
     function renderSessions() {
         const rows = (data.sessions || []).map(function (session) {
-            return [escapeHtml(session.navigator_name || "—"), escapeHtml(session.student_name || "—"), formatDate(session.session_date), escapeHtml(session.session_mode || "—"), pill(session.status)];
+            const canCancel = ["Proposed", "Confirmed", "Scheduled", "In Progress"].includes(session.status);
+            const action = session.status === "Completed"
+                ? `<button class="a-btn" data-edit-session-log="${escapeHtml(session.name)}">Edit log</button>`
+                : canCancel
+                ? `<button class="a-btn" data-reschedule-session="${escapeHtml(session.name)}">Reschedule</button> <button class="a-btn danger" data-cancel-session="${escapeHtml(session.name)}" data-session-student="${escapeHtml(session.student_name || session.student || "this student")}">Cancel</button>`
+                : "—";
+            return [docLink("navigator-profile", session.navigator, session.navigator_name || session.navigator), docLink("student", session.student, session.student_name || session.student), docLink("navigation-session", session.name, formatDate(session.session_date)), escapeHtml(session.session_mode || "—"), pill(session.status), action];
         });
-        return head("Counselling Sessions", "Counselling sessions", "Every session logged by a navigator.") + `<section class="a-section">${table(["Navigator", "Student", "Date", "Mode", "Status"], rows, "No counselling sessions found.")}</section>`;
+        return head("Counselling Sessions", "Counselling sessions", "Every session logged by a navigator.") + `<section class="a-section">${table(["Navigator", "Student", "Date", "Mode", "Status", "Action"], rows, "No counselling sessions found.", 4)}</section>`;
     }
 
     function renderConsent() {
         const rows = (data.consents || []).map(function (consent) {
-            return [escapeHtml(consent.student_name || "—"), escapeHtml(consent.parent_name || "—"), pill(consent.consent_status), formatDate(consent.consent_date || consent.consented_on), escapeHtml(consent.consent_version || "—")];
+            return [docLink("student", consent.student, consent.student_name || consent.student), docLink("parent-profile", consent.parent_profile, consent.parent_name || consent.parent_profile), docLink("guardian-consent", consent.name, consent.consent_status || "View"), formatDate(consent.consent_date || consent.consented_on), escapeHtml(consent.consent_version || "—")];
         });
         return head("Consent Register", "Consent register", "Guardian consent status for enrolled students.") + `<section class="a-section">${table(["Student", "Parent / Guardian", "Status", "Date", "Version"], rows, "No consent records found.")}</section>`;
     }
@@ -201,9 +243,17 @@
 
     function showView(view) {
         const selected = views[view] ? view : "home";
-        document.querySelectorAll("[data-view]").forEach(function (button) { button.classList.toggle("active", button.dataset.view === selected); });
+        document.querySelectorAll("[data-view]").forEach(function (button) {
+            const isActive = button.dataset.view === selected;
+            button.classList.toggle("active", isActive);
+            if (isActive) button.setAttribute("aria-current", "page");
+            else button.removeAttribute("aria-current");
+        });
         document.getElementById("a-content").innerHTML = views[selected]();
-        if (window.location.hash !== `#${selected}`) history.replaceState(null, "", `#${selected}`);
+        if (window.location.hash !== `#${selected}`) {
+            history.replaceState(null, "", `#${selected}`);
+            window.dispatchEvent(new HashChangeEvent("hashchange"));
+        }
         window.scrollTo({ top: 0, behavior: "auto" });
     }
 
@@ -216,7 +266,7 @@
 
     function showError(error) {
         console.error("Admin dashboard error:", error);
-        document.getElementById("a-content").innerHTML = '<div class="a-error"><strong>Unable to load admin dashboard.</strong><p>Please refresh the page or check your JCNP Admin role.</p></div>';
+        document.getElementById("a-content").innerHTML = '<div class="a-error"><strong>Unable to load admin dashboard.</strong><p>Please try again or check your JCNP Admin role.</p><button type="button" class="a-btn" data-retry-dashboard>Try again</button></div>';
     }
 
     function loadDashboard(view) {
@@ -232,9 +282,61 @@
         });
     }
 
+    function openAdminNotifications() {
+        const notifications = data.notifications || [];
+        const dialog = new frappe.ui.Dialog({
+            title: "Notifications",
+            fields: [{ fieldname: "items", fieldtype: "HTML" }],
+            primary_action_label: notifications.length ? "Mark all as read" : "Close",
+            primary_action: function () {
+                if (!notifications.length) return dialog.hide();
+                frappe.call({
+                    method: "jcnp_management.api.mark_portal_notifications_read",
+                    args: { notifications: notifications.map(function (item) { return item.name; }) },
+                    callback: function () { data.notifications = []; dialog.hide(); showView(window.location.hash.slice(1) || "home"); },
+                });
+            },
+        });
+        const html = notifications.length ? notifications.map(function (item) {
+            return `<a class="a-notification" href="${escapeHtml(item.link || "/desk/admin-dashboard#sessions")}"><strong>${escapeHtml(item.subject || "JCNP update")}</strong><span>${escapeHtml(item.email_content || "Open session details")}</span></a>`;
+        }).join("") : '<div class="a-empty">You are all caught up.</div>';
+        dialog.fields_dict.items.$wrapper.html(html);
+        dialog.show();
+    }
+
+    function openAssessmentResult(student, type) {
+        frappe.call({
+            method: "jcnp_management.api.get_assessment_result",
+            args: { student: student, assessment_type: type },
+            freeze: true,
+            freeze_message: "Loading assessment result…",
+            callback: function (response) {
+                const result = response.message;
+                if (!result) return;
+                const domains = (result.domains || []).map(function (item, index) {
+                    const percentage = Math.max(0, Math.min(100, Number(item.percentage) || 0));
+                    return `<div class="a-result-row"><div><strong>${escapeHtml(item.name)}</strong>${index === 0 ? '<span class="a-pill done">Top</span>' : ""}<span>${escapeHtml(percentage.toFixed(0))}%</span></div><div class="a-track"><i style="width:${percentage}%"></i></div></div>`;
+                }).join("");
+                const responses = (result.responses || []).length ? `<details class="a-result-responses"><summary>View ${result.responses.length} responses</summary>${result.responses.map(function (item) { return `<div><span>${escapeHtml(item.question_no)}. ${escapeHtml(item.question || item.domain)}</span><strong>${escapeHtml(item.score || "—")} / 4</strong></div>`; }).join("")}</details>` : '<div class="a-note">This imported result contains domain scores only.</div>';
+                const dialog = new frappe.ui.Dialog({ title: `${type === "mi" ? "MI" : "RIASEC"} result · ${result.student_name}`, size: "large", fields: [{ fieldname: "result", fieldtype: "HTML" }], primary_action_label: "Close", primary_action: function () { dialog.hide(); } });
+                dialog.fields_dict.result.$wrapper.html(`<div class="a-result-summary"><strong>${escapeHtml(result.summary || "Completed")}</strong><span>${escapeHtml(result.profile_band || "")} · ${formatDate(result.completed_on)}</span></div><div class="a-results">${domains}</div>${responses}`);
+                dialog.show();
+            },
+        });
+    }
+
     document.addEventListener("click", function (event) {
+        if (event.target.closest("[data-retry-dashboard]")) {
+            document.getElementById("a-content").innerHTML = '<div class="a-loading">Loading programme dashboard…</div>';
+            loadDashboard();
+            return;
+        }
         const viewButton = event.target.closest("[data-view],[data-go]");
         if (viewButton && data) showView(viewButton.dataset.view || viewButton.dataset.go);
+        if (event.target.closest("[data-open-calendar]")) window.location.assign("/app/navigation-session/view/calendar");
+        if (event.target.closest("[data-open-notifications]") && data) openAdminNotifications();
+        const resultButton = event.target.closest("[data-assessment-result]");
+        if (resultButton && data) openAssessmentResult(resultButton.dataset.student, resultButton.dataset.assessmentType);
 
         const navTabButton = event.target.closest("[data-nav-tab]");
         if (navTabButton) { navigatorTab = navTabButton.dataset.navTab; showView("navigators"); }
@@ -282,11 +384,131 @@
                 error: function () { assignButton.disabled = false; },
             });
         }
+
+        const cancelAssignmentButton = event.target.closest("[data-cancel-assignment]");
+        if (cancelAssignmentButton) {
+            const assignment = cancelAssignmentButton.dataset.cancelAssignment;
+            const studentName = cancelAssignmentButton.dataset.studentName || "this student";
+            frappe.confirm(
+                `Cancel the Navigator assignment for ${escapeHtml(studentName)}? The student can be assigned to another Navigator afterwards.`,
+                function () {
+                    cancelAssignmentButton.disabled = true;
+                    frappe.call({
+                        method: "jcnp_management.api.cancel_navigator_assignment",
+                        args: { assignment: assignment },
+                        freeze: true,
+                        freeze_message: "Cancelling Navigator assignment…",
+                        callback: function (response) {
+                            if (response.message && response.message.success) {
+                                frappe.show_alert({ message: "Navigator assignment cancelled", indicator: "green" });
+                                loadDashboard("assignments");
+                            }
+                        },
+                        error: function () { cancelAssignmentButton.disabled = false; },
+                    });
+                }
+            );
+        }
+
+        const cancelSessionButton = event.target.closest("[data-cancel-session]");
+        if (cancelSessionButton) {
+            const session = cancelSessionButton.dataset.cancelSession;
+            const studentName = cancelSessionButton.dataset.sessionStudent || "this student";
+            frappe.confirm(
+                `Cancel the counselling session for ${escapeHtml(studentName)}?`,
+                function () {
+                    cancelSessionButton.disabled = true;
+                    frappe.call({
+                        method: "jcnp_management.api.cancel_admin_session",
+                        args: { session: session },
+                        freeze: true,
+                        freeze_message: "Cancelling counselling session…",
+                        callback: function (response) {
+                            if (response.message && response.message.success) {
+                                frappe.show_alert({ message: "Counselling session cancelled", indicator: "green" });
+                                loadDashboard("sessions");
+                            }
+                        },
+                        error: function () { cancelSessionButton.disabled = false; },
+                    });
+                }
+            );
+        }
+
+        const rescheduleSessionButton = event.target.closest("[data-reschedule-session]");
+        if (rescheduleSessionButton) {
+            const session = (data.sessions || []).find(function (item) { return item.name === rescheduleSessionButton.dataset.rescheduleSession; });
+            if (!session) return;
+            frappe.prompt([
+                { fieldname: "session_date", fieldtype: "Datetime", label: "New date and time", reqd: 1, default: session.session_date },
+                { fieldname: "session_mode", fieldtype: "Select", label: "Mode", reqd: 1, options: "Online\nVideo Call\nPhone\nOffline", default: session.session_mode || "Online" },
+            ], function (values) {
+                frappe.call({
+                    method: "jcnp_management.api.reschedule_admin_session",
+                    args: { session: session.name, session_date: values.session_date, session_mode: values.session_mode },
+                    freeze: true,
+                    freeze_message: "Rescheduling counselling session…",
+                    callback: function (response) {
+                        if (response.message && response.message.success) {
+                            frappe.show_alert({ message: "New session time proposed", indicator: "green" });
+                            loadDashboard("sessions");
+                        }
+                    },
+                });
+            }, "Reschedule session", "Send new time");
+        }
+
+        const editLogButton = event.target.closest("[data-edit-session-log]");
+        if (editLogButton) {
+            const session = (data.sessions || []).find(function (item) { return item.name === editLogButton.dataset.editSessionLog; });
+            if (!session) return;
+            frappe.prompt([
+                { fieldname: "session_date", fieldtype: "Datetime", label: "Session date and time", reqd: 1, default: session.session_date },
+                { fieldname: "session_mode", fieldtype: "Select", label: "Mode", reqd: 1, options: "Online\nVideo Call\nPhone\nOffline", default: session.session_mode || "Online" },
+                { fieldname: "discussion_notes", fieldtype: "Text Editor", label: "Discussion notes", reqd: 1, default: session.discussion_notes || "" },
+                { fieldname: "action_items", fieldtype: "Small Text", label: "Action items", default: session.action_items || "" },
+                { fieldname: "navigator_remarks", fieldtype: "Small Text", label: "Navigator remarks", default: session.navigator_remarks || "" },
+            ], function (values) {
+                frappe.call({
+                    method: "jcnp_management.api.save_admin_session_log",
+                    args: Object.assign({ session: session.name }, values),
+                    freeze: true,
+                    freeze_message: "Updating session log…",
+                    callback: function (response) {
+                        if (response.message && response.message.success) {
+                            frappe.show_alert({ message: "Session log updated", indicator: "green" });
+                            loadDashboard("sessions");
+                        }
+                    },
+                });
+            }, "Edit session log", "Update log");
+        }
     });
+
+    function filterTable(control) {
+        const group = control.closest(".a-table-group");
+        const query = (group.querySelector("[data-table-search]")?.value || "").trim().toLowerCase();
+        const status = (group.querySelector("[data-table-status]")?.value || "").trim().toLowerCase();
+        group.querySelectorAll("tbody tr").forEach(function (row) {
+            const searchMatch = !query || row.textContent.toLowerCase().includes(query);
+            const statusMatch = !status || row.dataset.status === status;
+            row.hidden = !(searchMatch && statusMatch);
+        });
+    }
+    document.addEventListener("input", function (event) { if (event.target.matches("[data-table-search]")) filterTable(event.target); });
+    document.addEventListener("change", function (event) { if (event.target.matches("[data-table-status]")) filterTable(event.target); });
 
     document.getElementById("a-logout").addEventListener("click", function () {
         frappe.call({ method: "logout" }).then(function () { window.location.replace("/jcnp-login"); });
     });
 
-    frappe.ready(function () { loadDashboard(); });
+    window.addEventListener("hashchange", function () {
+        if (data) showView(window.location.hash.slice(1) || "home");
+    });
+
+    if (typeof frappe.ready === "function") {
+        frappe.ready(function () { loadDashboard(); });
+    } else {
+        loadDashboard();
+    }
 })();

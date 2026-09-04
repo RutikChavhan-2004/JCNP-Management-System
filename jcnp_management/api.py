@@ -2,7 +2,7 @@ import frappe
 import secrets
 import json
 
-from frappe.utils import add_to_date, cint, get_datetime, now_datetime
+from frappe.utils import add_to_date, cint, escape_html, get_datetime, now_datetime
 
 
 # =============================================================
@@ -171,6 +171,166 @@ def guardian_consent_permission_query(user=None):
     )
 
 
+JCNP_ADMIN_ROLES = {"JCNP Admin", "JCNP Manager", "System Manager"}
+
+
+def _portal_scope(user=None):
+    """Resolve portal identities without trusting values supplied by the client."""
+
+    user = user or frappe.session.user
+    roles = set(frappe.get_roles(user))
+    return frappe._dict({
+        "user": user,
+        "roles": roles,
+        "is_admin": user == "Administrator" or bool(roles.intersection(JCNP_ADMIN_ROLES)),
+        "student": frappe.db.get_value("Student", {"user": user}, "name"),
+        "parent": frappe.db.get_value("Parent Profile", {"user": user}, "name"),
+        "navigator": frappe.db.get_value("Navigator Profile", {"user": user}, "name"),
+    })
+
+
+def _student_scope_condition(doctype, user=None):
+    """SQL condition for records that contain a `student` link field."""
+
+    scope = _portal_scope(user)
+    if scope.is_admin:
+        return ""
+    table = f"`tab{doctype}`"
+    if scope.student:
+        return f"{table}.`student` = {frappe.db.escape(scope.student)}"
+    if scope.parent:
+        return (
+            f"{table}.`student` in (select `name` from `tabStudent` "
+            f"where `parent_profile` = {frappe.db.escape(scope.parent)})"
+        )
+    if scope.navigator:
+        return (
+            f"{table}.`student` in (select `student` from `tabNavigator Assignment` "
+            f"where `navigator_profile` = {frappe.db.escape(scope.navigator)} "
+            "and `assignment_status` != 'Cancelled')"
+        )
+    return "1=0"
+
+
+def student_permission_query(user=None):
+    scope = _portal_scope(user)
+    if scope.is_admin:
+        return ""
+    if scope.student:
+        return f"`tabStudent`.`name` = {frappe.db.escape(scope.student)}"
+    if scope.parent:
+        return f"`tabStudent`.`parent_profile` = {frappe.db.escape(scope.parent)}"
+    if scope.navigator:
+        return (
+            "`tabStudent`.`name` in (select `student` from `tabNavigator Assignment` "
+            f"where `navigator_profile` = {frappe.db.escape(scope.navigator)} "
+            "and `assignment_status` != 'Cancelled')"
+        )
+    return "1=0"
+
+
+def navigation_session_permission_query(user=None):
+    scope = _portal_scope(user)
+    if scope.is_admin:
+        return ""
+    if scope.navigator:
+        return f"`tabNavigation Session`.`navigator` = {frappe.db.escape(scope.navigator)}"
+    return _student_scope_condition("Navigation Session", user)
+
+
+def mi_assessment_permission_query(user=None):
+    return _student_scope_condition("MI Assessment", user)
+
+
+def riasec_assessment_permission_query(user=None):
+    return _student_scope_condition("RIASEC Assessment", user)
+
+
+def career_report_permission_query(user=None):
+    return _student_scope_condition("Career Report", user)
+
+
+def navigator_assignment_permission_query(user=None):
+    scope = _portal_scope(user)
+    if scope.is_admin:
+        return ""
+    if scope.navigator:
+        return f"`tabNavigator Assignment`.`navigator_profile` = {frappe.db.escape(scope.navigator)}"
+    return _student_scope_condition("Navigator Assignment", user)
+
+
+def navigator_profile_permission_query(user=None):
+    scope = _portal_scope(user)
+    if scope.is_admin:
+        return ""
+    if scope.navigator:
+        return f"`tabNavigator Profile`.`name` = {frappe.db.escape(scope.navigator)}"
+    student_condition = ""
+    if scope.student:
+        student_condition = f"a.`student` = {frappe.db.escape(scope.student)}"
+    elif scope.parent:
+        student_condition = (
+            "a.`student` in (select `name` from `tabStudent` "
+            f"where `parent_profile` = {frappe.db.escape(scope.parent)})"
+        )
+    if student_condition:
+        return (
+            "exists (select 1 from `tabNavigator Assignment` a "
+            "where a.`navigator_profile` = `tabNavigator Profile`.`name` "
+            f"and {student_condition} and a.`assignment_status` != 'Cancelled')"
+        )
+    return "1=0"
+
+
+def jcnp_record_has_permission(doc, user=None, permission_type=None):
+    """Protect direct Desk/API document access in addition to list queries."""
+
+    scope = _portal_scope(user)
+    if scope.is_admin:
+        return True
+
+    doctype = doc.doctype
+    student = doc.name if doctype == "Student" else doc.get("student")
+    write_actions = {"write", "create", "delete", "submit", "cancel", "amend"}
+    if permission_type in write_actions:
+        if scope.navigator and doctype == "Navigator Profile":
+            return doc.name == scope.navigator
+        if scope.navigator and doctype == "Navigation Session":
+            return doc.get("navigator") == scope.navigator
+        return False
+
+    if doctype == "Navigator Profile":
+        if scope.navigator:
+            return doc.name == scope.navigator
+        filters = {"navigator_profile": doc.name, "assignment_status": ["!=", "Cancelled"]}
+        if scope.student:
+            filters["student"] = scope.student
+        elif scope.parent:
+            children = frappe.get_all("Student", filters={"parent_profile": scope.parent}, pluck="name")
+            if not children:
+                return False
+            filters["student"] = ["in", children]
+        else:
+            return False
+        return bool(frappe.db.exists("Navigator Assignment", filters))
+
+    if scope.student:
+        return student == scope.student
+    if scope.parent:
+        return bool(student and frappe.db.exists("Student", {"name": student, "parent_profile": scope.parent}))
+    if scope.navigator:
+        if doctype == "Navigation Session":
+            return doc.get("navigator") == scope.navigator
+        if doctype == "Navigator Assignment":
+            return doc.get("navigator_profile") == scope.navigator
+        return bool(student and frappe.db.exists("Navigator Assignment", {
+            "student": student,
+            "navigator_profile": scope.navigator,
+            "assignment_status": ["!=", "Cancelled"],
+        }))
+    return False
+
+
 # =============================================================
 # CREATE JCNP USER
 # =============================================================
@@ -214,6 +374,9 @@ def create_jcnp_user(
     )
 
     is_new_user = not bool(existing_user)
+    account_user_type = (
+        "System User" if role in {"JCNP Student", "JCNP Parent"} else "Website User"
+    )
 
     if existing_user:
 
@@ -233,8 +396,8 @@ def create_jcnp_user(
             user.enabled = 1
             changed = True
 
-        if user.user_type != "Website User":
-            user.user_type = "Website User"
+        if user.user_type != account_user_type:
+            user.user_type = account_user_type
             changed = True
 
         if not user.first_name and first_name:
@@ -264,7 +427,7 @@ def create_jcnp_user(
 
             "enabled": 1,
 
-            "user_type": "Website User",
+            "user_type": account_user_type,
 
             "send_welcome_email": 0,
         })
@@ -599,6 +762,33 @@ def configure_jcnp_registration_flow():
             update_modified=False,
         )
 
+    # Student and Parent portals use standard Desk Pages. Frappe only permits
+    # System Users to enter Desk, so align both roles and all linked accounts.
+    for portal_role in ("JCNP Student", "JCNP Parent"):
+        if frappe.db.exists("Role", portal_role):
+            frappe.db.set_value(
+                "Role", portal_role, "desk_access", 1, update_modified=False
+            )
+
+    portal_users = set(
+        frappe.get_all("Student", filters={"user": ["is", "set"]}, pluck="user")
+    )
+    portal_users.update(
+        frappe.get_all("Parent Profile", filters={"user": ["is", "set"]}, pluck="user")
+    )
+    for portal_user in portal_users:
+        if frappe.db.exists("User", portal_user):
+            current_user_type = frappe.db.get_value("User", portal_user, "user_type")
+            if current_user_type != "System User":
+                frappe.db.set_value(
+                    "User", portal_user, "user_type", "System User", update_modified=False
+                )
+                # Session data stores user_type at login time. Invalidate sessions
+                # created while this account was still a Website User.
+                from frappe.sessions import clear_sessions
+
+                clear_sessions(user=portal_user, force=True)
+
     legacy_notification = "JCNP Parent Consent Invitation"
     if frappe.db.exists("Notification", legacy_notification):
         frappe.db.set_value(
@@ -635,6 +825,38 @@ def configure_jcnp_registration_flow():
             },
             update_modified=False
         )
+
+
+def configure_parent_desk_portal():
+    """Move only linked Parent accounts to the native Parent Desk portal."""
+
+    if frappe.db.exists("Role", "JCNP Parent"):
+        frappe.db.set_value(
+            "Role", "JCNP Parent", "desk_access", 1, update_modified=False
+        )
+
+    updated_users = []
+    parent_users = set(
+        frappe.get_all(
+            "Parent Profile", filters={"user": ["is", "set"]}, pluck="user"
+        )
+    )
+    for parent_user in parent_users:
+        if not frappe.db.exists("User", parent_user):
+            continue
+        if frappe.db.get_value("User", parent_user, "user_type") == "System User":
+            continue
+
+        frappe.db.set_value(
+            "User", parent_user, "user_type", "System User", update_modified=False
+        )
+        from frappe.sessions import clear_sessions
+
+        clear_sessions(user=parent_user, force=True)
+        updated_users.append(parent_user)
+
+    frappe.db.commit()
+    return {"updated_users": updated_users, "count": len(updated_users)}
 
 @frappe.whitelist(allow_guest=True)
 def submit_interest(
@@ -2198,8 +2420,8 @@ def get_student_dashboard():
         fields=[
             "name", "navigator", "session_date", "start_time", "end_time",
             "session_mode", "status", "proposed_by", "discussion_notes",
-            "student_questions", "action_items", "navigator_remarks",
-            "follow_up_required", "follow_up_date",
+            "student_questions", "action_items", "follow_up_required",
+            "follow_up_date", "rescheduled_from",
         ],
         order_by="session_date asc",
     )
@@ -2212,7 +2434,10 @@ def get_student_dashboard():
         (session for session in sessions if session.status == "Completed"),
         None,
     )
-    first_session = sessions[0] if sessions else None
+    first_session = next(
+        (session for session in sessions if session.status != "Cancelled"),
+        sessions[0] if sessions else None,
+    )
 
     progress_steps = [
         {"key": "registration", "label": "Registration confirmed", "complete": True},
@@ -2307,6 +2532,7 @@ def get_student_dashboard():
         "career_profile": career_profile,
         "navigator": navigator,
         "sessions": sessions,
+        "notifications": _get_portal_notifications(frappe.session.user),
         # Keep the original flat keys for existing callers such as the portal router.
         "student_name": student.full_name,
         "student_email": student.email,
@@ -2384,6 +2610,281 @@ def _validate_session_schedule(session_date, session_mode):
     return session_datetime
 
 
+def _validate_navigator_session_slot(navigator, session_datetime, exclude_session=None):
+    """Prevent two active sessions from occupying the same Navigator slot."""
+
+    filters = {
+        "navigator": navigator,
+        "session_date": session_datetime,
+        "status": ["in", ["Proposed", "Confirmed", "Scheduled", "In Progress"]],
+    }
+    if exclude_session:
+        filters["name"] = ["!=", exclude_session]
+    conflict = frappe.db.exists("Navigation Session", filters)
+    if conflict:
+        frappe.throw("The Navigator already has an active session at this date and time")
+
+
+def _clean_session_text(value, label, maximum):
+    text = str(value or "").strip()
+    if len(text) > maximum:
+        frappe.throw(f"{label} cannot exceed {maximum} characters")
+    return text
+
+
+def _session_party_details(session):
+    """Return the portal users and display names linked to a session."""
+
+    student = frappe.db.get_value(
+        "Student", session.student, ["full_name", "email", "user"], as_dict=True
+    ) or frappe._dict()
+    navigator = frappe.db.get_value(
+        "Navigator Profile",
+        session.navigator,
+        ["navigator_name", "navigator_last_name", "email", "user"],
+        as_dict=True,
+    ) or frappe._dict()
+    navigator["full_name"] = " ".join(
+        filter(None, [navigator.navigator_name, navigator.navigator_last_name])
+    ).strip() or "Navigator"
+    student["full_name"] = student.full_name or "Student"
+    return student, navigator
+
+
+def _create_session_notification(user, session, subject, message):
+    """Create an in-app notification without making session saves depend on it."""
+
+    if not user or user == "Guest" or not frappe.db.exists("User", user):
+        return
+    try:
+        roles = set(frappe.get_roles(user))
+        if roles.intersection(JCNP_ADMIN_ROLES):
+            link = "/desk/admin-dashboard#sessions"
+        elif "JCNP Student" in roles:
+            link = "/desk/student-dashboard#sessions"
+        else:
+            link = "/desk/navigator-dashboard#upcoming"
+        frappe.get_doc({
+            "doctype": "Notification Log",
+            "for_user": user,
+            "type": "Alert",
+            "subject": subject,
+            "email_content": message,
+            "document_type": "Navigation Session",
+            "document_name": session.name,
+            "link": link,
+        }).insert(ignore_permissions=True)
+    except Exception:
+        frappe.log_error(frappe.get_traceback(), "JCNP session notification failed")
+
+
+def _send_session_email(recipient, subject, message):
+    """Queue a plain transactional email without blocking the portal action."""
+
+    if not recipient:
+        return
+    try:
+        frappe.sendmail(
+            recipients=[recipient],
+            subject=subject,
+            message=f"<p>{escape_html(message)}</p><p><a href='{frappe.utils.get_url()}/jcnp-login'>Open the JCNP portal</a></p>",
+        )
+    except Exception:
+        frappe.log_error(frappe.get_traceback(), "JCNP session email failed")
+
+
+def _notify_session_admins(session, subject, message):
+    admin_users = frappe.get_all(
+        "Has Role",
+        filters={"role": ["in", list(JCNP_ADMIN_ROLES)]},
+        pluck="parent",
+    )
+    for user in set(admin_users):
+        if user != frappe.session.user and frappe.db.get_value("User", user, "enabled"):
+            _create_session_notification(user, session, subject, message)
+
+
+def _notify_session_event(session, event):
+    """Notify the other party when a proposal is made or answered."""
+
+    student, navigator = _session_party_details(session)
+    when = get_datetime(session.session_date).strftime("%d %b %Y at %I:%M %p")
+    mode = session.session_mode or "Online"
+
+    if event == "proposed_by_student":
+        subject = f"Session proposed by {student.full_name}"
+        message = f"{student.full_name} proposed a {mode} session for {when}. Please accept or decline it in your JCNP portal."
+        recipient_user, recipient_email = navigator.user, navigator.email
+    elif event == "proposed_by_navigator":
+        subject = f"Session proposed by {navigator.full_name}"
+        message = f"{navigator.full_name} proposed a {mode} session for {when}. Please accept or decline it in your JCNP portal."
+        recipient_user, recipient_email = student.user, student.email
+    elif event == "student_response":
+        subject = f"Session proposal {session.status.lower()}"
+        message = f"{student.full_name} has {session.status.lower()} the {mode} session for {when}."
+        recipient_user, recipient_email = navigator.user, navigator.email
+    elif event == "navigator_log_updated":
+        subject = "Counselling session log updated"
+        message = f"{navigator.full_name} updated the completed {mode} session log for {when}."
+        recipient_user, recipient_email = student.user, student.email
+    elif event == "student_log_updated":
+        subject = "Session log updated by student"
+        message = f"{student.full_name} updated the completed {mode} session log for {when}."
+        recipient_user, recipient_email = navigator.user, navigator.email
+    elif event == "admin_log_updated":
+        subject = "Counselling session log updated by JCNP Admin"
+        message = f"The completed {mode} session log for {when} was updated by the programme administrator."
+        for recipient_user, recipient_email in (
+            (student.user, student.email),
+            (navigator.user, navigator.email),
+        ):
+            _create_session_notification(recipient_user, session, subject, message)
+            _send_session_email(recipient_email, f"JCNP: {subject}", message)
+        return
+    elif event == "admin_cancelled":
+        subject = "Counselling session cancelled by JCNP Admin"
+        message = f"The {mode} session for {when} has been cancelled by the programme administrator."
+        for recipient_user, recipient_email in (
+            (student.user, student.email),
+            (navigator.user, navigator.email),
+        ):
+            _create_session_notification(recipient_user, session, subject, message)
+            _send_session_email(recipient_email, f"JCNP: {subject}", message)
+        return
+    elif event == "rescheduled":
+        subject = "Counselling session rescheduled"
+        message = f"The {mode} counselling session has been rescheduled to {when}."
+        for recipient_user, recipient_email in (
+            (student.user, student.email),
+            (navigator.user, navigator.email),
+        ):
+            _create_session_notification(recipient_user, session, subject, message)
+            _send_session_email(recipient_email, f"JCNP: {subject}", message)
+        _notify_session_admins(session, subject, message)
+        return
+    elif event == "navigator_status":
+        subject = f"Counselling session {session.status.lower()}"
+        message = f"{navigator.full_name} marked the {mode} session for {when} as {session.status.lower()}."
+        recipient_user, recipient_email = student.user, student.email
+    else:
+        subject = f"Session proposal {session.status.lower()}"
+        message = f"{navigator.full_name} has {session.status.lower()} the {mode} session for {when}."
+        recipient_user, recipient_email = student.user, student.email
+
+    _create_session_notification(recipient_user, session, subject, message)
+    _send_session_email(recipient_email, f"JCNP: {subject}", message)
+    _notify_session_admins(session, subject, message)
+
+
+def _send_session_reminder(session, reminder_label):
+    student, navigator = _session_party_details(session)
+    when = get_datetime(session.session_date).strftime("%d %b %Y at %I:%M %p")
+    mode = session.session_mode or "Online"
+    subject = f"Counselling session reminder · {reminder_label}"
+    message = f"Your {mode} counselling session is scheduled for {when}."
+    for recipient_user, recipient_email in (
+        (student.user, student.email),
+        (navigator.user, navigator.email),
+    ):
+        _create_session_notification(recipient_user, session, subject, message)
+        _send_session_email(recipient_email, f"JCNP: {subject}", message)
+    _notify_session_admins(session, subject, message)
+
+
+def send_counselling_session_reminders():
+    """Hourly scheduler task for one-time 24-hour and 1-hour reminders."""
+
+    current = now_datetime()
+    sessions = frappe.get_all(
+        "Navigation Session",
+        filters={
+            "status": ["in", ["Confirmed", "Scheduled"]],
+            "session_date": ["between", [current, add_to_date(current, hours=25)]],
+        },
+        fields=[
+            "name", "student", "navigator", "session_date", "session_mode",
+            "reminder_24h_sent", "reminder_1h_sent",
+        ],
+    )
+    for session in sessions:
+        seconds_left = (get_datetime(session.session_date) - current).total_seconds()
+        fieldname = None
+        label = None
+        if 0 < seconds_left <= 3600 and not cint(session.reminder_1h_sent):
+            fieldname, label = "reminder_1h_sent", "in 1 hour"
+        elif 3600 < seconds_left <= 86400 and not cint(session.reminder_24h_sent):
+            fieldname, label = "reminder_24h_sent", "in 24 hours"
+        if not fieldname:
+            continue
+        _send_session_reminder(session, label)
+        frappe.db.set_value(
+            "Navigation Session", session.name, fieldname, 1, update_modified=False
+        )
+
+
+def _reschedule_session(doc, session_date, session_mode, proposed_by):
+    if doc.status not in ("Proposed", "Confirmed", "Scheduled", "In Progress"):
+        frappe.throw("Only an active counselling session can be rescheduled")
+    session_datetime = _validate_session_schedule(session_date, session_mode)
+    if session_datetime == get_datetime(doc.session_date) and session_mode == doc.session_mode:
+        frappe.throw("Please choose a different date, time, or mode")
+    _validate_navigator_session_slot(doc.navigator, session_datetime, doc.name)
+
+    replacement = frappe.get_doc({
+        "doctype": "Navigation Session",
+        "student": doc.student,
+        "navigator": doc.navigator,
+        "session_date": session_datetime,
+        "session_mode": session_mode,
+        "status": "Proposed",
+        "proposed_by": proposed_by,
+        "student_questions": doc.student_questions,
+        "discussion_notes": doc.discussion_notes,
+        "rescheduled_from": doc.name,
+    })
+    doc.status = "Cancelled"
+    doc.save(ignore_permissions=True)
+    replacement.insert(ignore_permissions=True)
+    _notify_session_event(replacement, "rescheduled")
+    return {"success": True, "session": replacement.name, "replaces": doc.name}
+
+
+def _get_portal_notifications(user):
+    return frappe.get_all(
+        "Notification Log",
+        filters={
+            "for_user": user,
+            "read": 0,
+            "document_type": "Navigation Session",
+        },
+        fields=["name", "subject", "email_content", "link", "creation"],
+        order_by="creation desc",
+        limit_page_length=10,
+    )
+
+
+@frappe.whitelist()
+def mark_portal_notifications_read(notifications=None):
+    """Mark only the logged-in user's supplied portal notifications as read."""
+
+    user = get_current_user()
+    if isinstance(notifications, str):
+        try:
+            notifications = json.loads(notifications)
+        except (TypeError, ValueError):
+            notifications = [notifications]
+    names = [str(name) for name in (notifications or []) if name]
+    if names:
+        frappe.db.set_value(
+            "Notification Log",
+            {"name": ["in", names], "for_user": user},
+            "read",
+            1,
+            update_modified=False,
+        )
+    return {"success": True}
+
+
 @frappe.whitelist()
 def propose_student_session(session_date, session_mode="Online", student_questions=""):
     """Allow a student to propose a session to their assigned navigator."""
@@ -2410,6 +2911,7 @@ def propose_student_session(session_date, session_mode="Online", student_questio
         frappe.throw("You already have an active session. Please respond to or complete it first")
 
     session_datetime = _validate_session_schedule(session_date, session_mode)
+    _validate_navigator_session_slot(assignment.navigator_profile, session_datetime)
     session = frappe.get_doc({
         "doctype": "Navigation Session",
         "student": student,
@@ -2418,9 +2920,10 @@ def propose_student_session(session_date, session_mode="Online", student_questio
         "session_mode": session_mode,
         "status": "Proposed",
         "proposed_by": "Student",
-        "student_questions": str(student_questions or "").strip(),
+        "student_questions": _clean_session_text(student_questions, "Student questions", 2000),
     })
     session.insert(ignore_permissions=True)
+    _notify_session_event(session, "proposed_by_student")
     return {"success": True, "session": session.name, "status": session.status}
 
 
@@ -2444,7 +2947,21 @@ def respond_student_session(session, action):
         frappe.throw("Please select a valid session action")
 
     doc.save(ignore_permissions=True)
+    _notify_session_event(doc, "student_response")
     return {"success": True, "session": doc.name, "status": doc.status}
+
+
+@frappe.whitelist()
+def reschedule_student_session(session, session_date, session_mode="Online"):
+    """Replace the student's active session while retaining the old record."""
+
+    student = get_current_student_id()
+    if not session or not frappe.db.exists("Navigation Session", session):
+        frappe.throw("Counselling session not found")
+    doc = frappe.get_doc("Navigation Session", session)
+    if doc.student != student:
+        frappe.throw("You are not authorized to reschedule this session")
+    return _reschedule_session(doc, session_date, session_mode, "Student")
 
 
 @frappe.whitelist()
@@ -2479,10 +2996,17 @@ def update_navigator_availability(hours_per_month=0, availability=""):
     if capacity < 0 or capacity > 100:
         frappe.throw("Monthly capacity must be between 0 and 100")
 
-    doc = frappe.get_doc("Navigator Profile", navigator.name)
-    doc.hours_per_month = capacity
-    doc.availability = str(availability or "").strip()
-    doc.save(ignore_permissions=True)
+    # These are independent portal preferences. Updating the two columns
+    # atomically avoids Frappe's stale-document timestamp error when toggle
+    # requests arrive close together or the profile is open in Desk.
+    frappe.db.set_value(
+        "Navigator Profile",
+        navigator.name,
+        {
+            "hours_per_month": capacity,
+            "availability": str(availability or "").strip(),
+        },
+    )
     return {"success": True, "navigator": get_current_navigator()}
 
 
@@ -2498,19 +3022,32 @@ def save_navigator_session(
 ):
     """Create a proposal or completed session from the Navigator portal."""
 
+    if status == "Completed":
+        return save_navigator_session_log(
+            student=student,
+            session_date=session_date,
+            session_mode=session_mode,
+            discussion_notes=discussion_notes,
+        )
+
     navigator = get_current_navigator()
     require_assigned_navigator_student(navigator.name, student)
 
     if status not in ("Proposed", "Scheduled", "In Progress", "Completed"):
         frappe.throw("Please select a valid session status")
 
-    if status == "Completed":
-        session_datetime = get_datetime(session_date)
-        if not session_datetime:
-            frappe.throw("Session date and time are required")
-    else:
-        session_datetime = _validate_session_schedule(session_date, session_mode)
-        status = "Proposed"
+    existing = frappe.db.exists(
+        "Navigation Session",
+        {
+            "student": student,
+            "status": ["in", ["Proposed", "Confirmed", "Scheduled", "In Progress"]],
+        },
+    )
+    if existing:
+        frappe.throw("This student already has an active session")
+    session_datetime = _validate_session_schedule(session_date, session_mode)
+    _validate_navigator_session_slot(navigator.name, session_datetime)
+    status = "Proposed"
 
     session = frappe.get_doc({
         "doctype": "Navigation Session",
@@ -2520,12 +3057,192 @@ def save_navigator_session(
         "session_mode": session_mode,
         "status": status,
         "proposed_by": "Navigator",
-        "discussion_notes": str(discussion_notes or "").strip(),
+        "discussion_notes": _clean_session_text(discussion_notes, "Discussion notes", 5000),
         "follow_up_required": cint(follow_up_required),
         "follow_up_date": follow_up_date or None,
     })
     session.insert(ignore_permissions=True)
+    if session.status == "Proposed":
+        _notify_session_event(session, "proposed_by_navigator")
     return {"success": True, "session": session.name}
+
+
+def _validate_completed_session_log(
+    navigator, student, session_date, session_mode, discussion_notes,
+    exclude_session=None,
+):
+    session_datetime = get_datetime(session_date)
+    if not session_datetime:
+        frappe.throw("Session date and time are required")
+    if session_datetime > add_to_date(now_datetime(), minutes=5):
+        frappe.throw("A completed session log cannot have a future date and time")
+    if session_mode not in ("Online", "Offline", "Phone", "Video Call"):
+        frappe.throw("Please select a valid session mode")
+    notes = _clean_session_text(discussion_notes, "Discussion notes", 5000)
+    if not notes:
+        frappe.throw("Discussion notes are required for a completed session log")
+
+    filters = {
+        "navigator": navigator,
+        "student": student,
+        "session_date": session_datetime,
+        "status": "Completed",
+    }
+    if exclude_session:
+        filters["name"] = ["!=", exclude_session]
+    if frappe.db.exists("Navigation Session", filters):
+        frappe.throw("A completed session log already exists for this student and time")
+    return session_datetime, notes
+
+
+@frappe.whitelist()
+def save_navigator_session_log(
+    student=None,
+    session_date=None,
+    session_mode="Online",
+    discussion_notes="",
+    action_items="",
+    navigator_remarks="",
+    session=None,
+):
+    """Add or update a completed log using the existing Navigation Session record."""
+
+    navigator = get_current_navigator()
+    existing = None
+    if session:
+        if not frappe.db.exists("Navigation Session", session):
+            frappe.throw("Counselling session not found")
+        existing = frappe.get_doc("Navigation Session", session)
+        if existing.navigator != navigator.name:
+            frappe.throw("You are not authorized to update this session log")
+        if existing.status not in ("Confirmed", "Scheduled", "In Progress", "Completed"):
+            frappe.throw("Only a confirmed, in-progress, or completed session can be logged")
+        student = existing.student
+
+    if not student:
+        frappe.throw("Please select a student")
+    if not existing:
+        require_assigned_navigator_student(navigator.name, student)
+    session_datetime, notes = _validate_completed_session_log(
+        navigator.name,
+        student,
+        session_date,
+        session_mode,
+        discussion_notes,
+        existing.name if existing else None,
+    )
+    values = {
+        "session_date": session_datetime,
+        "session_mode": session_mode,
+        "discussion_notes": notes,
+        "action_items": _clean_session_text(action_items, "Action items", 3000),
+        "navigator_remarks": _clean_session_text(
+            navigator_remarks, "Navigator remarks", 1000
+        ),
+        "status": "Completed",
+    }
+    if existing:
+        existing.update(values)
+        existing.save(ignore_permissions=True)
+        session_doc = existing
+    else:
+        session_doc = frappe.get_doc({
+            "doctype": "Navigation Session",
+            "student": student,
+            "navigator": navigator.name,
+            "proposed_by": "Navigator",
+            **values,
+        })
+        session_doc.insert(ignore_permissions=True)
+
+    _notify_session_event(session_doc, "navigator_log_updated")
+
+    return {
+        "success": True,
+        "session": session_doc.name,
+        "status": session_doc.status,
+        "updated": bool(existing),
+    }
+
+
+@frappe.whitelist()
+def save_student_session_log(
+    session,
+    session_date,
+    session_mode="Online",
+    discussion_notes="",
+    action_items="",
+    student_questions="",
+):
+    """Allow a student to update the shared fields of their completed log."""
+
+    student = get_current_student_id()
+    if not session or not frappe.db.exists("Navigation Session", session):
+        frappe.throw("Counselling session not found")
+    doc = frappe.get_doc("Navigation Session", session)
+    if doc.student != student:
+        frappe.throw("You are not authorized to update this session log")
+    if doc.status != "Completed":
+        frappe.throw("Only a completed session log can be edited")
+    session_datetime, notes = _validate_completed_session_log(
+        doc.navigator,
+        student,
+        session_date,
+        session_mode,
+        discussion_notes,
+        doc.name,
+    )
+    doc.update({
+        "session_date": session_datetime,
+        "session_mode": session_mode,
+        "discussion_notes": notes,
+        "action_items": _clean_session_text(action_items, "Action items", 3000),
+        "student_questions": _clean_session_text(
+            student_questions, "Student questions", 2000
+        ),
+    })
+    doc.save(ignore_permissions=True)
+    _notify_session_event(doc, "student_log_updated")
+    return {"success": True, "session": doc.name, "status": doc.status}
+
+
+@frappe.whitelist()
+def save_admin_session_log(
+    session,
+    session_date,
+    session_mode="Online",
+    discussion_notes="",
+    action_items="",
+    navigator_remarks="",
+):
+    """Allow a programme admin to update any completed session log."""
+
+    require_jcnp_admin()
+    if not session or not frappe.db.exists("Navigation Session", session):
+        frappe.throw("Counselling session not found")
+    doc = frappe.get_doc("Navigation Session", session)
+    if doc.status != "Completed":
+        frappe.throw("Only a completed session log can be edited")
+    session_datetime, notes = _validate_completed_session_log(
+        doc.navigator,
+        doc.student,
+        session_date,
+        session_mode,
+        discussion_notes,
+        doc.name,
+    )
+    doc.update({
+        "session_date": session_datetime,
+        "session_mode": session_mode,
+        "discussion_notes": notes,
+        "action_items": _clean_session_text(action_items, "Action items", 3000),
+        "navigator_remarks": _clean_session_text(
+            navigator_remarks, "Navigator remarks", 1000
+        ),
+    })
+    doc.save(ignore_permissions=True)
+    _notify_session_event(doc, "admin_log_updated")
+    return {"success": True, "session": doc.name, "status": doc.status}
 
 
 @frappe.whitelist()
@@ -2537,11 +3254,11 @@ def respond_navigator_session(session, action):
     require_assigned_navigator_student(navigator.name, doc.student)
     if doc.navigator != navigator.name:
         frappe.throw("You are not authorized to update this session")
-    if doc.status != "Proposed" or doc.proposed_by != "Student":
+    if doc.status != "Proposed":
         frappe.throw("This student proposal has already been handled")
 
     action = str(action or "").strip().lower()
-    if action in ("accept", "confirm"):
+    if doc.proposed_by == "Student" and action in ("accept", "confirm"):
         doc.status = "Confirmed"
     elif action in ("decline", "reject", "cancel"):
         doc.status = "Cancelled"
@@ -2549,7 +3266,53 @@ def respond_navigator_session(session, action):
         frappe.throw("Please select a valid session action")
 
     doc.save(ignore_permissions=True)
+    _notify_session_event(doc, "navigator_response")
     return {"success": True, "session": doc.name, "status": doc.status}
+
+
+@frappe.whitelist()
+def update_navigator_session_status(session, action):
+    """Move an assigned Navigator's confirmed session through valid final states."""
+
+    navigator = get_current_navigator()
+    if not session or not frappe.db.exists("Navigation Session", session):
+        frappe.throw("Counselling session not found")
+
+    doc = frappe.get_doc("Navigation Session", session)
+    if doc.navigator != navigator.name:
+        frappe.throw("You are not authorized to update this session")
+    require_assigned_navigator_student(navigator.name, doc.student)
+
+    action = str(action or "").strip().lower()
+    transitions = {
+        "start": ({"Confirmed", "Scheduled"}, "In Progress"),
+        "complete": ({"Confirmed", "Scheduled", "In Progress"}, "Completed"),
+        "cancel": ({"Confirmed", "Scheduled", "In Progress"}, "Cancelled"),
+    }
+    if action not in transitions:
+        frappe.throw("Please select a valid session action")
+    allowed_statuses, next_status = transitions[action]
+    if doc.status not in allowed_statuses:
+        frappe.throw(f"A {doc.status} session cannot be marked as {next_status}")
+
+    doc.status = next_status
+    doc.save(ignore_permissions=True)
+    _notify_session_event(doc, "navigator_status")
+    return {"success": True, "session": doc.name, "status": doc.status}
+
+
+@frappe.whitelist()
+def reschedule_navigator_session(session, session_date, session_mode="Online"):
+    """Replace an assigned Navigator's active session and keep its history."""
+
+    navigator = get_current_navigator()
+    if not session or not frappe.db.exists("Navigation Session", session):
+        frappe.throw("Counselling session not found")
+    doc = frappe.get_doc("Navigation Session", session)
+    if doc.navigator != navigator.name:
+        frappe.throw("You are not authorized to reschedule this session")
+    require_assigned_navigator_student(navigator.name, doc.student)
+    return _reschedule_session(doc, session_date, session_mode, "Navigator")
 
 
 @frappe.whitelist()
@@ -2593,13 +3356,24 @@ def get_navigator_dashboard():
             ],
             as_dict=True, order_by="creation desc",
         )
+        mi = frappe.db.get_value(
+            "MI Assessment", {"student": student.name},
+            ["name", "assessment_status", "completed_on", "top_mi_domain"],
+            as_dict=True, order_by="creation desc",
+        ) or frappe._dict({"assessment_status": "Not Started"})
+        riasec = frappe.db.get_value(
+            "RIASEC Assessment", {"student": student.name},
+            ["name", "assessment_status", "completed_on", "holland_code"],
+            as_dict=True, order_by="creation desc",
+        ) or frappe._dict({"assessment_status": "Not Started"})
         sessions = frappe.get_all(
             "Navigation Session",
             filters={"student": student.name, "navigator": navigator.name},
             fields=[
                 "name", "session_date", "start_time", "end_time",
                 "session_mode", "status", "proposed_by", "discussion_notes",
-                "follow_up_required", "follow_up_date",
+                "action_items", "navigator_remarks", "follow_up_required",
+                "follow_up_date", "rescheduled_from",
             ],
             order_by="session_date desc",
         )
@@ -2607,8 +3381,10 @@ def get_navigator_dashboard():
             "student": student,
             "assignment": assignment,
             "report": report,
+            "mi": mi,
+            "riasec": riasec,
             "sessions": sessions,
-            "session_count": len(sessions),
+            "session_count": sum(1 for session in sessions if session.status != "Cancelled"),
         })
 
     all_sessions = frappe.get_all(
@@ -2617,7 +3393,8 @@ def get_navigator_dashboard():
         fields=[
             "name", "student", "session_date", "start_time", "end_time",
             "session_mode", "status", "proposed_by", "discussion_notes",
-            "follow_up_required", "follow_up_date",
+            "action_items", "navigator_remarks", "follow_up_required",
+            "follow_up_date", "rescheduled_from",
         ],
         order_by="session_date desc",
     )
@@ -2654,6 +3431,7 @@ def get_navigator_dashboard():
         "sessions": all_sessions,
         "upcoming_sessions": upcoming_sessions,
         "attention_items": attention_items,
+        "notifications": _get_portal_notifications(frappe.session.user),
         "counts": {
             "students": len(student_rows),
             "sessions_logged": len(completed_sessions),
@@ -2720,6 +3498,8 @@ def get_admin_dashboard():
         fields=[
             "name", "student", "navigator", "session_date", "start_time", "end_time",
             "session_mode", "status", "follow_up_required", "follow_up_date",
+            "discussion_notes", "action_items", "navigator_remarks",
+            "student_questions", "rescheduled_from",
         ],
         order_by="session_date desc",
     )
@@ -2760,7 +3540,10 @@ def get_admin_dashboard():
             "report": report,
             "assignment": assignment,
             "navigator": navigator,
-            "session_count": sum(1 for session in sessions if session.student == student.name),
+            "session_count": sum(
+                1 for session in sessions
+                if session.student == student.name and session.status != "Cancelled"
+            ),
         })
 
     consents = frappe.get_all(
@@ -2818,11 +3601,12 @@ def get_admin_dashboard():
         "sessions": sessions,
         "consents": consents,
         "email_logs": email_logs,
+        "notifications": _get_portal_notifications(frappe.session.user),
         "settings": settings,
         "counts": {
             "students": len(student_rows),
             "both_tests_done": both_complete,
-            "sessions": len(sessions),
+            "sessions": sum(1 for session in sessions if session.status == "Completed"),
             "awaiting_assignment": awaiting_assignment,
             "tests_pending": len(student_rows) - both_complete,
             "navigator_applications": sum(1 for nav in navigators if nav.status in ("Applied", "Under Review")),
@@ -2886,6 +3670,68 @@ def assign_navigator(student, navigator_profile):
     return {"success": True, "assignment": assignment.name}
 
 
+@frappe.whitelist()
+def cancel_navigator_assignment(assignment):
+    """Cancel an active assignment while preserving its audit history."""
+
+    require_jcnp_admin()
+    if not assignment or not frappe.db.exists("Navigator Assignment", assignment):
+        frappe.throw("Navigator assignment not found")
+
+    assignment_doc = frappe.get_doc("Navigator Assignment", assignment)
+    if assignment_doc.assignment_status == "Cancelled":
+        return {"success": True, "assignment": assignment_doc.name}
+
+    assignment_doc.assignment_status = "Cancelled"
+    assignment_doc.save(ignore_permissions=True)
+    frappe.db.commit()
+
+    return {"success": True, "assignment": assignment_doc.name}
+
+
+@frappe.whitelist()
+def cancel_admin_session(session):
+    """Allow a programme admin to cancel an active counselling session."""
+
+    require_jcnp_admin()
+    if not session or not frappe.db.exists("Navigation Session", session):
+        frappe.throw("Counselling session not found")
+
+    session_doc = frappe.get_doc("Navigation Session", session)
+    if session_doc.status == "Cancelled":
+        return {
+            "success": True,
+            "session": session_doc.name,
+            "status": session_doc.status,
+        }
+    if session_doc.status not in ("Proposed", "Confirmed", "Scheduled", "In Progress"):
+        frappe.throw("Only an active counselling session can be cancelled")
+
+    session_doc.status = "Cancelled"
+    session_doc.save(ignore_permissions=True)
+    _notify_session_event(session_doc, "admin_cancelled")
+    frappe.db.commit()
+
+    return {
+        "success": True,
+        "session": session_doc.name,
+        "status": session_doc.status,
+    }
+
+
+@frappe.whitelist()
+def reschedule_admin_session(session, session_date, session_mode="Online"):
+    """Allow an admin to replace an active session without deleting history."""
+
+    require_jcnp_admin()
+    if not session or not frappe.db.exists("Navigation Session", session):
+        frappe.throw("Counselling session not found")
+    session_doc = frappe.get_doc("Navigation Session", session)
+    return _reschedule_session(
+        session_doc, session_date, session_mode, "Navigator"
+    )
+
+
 # =============================================================
 # PORTAL DASHBOARD ROUTER
 # =============================================================
@@ -2902,7 +3748,7 @@ def get_portal_dashboard():
         data = get_parent_dashboard()
 
         data["redirect"] = (
-            "/parent-dashboard"
+            "/desk/parent-dashboard"
         )
 
         data["user"] = user
@@ -2914,7 +3760,7 @@ def get_portal_dashboard():
         data = get_student_dashboard()
 
         data["redirect"] = (
-            "/student-dashboard"
+            "/desk/student-dashboard"
         )
 
         data["user"] = user
@@ -2926,7 +3772,7 @@ def get_portal_dashboard():
         data = get_navigator_dashboard()
 
         data["redirect"] = (
-            "/navigator-dashboard"
+            "/desk/navigator-dashboard"
         )
 
         data["user"] = user
@@ -2938,7 +3784,7 @@ def get_portal_dashboard():
         data = get_admin_dashboard()
 
         data["redirect"] = (
-            "/admin-dashboard"
+            "/desk/admin-dashboard"
         )
 
         data["user"] = user
@@ -3278,6 +4124,107 @@ def submit_assignment(
 # =============================================================
 # MI ASSESSMENT - GET
 # =============================================================
+
+def _require_assessment_result_access(student):
+    """Allow a student, their assigned Navigator, or a programme admin to view results."""
+
+    scope = _portal_scope()
+    if scope.is_admin or scope.student == student:
+        return
+    if scope.navigator and frappe.db.exists(
+        "Navigator Assignment",
+        {
+            "student": student,
+            "navigator_profile": scope.navigator,
+            "assignment_status": ["!=", "Cancelled"],
+        },
+    ):
+        return
+    frappe.throw("You are not authorized to view this assessment result")
+
+
+@frappe.whitelist()
+def get_assessment_result(student, assessment_type):
+    """Return one normalized, read-only MI or RIASEC result for portal dialogs."""
+
+    if not student or not frappe.db.exists("Student", student):
+        frappe.throw("Student not found")
+    assessment_type = str(assessment_type or "").strip().lower()
+    if assessment_type not in ("mi", "riasec"):
+        frappe.throw("Assessment type must be MI or RIASEC")
+    _require_assessment_result_access(student)
+
+    is_mi = assessment_type == "mi"
+    doctype = "MI Assessment" if is_mi else "RIASEC Assessment"
+    assessment_name = frappe.db.get_value(
+        doctype, {"student": student}, "name", order_by="creation desc"
+    )
+    if not assessment_name:
+        frappe.throw(f"{doctype} not found for this student")
+
+    assessment = frappe.get_doc(doctype, assessment_name)
+    if assessment.assessment_status != "Completed":
+        frappe.throw(f"{doctype} is not completed yet")
+
+    if is_mi:
+        domain_fields = [
+            ("Linguistic", "linguistic_average", "linguistic_percentage"),
+            ("Logical-Mathematical", "logical_mathematical_average", "logical_mathematical_percentage"),
+            ("Spatial", "spatial_average", "spatial_percentage"),
+            ("Bodily-Kinesthetic", "bodily_kinesthetic_average", "bodily_kinesthetic_percentage"),
+            ("Musical", "musical_average", "musical_percentage"),
+            ("Interpersonal", "interpersonal_average", "interpersonal_percentage"),
+            ("Intrapersonal", "intrapersonal_average", "intrapersonal_percentage"),
+            ("Naturalistic", "naturalistic_average", "naturalistic_percentage"),
+        ]
+        item_question_field = "mi_assessment_item"
+        summary = assessment.top_mi_domain
+    else:
+        domain_fields = [
+            ("Realistic", "realistic_average", "realistic_percentage"),
+            ("Investigative", "investigative_average", "investigative_percentage"),
+            ("Artistic", "artistic_average", "artistic_percentage"),
+            ("Social", "social_average", "social_percentage"),
+            ("Enterprising", "enterprising_average", "enterprising_percentage"),
+            ("Conventional", "conventional_average", "conventional_percentage"),
+        ]
+        item_question_field = "question"
+        summary = assessment.holland_code
+
+    domains = sorted(
+        [
+            {
+                "name": label,
+                "average": float(assessment.get(average_field) or 0),
+                "percentage": float(assessment.get(percentage_field) or 0),
+            }
+            for label, average_field, percentage_field in domain_fields
+        ],
+        key=lambda item: item["percentage"],
+        reverse=True,
+    )
+    responses = [
+        {
+            "question_no": row.idx,
+            "question": row.get(item_question_field),
+            "domain": row.domain,
+            "score": int(row.score) if row.score else None,
+        }
+        for row in assessment.assessment_items
+    ]
+    return {
+        "success": True,
+        "type": assessment_type,
+        "assessment": assessment.name,
+        "student": student,
+        "student_name": frappe.db.get_value("Student", student, "full_name") or student,
+        "status": assessment.assessment_status,
+        "completed_on": assessment.completed_on,
+        "profile_band": assessment.profile_band,
+        "summary": summary,
+        "domains": domains,
+        "responses": responses,
+    }
 
 @frappe.whitelist()
 def get_mi_assessment():
@@ -5400,7 +6347,7 @@ def get_student_dashboard_full():
         )
 
         next_action_url = (
-            "/student-dashboard"
+            "/desk/student-dashboard"
         )
 
     # ---------------------------------------------------------
@@ -5987,13 +6934,13 @@ def jcnp_login_redirect(login_manager):
     roles = set(frappe.get_roles(user))
 
     if roles.intersection({"JCNP Admin", "JCNP Manager", "System Manager"}):
-        route = "/admin-dashboard"
+        route = "/desk/admin-dashboard"
     elif "JCNP Student" in roles:
-        route = "/student-dashboard"
+        route = "/desk/student-dashboard"
     elif "JCNP Parent" in roles:
-        route = "/parent-dashboard"
+        route = "/desk/parent-dashboard"
     elif "JCNP Navigator" in roles:
-        route = "/navigator-dashboard"
+        route = "/desk/navigator-dashboard"
     else:
         return
 
@@ -6002,7 +6949,7 @@ def jcnp_login_redirect(login_manager):
     frappe.cache.hset("redirect_after_login", user, route)
     frappe.local.response["redirect_to"] = route
 
-@frappe.whitelist()
+@frappe.whitelist(allow_guest=True)
 def get_jcnp_user_redirect():
     user = frappe.session.user
 
@@ -6015,22 +6962,22 @@ def get_jcnp_user_redirect():
 
     if roles.intersection({"JCNP Admin", "JCNP Manager", "System Manager"}):
         return {
-            "route": "/admin-dashboard"
+            "route": "/desk/admin-dashboard"
         }
 
     if "JCNP Student" in roles:
         return {
-            "route": "/student-dashboard"
+            "route": "/desk/student-dashboard"
         }
 
     if "JCNP Parent" in roles:
         return {
-            "route": "/parent-dashboard"
+            "route": "/desk/parent-dashboard"
         }
 
     if "JCNP Navigator" in roles:
         return {
-            "route": "/navigator-dashboard"
+            "route": "/desk/navigator-dashboard"
         }
 
     return {

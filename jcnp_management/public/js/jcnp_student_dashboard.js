@@ -1,6 +1,8 @@
 (function () {
     "use strict";
 
+    let dashboardData = null;
+
     function setText(id, value) {
         const element = document.getElementById(id);
         if (element) element.textContent = value || "—";
@@ -11,12 +13,35 @@
         return Number.isFinite(number) ? `${Math.round(number)}%` : "—";
     }
 
+    function renderAssessmentNavStatus(id, status) {
+        const dot = document.getElementById(id);
+        if (!dot) return;
+        const normalized = String(status || "Not Started").trim();
+        dot.classList.toggle("complete", normalized === "Completed");
+        dot.classList.toggle("in-progress", normalized === "In Progress" || normalized === "Started");
+        dot.title = normalized;
+        dot.setAttribute("aria-label", `${id === "nav-mi-status" ? "MI Assessment" : "RIASEC Assessment"} status: ${normalized}`);
+    }
+
     function formatDate(value) {
         if (!value) return "";
         const date = new Date(String(value).replace(" ", "T"));
         return Number.isNaN(date.getTime())
             ? String(value)
             : date.toLocaleDateString(undefined, { day: "numeric", month: "short", year: "numeric" });
+    }
+
+    function formatDateTime(value) {
+        if (!value) return "—";
+        const date = new Date(String(value).replace(" ", "T"));
+        return Number.isNaN(date.getTime())
+            ? String(value)
+            : date.toLocaleString(undefined, { day: "numeric", month: "short", year: "numeric", hour: "numeric", minute: "2-digit" });
+    }
+
+    function localDateTimeValue(offsetHours) {
+        const date = new Date(Date.now() + (offsetHours || 0) * 3600000);
+        return new Date(date.getTime() - date.getTimezoneOffset() * 60000).toISOString().slice(0, 16);
     }
 
     function fullNavigatorName(navigator) {
@@ -145,7 +170,10 @@
             page.hidden = page.dataset.studentPage !== activeView;
         });
         document.querySelectorAll("[data-student-nav]").forEach(function (link) {
-            link.classList.toggle("active", link.dataset.studentNav === activeView);
+            const isActive = link.dataset.studentNav === activeView;
+            link.classList.toggle("active", isActive);
+            if (isActive) link.setAttribute("aria-current", "page");
+            else link.removeAttribute("aria-current");
         });
         window.scrollTo({ top: 0, behavior: "auto" });
     }
@@ -303,7 +331,7 @@
             title.textContent = `Session ${index + 1} · ${session.status || "Scheduled"}`;
             const detail = document.createElement("small");
             const details = [];
-            if (session.session_date) details.push(formatDate(session.session_date));
+            if (session.session_date) details.push(formatDateTime(session.session_date));
             if (session.start_time) details.push(String(session.start_time).slice(0, 5));
             if (session.session_mode) details.push(session.session_mode);
             if (session.follow_up_required) {
@@ -311,9 +339,80 @@
             }
             detail.textContent = details.join(" · ") || "Schedule details will appear here.";
             copy.append(title, detail);
+            if (session.status === "Proposed") {
+                const actions = document.createElement("div");
+                actions.className = "student-session-actions";
+                if (session.proposed_by === "Navigator") {
+                    const accept = document.createElement("button");
+                    accept.type = "button";
+                    accept.className = "btn-ui btn-primary-ui";
+                    accept.dataset.sessionAction = "accept";
+                    accept.dataset.session = session.name;
+                    accept.textContent = "Accept";
+                    const decline = document.createElement("button");
+                    decline.type = "button";
+                    decline.className = "btn-ui";
+                    decline.dataset.sessionAction = "decline";
+                    decline.dataset.session = session.name;
+                    decline.textContent = "Decline";
+                    actions.append(accept, decline);
+                } else {
+                    const cancel = document.createElement("button");
+                    cancel.type = "button";
+                    cancel.className = "btn-ui";
+                    cancel.dataset.sessionAction = "cancel";
+                    cancel.dataset.session = session.name;
+                    cancel.textContent = "Cancel proposal";
+                    actions.appendChild(cancel);
+                }
+                copy.appendChild(actions);
+            }
             row.append(marker, copy);
             list.appendChild(row);
         });
+    }
+
+    function closeSessionModal() {
+        const modal = document.querySelector(".student-modal-backdrop");
+        if (modal) modal.remove();
+    }
+
+    function showToast(message, isError) {
+        document.querySelectorAll(".student-toast").forEach(function (item) { item.remove(); });
+        const toast = document.createElement("div");
+        toast.className = `student-toast${isError ? " error" : ""}`;
+        toast.textContent = message;
+        document.body.appendChild(toast);
+        window.setTimeout(function () { toast.remove(); }, 4500);
+    }
+
+    function openSessionModal() {
+        if (!dashboardData || !dashboardData.navigator) {
+            showToast("A Navigator must be assigned before you can propose a session.", true);
+            return;
+        }
+        const activeSession = (dashboardData.sessions || []).find(function (session) {
+            return ["Proposed", "Confirmed", "Scheduled", "In Progress"].includes(session.status);
+        });
+        if (activeSession) {
+            showToast("Please complete or cancel your active session before proposing another one.", true);
+            return;
+        }
+        closeSessionModal();
+        document.body.insertAdjacentHTML("beforeend", `<div class="student-modal-backdrop"><div class="student-modal" role="dialog" aria-modal="true" aria-labelledby="student-session-title"><div class="student-modal-head"><h2 id="student-session-title">Propose a session</h2><button type="button" data-close-student-modal aria-label="Close">×</button></div><form id="student-session-form"><label>Date and time<input name="session_date" type="datetime-local" min="${localDateTimeValue(1)}" value="${localDateTimeValue(24)}" required></label><label>Session mode<select name="session_mode" required><option>Online</option><option>Video Call</option><option>Phone</option><option>Offline</option></select></label><label>Questions or topics<textarea name="student_questions" placeholder="What would you like to discuss?"></textarea></label><div class="student-modal-actions"><button class="btn-ui" type="button" data-close-student-modal>Cancel</button><button class="btn-ui btn-primary-ui" type="submit">Send proposal</button></div></form></div></div>`);
+    }
+
+    function portalCall(method, args) {
+        return frappe.call({ method: method, args: args || {} }).then(function (response) { return response.message; });
+    }
+
+    function showNotifications(notifications) {
+        if (!notifications || !notifications.length) return;
+        const newest = notifications[0];
+        showToast(newest.subject || newest.email_content || "You have a new session notification.");
+        portalCall("jcnp_management.api.mark_portal_notifications_read", {
+            notifications: notifications.map(function (item) { return item.name; })
+        }).catch(function () {});
     }
 
     function stepDetail(step, data) {
@@ -366,10 +465,10 @@
             const action = document.createElement("a");
             action.className = "step-action";
             if (step.key === "mi") {
-                action.href = "/mi-assessment";
+                action.href = "/desk/student-mi-assessment";
                 action.textContent = step.complete ? "View results" : "Start";
             } else if (step.key === "riasec") {
-                action.href = "/riasec-assessment";
+                action.href = "/desk/student-riasec-assessment";
                 action.textContent = step.complete ? "View results" : "Start";
             } else if (step.key === "career_profile") {
                 action.href = "#career-profile";
@@ -422,8 +521,26 @@
         setText("account-riasec-status", progress.riasec && progress.riasec.status ? progress.riasec.status : "Not Started");
         setText("account-profile-status", profile.status || "Pending");
 
-        const miDone = progress.mi && progress.mi.status === "Completed";
-        const riasecDone = progress.riasec && progress.riasec.status === "Completed";
+        const proposeButton = document.getElementById("student-propose-session");
+        if (proposeButton) {
+            const hasActiveSession = (data.sessions || []).some(function (session) {
+                return ["Proposed", "Confirmed", "Scheduled", "In Progress"].includes(session.status);
+            });
+            // Keep the action clickable so the student gets a useful explanation
+            // instead of an apparently broken button. openSessionModal validates it.
+            proposeButton.disabled = false;
+            proposeButton.title = !data.navigator
+                ? "A Navigator must be assigned first"
+                : hasActiveSession ? "Complete or cancel the active session first" : "";
+        }
+
+        const miStatus = progress.mi && progress.mi.status ? progress.mi.status : "Not Started";
+        const riasecStatus = progress.riasec && progress.riasec.status ? progress.riasec.status : "Not Started";
+        renderAssessmentNavStatus("nav-mi-status", miStatus);
+        renderAssessmentNavStatus("nav-riasec-status", riasecStatus);
+
+        const miDone = miStatus === "Completed";
+        const riasecDone = riasecStatus === "Completed";
         if (miDone && riasecDone) {
             const followUp = data.navigator
                 ? "Your navigator will contact you to book the first session."
@@ -471,7 +588,9 @@
                     showError("No dashboard data returned");
                     return;
                 }
-                renderDashboard(response.message);
+                dashboardData = response.message;
+                renderDashboard(dashboardData);
+                showNotifications(dashboardData.notifications || []);
             },
             error: showError
         });
@@ -486,15 +605,51 @@
     });
 
     document.addEventListener("click", function (event) {
-        const link = event.target.closest("[data-student-nav]");
-        if (!link) return;
-        event.preventDefault();
-        const view = link.dataset.studentNav;
-        if (window.location.hash !== `#${view}`) {
-            window.history.pushState(null, "", `#${view}`);
-        }
-        showStudentView(view);
+        if (event.target.closest("#student-propose-session")) openSessionModal();
+        if (event.target.closest("[data-close-student-modal]") || event.target.classList.contains("student-modal-backdrop")) closeSessionModal();
+
+        const action = event.target.closest("[data-session-action]");
+        if (!action) return;
+        action.disabled = true;
+        portalCall("jcnp_management.api.respond_student_session", {
+            session: action.dataset.session,
+            action: action.dataset.sessionAction
+        }).then(function () {
+            showToast("Session proposal updated.");
+            loadDashboard();
+        }).catch(function () {
+            action.disabled = false;
+            showToast("The session could not be updated. Please try again.", true);
+        });
     });
+
+    document.addEventListener("submit", function (event) {
+        if (event.target.id !== "student-session-form") return;
+        event.preventDefault();
+        const form = event.target;
+        const button = form.querySelector('[type="submit"]');
+        const values = Object.fromEntries(new FormData(form).entries());
+        button.disabled = true;
+        portalCall("jcnp_management.api.propose_student_session", values).then(function () {
+            closeSessionModal();
+            showToast("Session proposal sent to your Navigator.");
+            loadDashboard();
+        }).catch(function () {
+            button.disabled = false;
+            showToast("The session proposal could not be sent. Check the date and try again.", true);
+        });
+    });
+
+    document.addEventListener("click", function (event) {
+        const link = event.target.closest("[data-student-nav], a[href^='#']");
+        if (!link || link.getAttribute("aria-disabled") === "true") return;
+        const hashView = String(link.getAttribute("href") || "").replace(/^#/, "");
+        const view = link.dataset.studentNav || hashView;
+        if (!studentViews.has(view)) return;
+        event.preventDefault();
+        if (window.location.hash !== `#${view}`) window.location.hash = view;
+        showStudentView(view);
+    }, true);
 
     window.addEventListener("hashchange", function () {
         showStudentView(viewFromHash());
@@ -506,8 +661,12 @@
     });
 
     if (document.readyState === "loading") {
-        document.addEventListener("DOMContentLoaded", loadDashboard);
+        document.addEventListener("DOMContentLoaded", function () {
+            showStudentView(viewFromHash());
+            loadDashboard();
+        });
     } else {
+        showStudentView(viewFromHash());
         loadDashboard();
     }
 })();

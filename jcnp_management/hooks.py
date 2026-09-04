@@ -161,6 +161,12 @@ fixtures = [
 # Scheduled Tasks
 # ---------------
 
+scheduler_events = {
+	"hourly": [
+		"jcnp_management.api.send_counselling_session_reminders"
+	]
+}
+
 # scheduler_events = {
 # 	"all": [
 # 		"jcnp_management.tasks.all"
@@ -293,7 +299,24 @@ website_redirects = [
 
 permission_query_conditions = {
     "Guardian Consent":
-        "jcnp_management.api.guardian_consent_permission_query"
+        "jcnp_management.api.guardian_consent_permission_query",
+    "Student": "jcnp_management.api.student_permission_query",
+    "MI Assessment": "jcnp_management.api.mi_assessment_permission_query",
+    "RIASEC Assessment": "jcnp_management.api.riasec_assessment_permission_query",
+    "Career Report": "jcnp_management.api.career_report_permission_query",
+    "Navigation Session": "jcnp_management.api.navigation_session_permission_query",
+    "Navigator Assignment": "jcnp_management.api.navigator_assignment_permission_query",
+    "Navigator Profile": "jcnp_management.api.navigator_profile_permission_query",
+}
+
+has_permission = {
+    "Student": "jcnp_management.api.jcnp_record_has_permission",
+    "MI Assessment": "jcnp_management.api.jcnp_record_has_permission",
+    "RIASEC Assessment": "jcnp_management.api.jcnp_record_has_permission",
+    "Career Report": "jcnp_management.api.jcnp_record_has_permission",
+    "Navigation Session": "jcnp_management.api.jcnp_record_has_permission",
+    "Navigator Assignment": "jcnp_management.api.jcnp_record_has_permission",
+    "Navigator Profile": "jcnp_management.api.jcnp_record_has_permission",
 }
 
 doc_events = {
@@ -308,6 +331,7 @@ doc_events = {
 on_login = [
     "jcnp_management.api.jcnp_login_redirect"
 ]
+
 
 web_include_css = [
     "/assets/jcnp_management/css/jcnp_login.css"

@@ -1,0 +1,25 @@
+{
+ "app": "jcnp_management",
+ "docstatus": 0,
+ "doctype": "Workspace Sidebar",
+ "header_icon": "layout-dashboard",
+ "items": [
+  {"icon": "home", "label": "Dashboard", "link_type": "URL", "type": "Link", "url": "/desk/admin-dashboard#home"},
+  {"icon": "graduation-cap", "label": "Student Register", "link_type": "URL", "type": "Link", "url": "/desk/admin-dashboard#students"},
+  {"icon": "users", "label": "Parent Profiles", "link_type": "URL", "type": "Link", "url": "/desk/admin-dashboard#parents"},
+  {"icon": "user-check", "label": "Navigators", "link_type": "URL", "type": "Link", "url": "/desk/admin-dashboard#navigators"},
+  {"icon": "clipboard-list", "label": "Assessments", "link_type": "URL", "type": "Link", "url": "/desk/admin-dashboard#assessments"},
+  {"icon": "file-text", "label": "Career Reports", "link_type": "URL", "type": "Link", "url": "/desk/admin-dashboard#reports"},
+  {"icon": "flag", "label": "Assignments", "link_type": "URL", "type": "Link", "url": "/desk/admin-dashboard#assignments"},
+  {"icon": "calendar", "label": "Counselling Sessions", "link_type": "URL", "type": "Link", "url": "/desk/admin-dashboard#sessions"},
+  {"icon": "file-check", "label": "Consent Register", "link_type": "URL", "type": "Link", "url": "/desk/admin-dashboard#consent"},
+  {"link_type": "URL", "type": "Spacer"},
+  {"icon": "chart-bar", "label": "Reports & Analytics", "link_type": "URL", "type": "Link", "url": "/desk/admin-dashboard#analytics"},
+  {"icon": "log-out", "label": "Logout", "link_type": "URL", "type": "Link", "url": "/desk/admin-dashboard#logout"},
+  {"icon": "settings", "label": "Settings", "link_type": "URL", "type": "Link", "url": "/desk/admin-dashboard#settings"}
+ ],
+ "module": "JCNP Management",
+ "name": "JCNP Admin Portal",
+ "standard": 1,
+ "title": "JCNP Admin Portal"
+}

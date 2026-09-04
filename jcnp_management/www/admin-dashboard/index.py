@@ -3,11 +3,11 @@ import frappe
 
 def redirect_to_allowed_portal(roles):
     if "JCNP Student" in roles:
-        route = "/student-dashboard"
+        route = "/desk/student-dashboard"
     elif "JCNP Parent" in roles:
-        route = "/parent-dashboard"
+        route = "/desk/parent-dashboard"
     elif "JCNP Navigator" in roles:
-        route = "/navigator-dashboard"
+        route = "/desk/navigator-dashboard"
     else:
         route = "/jcnp-login"
 

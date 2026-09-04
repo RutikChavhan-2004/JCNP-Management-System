@@ -10,7 +10,5 @@ def get_context(context):
     if "JCNP Student" not in frappe.get_roles(frappe.session.user):
         frappe.throw("You are not authorized as a JCNP Student")
 
-    context.no_cache = 1
-    context.show_sidebar = False
-
-    return context
+    frappe.local.flags.redirect_location = "/desk/student-dashboard#mi"
+    raise frappe.Redirect

@@ -1,47 +1,28 @@
-<div class="jcnp-parent-portal">
-    <header class="jcnp-parent-header">
-        <div class="jcnp-parent-brand">
-            <div class="jcnp-parent-logo"><span></span></div>
-            <div><strong>JCNP</strong><span>Jain Career Navigation Programme</span></div>
-        </div>
-        <div class="jcnp-header-actions">
-            <button class="jcnp-bell" type="button" aria-label="Notifications"><svg viewBox="0 0 24 24"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4"/></svg></button>
-            <div class="jcnp-parent-user"><div class="jcnp-parent-avatar" id="parent-avatar">P</div><div class="jcnp-parent-user-info"><strong id="parent-header-name">Parent</strong><span id="parent-role">Parent · 0 children</span></div></div>
-        </div>
-    </header>
-
-    <div class="jcnp-parent-layout">
-        <aside class="jcnp-parent-sidebar">
-            <div class="jcnp-parent-sidebar-title">Parent Portal</div>
-            <nav>
-                <a href="#home" data-view="home" class="jcnp-parent-nav active"><svg viewBox="0 0 24 24"><path d="M3 11.5 12 4l9 7.5v8a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg><span>Home</span></a>
-                <a href="#children" data-view="children" class="jcnp-parent-nav"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><path d="M3.5 20v-2.5A4.5 4.5 0 0 1 8 13h2a4.5 4.5 0 0 1 4.5 4.5V20M16 6.5a2.5 2.5 0 0 1 0 5M16.5 14a4 4 0 0 1 4 4v2"/></svg><span>My Children</span></a>
-                <a href="#consent" data-view="consent" class="jcnp-parent-nav"><svg viewBox="0 0 24 24"><path d="M7 3h10a2 2 0 0 1 2 2v16H5V5a2 2 0 0 1 2-2z"/><path d="m8 12 2.5 2.5L16 9"/></svg><span>Consent &amp; Permissions</span><i class="nav-alert" data-alert-type="consent"></i></a>
-                <a href="#assessments" data-view="assessments" class="jcnp-parent-nav"><svg viewBox="0 0 24 24"><path d="M4 19V9m5 10V5m5 14v-7m5 7V3"/></svg><span>Assessment Status</span><i class="nav-alert" data-alert-type="assessment"></i></a>
-                <a href="#reports" data-view="reports" class="jcnp-parent-nav"><svg viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6z"/><path d="M15 3v5h4M9 12h7M9 16h7"/></svg><span>Career Reports</span></a>
-                <a href="#navigator" data-view="navigator" class="jcnp-parent-nav"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M5 21a7 7 0 0 1 14 0"/></svg><span>My Navigator</span></a>
-                <a href="#sessions" data-view="sessions" class="jcnp-parent-nav"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4M17 3v4M3 10h18"/></svg><span>Sessions</span></a>
-            </nav>
-            <div class="jcnp-parent-sidebar-divider"></div>
-            <nav>
-                <a href="#profile" data-view="profile" class="jcnp-parent-nav"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M5 21a7 7 0 0 1 14 0"/></svg><span>My Profile</span></a>
-                <a href="#help" data-view="help" class="jcnp-parent-nav"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.8 9a2.3 2.3 0 1 1 3.3 2.1c-.8.4-1.1.9-1.1 1.9M12 17h.01"/></svg><span>Help &amp; FAQ</span></a>
-                <button type="button" id="parent-logout" class="jcnp-parent-nav logout"><svg viewBox="0 0 24 24"><path d="M10 5H5v14h5M14 8l4 4-4 4M8 12h10"/></svg><span>Logout</span></button>
-            </nav>
-
-            <div class="jcnp-viewing-card">
-                <label for="parent-child-selector">Viewing</label>
-                <select id="parent-child-selector" class="jcnp-child-selector"></select>
-                <div id="selected-child-summary" class="jcnp-selected-child-summary">—</div>
-                <div class="jcnp-viewing-count"><span>Children</span><strong><span id="children-count-card">0</span> enrolled</strong></div>
+<div id="parent-dashboard-page" class="jcnp-parent-desk">
+    <section class="jcnp-parent-desk-toolbar">
+        <div class="jcnp-parent-user">
+            <div class="jcnp-parent-avatar" id="parent-avatar">P</div>
+            <div class="jcnp-parent-user-info">
+                <strong id="parent-header-name">Parent</strong>
+                <span id="parent-role">Parent · 0 children</span>
             </div>
-        </aside>
+        </div>
 
-        <main class="jcnp-parent-main">
-            <div id="parent-dashboard-loading" class="jcnp-parent-loading">Loading dashboard...</div>
-            <div id="parent-dashboard-content" style="display:none">
-                <div id="parent-dashboard-view"></div>
+        <div class="jcnp-viewing-card">
+            <label for="parent-child-selector">Viewing child</label>
+            <select id="parent-child-selector" class="jcnp-child-selector"></select>
+            <div id="selected-child-summary" class="jcnp-selected-child-summary">—</div>
+            <div class="jcnp-viewing-count">
+                <span>Children</span>
+                <strong><span id="children-count-card">0</span> enrolled</strong>
             </div>
-        </main>
-    </div>
+        </div>
+    </section>
+
+    <main class="jcnp-parent-main">
+        <div id="parent-dashboard-loading" class="jcnp-parent-loading">Loading dashboard...</div>
+        <div id="parent-dashboard-content" style="display:none">
+            <div id="parent-dashboard-view"></div>
+        </div>
+    </main>
 </div>

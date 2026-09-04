@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="{{ boot.lang or 'en' }}" dir="{{ boot.text_direction or 'ltr' }}">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#ffffff" />
+    <title>Student Dashboard · JCNP</title>
+    <script type="module" crossorigin src="/assets/jcnp_management/student_dashboard/assets/student-dashboard.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/jcnp_management/student_dashboard/assets/student-dashboard.css">
+  </head>
+  <body>
+    <div data-jcnp-student-app></div>
+  
+          <script>
+              {% for key in boot %}
+              window["{{ key }}"] = {{ boot[key] | tojson }};
+              {% endfor %}
+          </script>
+          </body>
+          
+</html>

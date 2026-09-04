@@ -1,0 +1,22 @@
+{
+ "app": "jcnp_management",
+ "docstatus": 0,
+ "doctype": "Workspace Sidebar",
+ "header_icon": "graduation-cap",
+ "items": [
+  {"icon": "home", "label": "Home", "link_type": "URL", "type": "Link", "url": "/desk/student-dashboard#home"},
+  {"icon": "graduation-cap", "label": "MI Assessment", "link_to": "student-mi-assessment", "link_type": "Page", "type": "Link"},
+  {"icon": "book-open-check", "label": "RIASEC Assessment", "link_to": "student-riasec-assessment", "link_type": "Page", "type": "Link"},
+  {"icon": "briefcase", "label": "My Career Profile", "link_type": "URL", "type": "Link", "url": "/desk/student-dashboard#career-profile"},
+  {"icon": "users", "label": "My Navigator", "link_type": "URL", "type": "Link", "url": "/desk/student-dashboard#navigator"},
+  {"icon": "calendar", "label": "My Sessions", "link_type": "URL", "type": "Link", "url": "/desk/student-dashboard#sessions"},
+  {"link_type": "URL", "type": "Spacer"},
+  {"icon": "user", "label": "My Account", "link_type": "URL", "type": "Link", "url": "/desk/student-dashboard#account"},
+  {"icon": "log-out", "label": "Logout", "link_type": "URL", "type": "Link", "url": "/desk/student-dashboard#logout"},
+  {"icon": "help", "label": "Help", "link_type": "URL", "type": "Link", "url": "/desk/student-dashboard#help"}
+ ],
+ "module": "JCNP Management",
+ "name": "JCNP Student Portal",
+ "standard": 1,
+ "title": "JCNP Student Portal"
+}

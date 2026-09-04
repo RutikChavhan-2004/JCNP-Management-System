@@ -21,7 +21,15 @@
     }
 
     function redirectForRole() {
-        return frappe.call({ method: "jcnp_management.api.get_jcnp_user_redirect" })
+        return fetch("/api/method/jcnp_management.api.get_jcnp_user_redirect", {
+            method: "GET",
+            credentials: "same-origin",
+            headers: { Accept: "application/json" }
+        })
+            .then(function (response) {
+                if (!response.ok) throw new Error("Unable to determine portal route");
+                return response.json();
+            })
             .then(function (response) {
                 const route = response.message && response.message.route;
                 if (!route || route === "/jcnp-login") {
@@ -56,7 +64,20 @@
         setSubmitting(true);
         showMessage("", "");
         let loginSucceeded = false;
-        frappe.call({ method: "login", args: { usr: user, pwd: secret } })
+        const body = new URLSearchParams({ usr: user, pwd: secret });
+        fetch("/api/method/login", {
+            method: "POST",
+            credentials: "same-origin",
+            headers: {
+                Accept: "application/json",
+                "Content-Type": "application/x-www-form-urlencoded; charset=UTF-8"
+            },
+            body: body.toString()
+        })
+            .then(function (response) {
+                if (!response.ok) throw new Error("Invalid email address or password.");
+                return response.json();
+            })
             .then(function (response) {
                 if (!response.message) throw new Error("Invalid email address or password.");
                 loginSucceeded = true;
@@ -80,7 +101,8 @@
             });
     });
 
-    if (window.frappe && frappe.session && frappe.session.user !== "Guest") {
+    const currentUser = window.frappe && frappe.session && frappe.session.user;
+    if (currentUser && currentUser !== "Guest") {
         redirectForRole().catch(function () {
             showMessage("Please sign out of the current account before using the JCNP portal.", "error");
         });

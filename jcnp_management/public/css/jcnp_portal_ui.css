@@ -1,0 +1,829 @@
+/* Shared JCNP portal presentation aligned with Frappe's visual language. */
+:root {
+	--jcnp-page-bg: var(--bg-color, #f8f9fa);
+	--jcnp-surface: var(--fg-color, #ffffff);
+	--jcnp-control-bg: var(--control-bg, #f3f3f3);
+	--jcnp-subtle-bg: var(--subtle-fg, #f5f7fa);
+	--jcnp-border: var(--border-color, #dfe2e5);
+	--jcnp-text: var(--text-color, #1f272e);
+	--jcnp-muted: var(--text-muted, #6c7680);
+	--jcnp-primary: var(--primary, #171717);
+	--jcnp-primary-contrast: #ffffff;
+	--jcnp-radius: var(--border-radius, 6px);
+	--jcnp-shadow: var(--shadow-sm, 0 1px 2px rgba(17, 24, 39, 0.06));
+}
+
+body {
+	background: var(--jcnp-page-bg) !important;
+}
+
+#student-dashboard-page,
+#parent-dashboard-page,
+#navigator-portal,
+#admin-portal {
+	min-height: 100vh;
+	background: var(--jcnp-page-bg);
+	color: var(--jcnp-text);
+	font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+	font-size: 13px;
+	line-height: 1.5;
+}
+
+/* App header */
+#student-dashboard-page .portal-header,
+#parent-dashboard-page .jcnp-parent-header,
+#navigator-portal .n-header,
+#admin-portal .a-header {
+	position: sticky;
+	top: 0;
+	z-index: 30;
+	height: 56px;
+	padding-inline: 20px;
+	border-color: var(--jcnp-border);
+	background: var(--jcnp-surface);
+	box-shadow: none;
+}
+
+#student-dashboard-page .brand-mark,
+#parent-dashboard-page .jcnp-parent-logo,
+#navigator-portal .n-mark,
+#admin-portal .a-mark {
+	width: 32px;
+	height: 32px;
+	border-radius: 8px;
+	background: #21175d;
+	color: #fff;
+	display: grid;
+	place-items: center;
+	font-size: 11px;
+	font-weight: 800;
+}
+
+#student-dashboard-page .brand strong,
+#parent-dashboard-page .jcnp-parent-brand strong,
+#navigator-portal .n-brand strong,
+#admin-portal .a-brand strong {
+	font-size: 14px;
+	font-weight: 600;
+}
+
+#student-dashboard-page .brand span,
+#parent-dashboard-page .jcnp-parent-brand span,
+#navigator-portal .n-brand small,
+#admin-portal .a-brand small,
+#student-dashboard-page .header-user small,
+#parent-dashboard-page .jcnp-parent-user-info span,
+#navigator-portal .n-user small,
+#admin-portal .a-user small {
+	color: var(--jcnp-muted);
+	font-size: 11px;
+}
+
+#student-dashboard-page .header-avatar,
+#parent-dashboard-page .jcnp-parent-avatar,
+#navigator-portal .n-avatar,
+#admin-portal .a-avatar {
+	width: 32px;
+	height: 32px;
+	border: 1px solid var(--jcnp-border);
+	background: var(--jcnp-control-bg);
+	color: var(--jcnp-text);
+}
+
+/* Sidebar navigation */
+#student-dashboard-page .portal-body,
+#parent-dashboard-page .jcnp-parent-layout {
+	min-height: calc(100vh - 56px);
+}
+
+#student-dashboard-page .portal-body,
+#parent-dashboard-page .jcnp-parent-layout {
+	grid-template-columns: 240px minmax(0, 1fr);
+}
+
+#navigator-portal .n-sidebar,
+#admin-portal .a-sidebar {
+	top: 56px;
+	width: 240px;
+	height: calc(100vh - 56px);
+}
+
+#student-dashboard-page .sidebar,
+#parent-dashboard-page .jcnp-parent-sidebar,
+#navigator-portal .n-sidebar,
+#admin-portal .a-sidebar {
+	padding: 16px 12px;
+	border-color: var(--jcnp-border);
+	background: var(--jcnp-surface);
+}
+
+#student-dashboard-page .nav-label,
+#parent-dashboard-page .jcnp-parent-sidebar-title,
+#navigator-portal .n-label,
+#admin-portal .a-label {
+	padding: 6px 8px 8px;
+	color: var(--jcnp-muted);
+	font-size: 11px;
+	font-weight: 600;
+	letter-spacing: 0.04em;
+}
+
+#student-dashboard-page .side-nav a,
+#student-dashboard-page .side-nav button,
+#parent-dashboard-page .jcnp-parent-nav,
+#navigator-portal .n-nav button,
+#admin-portal .a-nav button {
+	min-height: 36px;
+	padding: 8px 10px;
+	border-radius: var(--jcnp-radius);
+	color: var(--jcnp-text);
+	font-size: 13px;
+	font-weight: 400;
+	transition: background-color 120ms ease, color 120ms ease;
+}
+
+#student-dashboard-page .side-nav a:hover,
+#student-dashboard-page .side-nav button:hover,
+#parent-dashboard-page .jcnp-parent-nav:hover,
+#navigator-portal .n-nav button:hover,
+#admin-portal .a-nav button:hover {
+	background: var(--jcnp-subtle-bg);
+}
+
+#student-dashboard-page .side-nav a.active,
+#parent-dashboard-page .jcnp-parent-nav.active,
+#navigator-portal .n-nav button.active,
+#admin-portal .a-nav button.active {
+	background: var(--jcnp-control-bg);
+	color: var(--jcnp-text);
+	font-weight: 600;
+}
+
+/* Page content and headings */
+#student-dashboard-page .main,
+#parent-dashboard-page .jcnp-parent-main,
+#navigator-portal .n-main,
+#admin-portal .a-main {
+	padding: 28px 32px 64px;
+}
+
+#student-dashboard-page .content,
+#parent-dashboard-page .jcnp-parent-main > div,
+#navigator-portal .n-content {
+	max-width: 960px;
+}
+
+#admin-portal .a-content {
+	max-width: 1120px;
+}
+
+#student-dashboard-page h1,
+#parent-dashboard-page h1,
+#navigator-portal .n-title,
+#admin-portal .a-title {
+	color: var(--jcnp-text);
+	font-size: 22px;
+	font-weight: 600;
+	letter-spacing: -0.015em;
+}
+
+#student-dashboard-page .breadcrumb,
+#parent-dashboard-page .jcnp-eyebrow,
+#navigator-portal .n-crumb,
+#admin-portal .a-crumb {
+	color: var(--jcnp-muted);
+	font-size: 12px;
+}
+
+#student-dashboard-page .welcome p,
+#parent-dashboard-page .jcnp-parent-welcome p,
+#parent-dashboard-page .jcnp-view-head p,
+#navigator-portal .n-subtitle,
+#admin-portal .a-subtitle {
+	color: var(--jcnp-muted);
+	font-size: 13px;
+}
+
+/* Cards */
+#student-dashboard-page .profile-card,
+#student-dashboard-page .panel,
+#student-dashboard-page .detail-card,
+#student-dashboard-page .navigator-empty,
+#student-dashboard-page .navigator-card,
+#student-dashboard-page .navigator-subcard,
+#student-dashboard-page .navigator-steps,
+#student-dashboard-page .career-panel,
+#student-dashboard-page .career-stream-card,
+#parent-dashboard-page .jcnp-child-card,
+#parent-dashboard-page .jcnp-attention-list,
+#parent-dashboard-page .jcnp-child-detail-card,
+#parent-dashboard-page .jcnp-permission-card,
+#parent-dashboard-page .jcnp-list-card,
+#parent-dashboard-page .jcnp-profile-card,
+#parent-dashboard-page .jcnp-navigator-card,
+#parent-dashboard-page .jcnp-report-hero,
+#parent-dashboard-page .jcnp-report-panel,
+#navigator-portal .n-number,
+#navigator-portal .n-card,
+#admin-portal .a-number,
+#admin-portal .a-card,
+#admin-portal .a-shortcut {
+	border-color: var(--jcnp-border);
+	border-radius: 8px;
+	background: var(--jcnp-surface);
+	box-shadow: var(--jcnp-shadow);
+}
+
+#navigator-portal .n-number,
+#admin-portal .a-number { padding: 16px; }
+
+#navigator-portal .n-number label,
+#admin-portal .a-number label,
+#navigator-portal .n-section-title,
+#admin-portal .a-section-title {
+	color: var(--jcnp-muted);
+	font-size: 11px;
+	font-weight: 600;
+	letter-spacing: 0.04em;
+}
+
+#navigator-portal .n-number strong,
+#admin-portal .a-number strong { font-size: 28px; font-weight: 600; }
+#navigator-portal .n-number small,
+#admin-portal .a-number small { color: var(--jcnp-muted); font-size: 11px; }
+
+#navigator-portal .n-toggle-row { cursor: pointer; }
+#navigator-portal .n-toggle-row:hover { background: var(--jcnp-subtle-bg); }
+
+#navigator-portal .n-card-head,
+#admin-portal .a-card-head,
+#student-dashboard-page .panel h3,
+#student-dashboard-page .career-panel h3,
+#parent-dashboard-page .jcnp-profile-card h2,
+#parent-dashboard-page .jcnp-report-panel > h2 {
+	min-height: 44px;
+	padding: 12px 16px;
+	border-color: var(--jcnp-border);
+	font-size: 13px;
+	font-weight: 600;
+}
+
+#navigator-portal .n-card-body,
+#admin-portal .a-card-body,
+#student-dashboard-page .career-panel-body,
+#parent-dashboard-page .jcnp-report-body {
+	padding: 16px;
+}
+
+/* Buttons and interactive controls */
+#student-dashboard-page .btn-ui,
+#student-dashboard-page .navigator-actions a,
+#parent-dashboard-page .jcnp-action-primary,
+#parent-dashboard-page .jcnp-action-secondary,
+#parent-dashboard-page .jcnp-attention-button,
+#parent-dashboard-page .jcnp-open-button,
+#parent-dashboard-page .jcnp-enrol-button,
+#navigator-portal .n-btn,
+#admin-portal .a-btn,
+#admin-portal .a-tab {
+	min-height: 32px;
+	padding: 6px 12px;
+	border: 1px solid var(--jcnp-border);
+	border-radius: var(--jcnp-radius);
+	background: var(--jcnp-surface);
+	color: var(--jcnp-text);
+	font-size: 12px;
+	font-weight: 500;
+	line-height: 18px;
+	box-shadow: none;
+	transition: background-color 120ms ease, border-color 120ms ease;
+}
+
+#student-dashboard-page .btn-ui:hover,
+#parent-dashboard-page .jcnp-action-secondary:hover,
+#parent-dashboard-page .jcnp-attention-button:hover,
+#parent-dashboard-page .jcnp-open-button:hover,
+#navigator-portal .n-btn:hover,
+#admin-portal .a-btn:hover,
+#admin-portal .a-tab:hover {
+	background: var(--jcnp-subtle-bg);
+	border-color: #c8cdd2;
+}
+
+#student-dashboard-page .btn-primary-ui,
+#parent-dashboard-page .jcnp-action-primary,
+#navigator-portal .n-btn.primary,
+#admin-portal .a-btn.primary {
+	border-color: var(--jcnp-primary);
+	background: var(--jcnp-primary);
+	color: var(--jcnp-primary-contrast) !important;
+}
+
+#student-dashboard-page button:focus-visible,
+#student-dashboard-page a:focus-visible,
+#parent-dashboard-page button:focus-visible,
+#parent-dashboard-page a:focus-visible,
+#navigator-portal button:focus-visible,
+#navigator-portal a:focus-visible,
+#admin-portal button:focus-visible,
+#admin-portal a:focus-visible {
+	outline: 2px solid var(--primary-color, #2490ef);
+	outline-offset: 2px;
+}
+
+#student-dashboard-page button:disabled,
+#parent-dashboard-page button:disabled,
+#navigator-portal button:disabled,
+#admin-portal button:disabled {
+	opacity: 0.55;
+	cursor: not-allowed;
+}
+
+/* Inputs */
+#parent-dashboard-page select,
+#navigator-portal input,
+#navigator-portal select,
+#navigator-portal textarea,
+#admin-portal input,
+#admin-portal select,
+#admin-portal textarea {
+	min-height: 36px;
+	border: 1px solid var(--jcnp-border);
+	border-radius: var(--jcnp-radius);
+	background: var(--jcnp-control-bg);
+	color: var(--jcnp-text);
+	font-size: 13px;
+}
+
+#parent-dashboard-page select:focus,
+#navigator-portal input:focus,
+#navigator-portal select:focus,
+#navigator-portal textarea:focus,
+#admin-portal input:focus,
+#admin-portal select:focus,
+#admin-portal textarea:focus {
+	border-color: var(--primary-color, #2490ef);
+	background: var(--jcnp-surface);
+	box-shadow: 0 0 0 2px rgba(36, 144, 239, 0.14);
+	outline: 0;
+}
+
+/* Tables */
+#parent-dashboard-page .jcnp-assessment-table,
+#navigator-portal .n-table,
+#admin-portal .a-table {
+	font-size: 13px;
+}
+
+#parent-dashboard-page .jcnp-assessment-table th,
+#navigator-portal .n-table th,
+#admin-portal .a-table th {
+	height: 36px;
+	padding: 8px 12px;
+	border-color: var(--jcnp-border);
+	background: var(--jcnp-subtle-bg);
+	color: var(--jcnp-muted);
+	font-size: 11px;
+	font-weight: 600;
+	letter-spacing: 0.02em;
+	text-transform: uppercase;
+}
+
+#parent-dashboard-page .jcnp-assessment-table td,
+#navigator-portal .n-table td,
+#admin-portal .a-table td {
+	height: 42px;
+	padding: 9px 12px;
+	border-color: var(--jcnp-border);
+	font-size: 13px;
+}
+
+#parent-dashboard-page .jcnp-assessment-table tbody tr:hover,
+#navigator-portal .n-table tbody tr:hover,
+#admin-portal .a-table tbody tr:hover {
+	background: var(--jcnp-subtle-bg);
+}
+
+#admin-portal .a-record-link {
+	color: var(--primary-color, #2490ef);
+	font-weight: 600;
+	text-decoration: none;
+}
+
+#admin-portal .a-record-link:hover { text-decoration: underline; }
+
+/* Parent portal uses the same shell and density as the student portal. */
+#parent-dashboard-page .jcnp-parent-portal {
+	min-height: 100vh;
+	background: var(--jcnp-page-bg);
+	font-size: 13px;
+}
+
+#parent-dashboard-page .jcnp-parent-main { background: var(--jcnp-page-bg); }
+
+#parent-dashboard-page .jcnp-parent-header {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+}
+
+#parent-dashboard-page .jcnp-parent-brand,
+#parent-dashboard-page .jcnp-parent-user {
+	display: flex;
+	align-items: center;
+	gap: 9px;
+}
+
+#parent-dashboard-page .jcnp-parent-logo {
+	display: grid;
+	place-items: center;
+	background: #21175d;
+	color: #fff;
+	font-size: 11px;
+	font-weight: 800;
+}
+
+#parent-dashboard-page .jcnp-parent-user {
+	min-height: 0;
+	padding: 0;
+	border: 0;
+	border-radius: 0;
+	background: transparent;
+}
+
+#parent-dashboard-page .jcnp-parent-user-info strong {
+	font-size: 12px;
+	font-weight: 600;
+}
+
+#parent-dashboard-page .jcnp-parent-layout { display: grid; }
+#parent-dashboard-page .jcnp-parent-sidebar { display: flex; flex-direction: column; }
+#parent-dashboard-page .jcnp-parent-sidebar nav { gap: 2px; }
+
+#parent-dashboard-page .jcnp-parent-sidebar-title {
+	text-transform: uppercase;
+}
+
+#parent-dashboard-page .jcnp-parent-nav {
+	display: flex;
+	align-items: center;
+	gap: 9px;
+	width: 100%;
+	text-align: left;
+	text-decoration: none !important;
+}
+
+#parent-dashboard-page .jcnp-parent-nav svg {
+	width: 16px;
+	height: 16px;
+	flex: 0 0 16px;
+}
+
+#parent-dashboard-page .jcnp-parent-sidebar-divider {
+	margin: 10px 8px;
+	background: var(--jcnp-border);
+}
+
+#parent-dashboard-page .jcnp-viewing-card {
+	margin-top: 14px;
+	padding: 12px;
+	border: 1px solid var(--jcnp-border);
+	border-radius: 8px;
+	background: var(--jcnp-subtle-bg);
+}
+
+#parent-dashboard-page .jcnp-viewing-card label,
+#parent-dashboard-page .jcnp-section-heading h2 {
+	color: var(--jcnp-muted);
+	font-size: 10px;
+	font-weight: 600;
+	letter-spacing: 0.05em;
+	text-transform: uppercase;
+}
+
+#parent-dashboard-page .jcnp-child-selector {
+	margin-top: 6px;
+	padding: 6px 8px;
+	border: 1px solid var(--jcnp-border);
+	background: var(--jcnp-surface);
+	font-size: 12px;
+}
+
+#parent-dashboard-page .jcnp-selected-child-summary,
+#parent-dashboard-page .jcnp-viewing-count {
+	color: var(--jcnp-muted);
+	font-size: 10px;
+}
+
+#parent-dashboard-page .jcnp-parent-main > div { max-width: 960px; }
+#parent-dashboard-page .jcnp-parent-welcome,
+#parent-dashboard-page .jcnp-view-head { margin-bottom: 20px; }
+
+#parent-dashboard-page .jcnp-parent-welcome h1,
+#parent-dashboard-page .jcnp-view-head h1 {
+	margin: 0;
+	font-size: 22px;
+	font-weight: 600;
+	line-height: 1.3;
+}
+
+#parent-dashboard-page .jcnp-parent-welcome p,
+#parent-dashboard-page .jcnp-view-head p {
+	max-width: 680px;
+	margin-top: 5px;
+	font-size: 13px;
+	line-height: 1.55;
+}
+
+#parent-dashboard-page .jcnp-eyebrow { margin-bottom: 8px; }
+#parent-dashboard-page .jcnp-parent-section { margin-bottom: 28px; }
+#parent-dashboard-page .jcnp-children-grid { gap: 12px; }
+
+#parent-dashboard-page .jcnp-child-card {
+	min-height: 160px;
+	padding: 16px;
+}
+
+#parent-dashboard-page .jcnp-child-avatar {
+	width: 40px;
+	height: 40px;
+	font-size: 12px;
+}
+
+#parent-dashboard-page .jcnp-child-info h3 { font-size: 13px; font-weight: 600; }
+#parent-dashboard-page .jcnp-child-info p { margin-top: 3px; font-size: 11px; }
+#parent-dashboard-page .jcnp-child-status { margin-top: 14px; gap: 6px; }
+
+#parent-dashboard-page .jcnp-status-badge,
+#parent-dashboard-page .jcnp-table-status,
+#parent-dashboard-page .jcnp-permission-pill {
+	padding: 3px 8px;
+	font-size: 11px;
+	line-height: 14px;
+}
+
+#parent-dashboard-page .jcnp-child-action { margin-top: 12px; }
+
+#parent-dashboard-page .jcnp-attention-list { padding: 8px 16px; }
+#parent-dashboard-page .jcnp-attention-item { min-height: 62px; gap: 10px; }
+#parent-dashboard-page .jcnp-attention-icon { width: 20px; height: 20px; font-size: 10px; }
+#parent-dashboard-page .jcnp-attention-content strong { font-size: 12px; }
+#parent-dashboard-page .jcnp-attention-content p,
+#parent-dashboard-page .jcnp-attention-empty p { font-size: 11px; }
+#parent-dashboard-page .jcnp-attention-empty strong { font-size: 12px; }
+
+#parent-dashboard-page .jcnp-programme-note,
+#parent-dashboard-page .jcnp-consent-note,
+#parent-dashboard-page .jcnp-information-note,
+#parent-dashboard-page .jcnp-report-note {
+	padding: 12px 14px;
+	border-color: var(--jcnp-border);
+	border-radius: 8px;
+	background: var(--jcnp-subtle-bg);
+	color: var(--jcnp-muted);
+	font-size: 11px;
+}
+
+#parent-dashboard-page .jcnp-programme-note p { font-size: 11px; }
+
+#parent-dashboard-page .jcnp-child-detail-list,
+#parent-dashboard-page .jcnp-list-stack { gap: 12px; }
+
+#parent-dashboard-page .jcnp-child-detail-card,
+#parent-dashboard-page .jcnp-list-card { padding: 16px; }
+
+#parent-dashboard-page .jcnp-child-details {
+	grid-template-columns: 110px 1fr;
+	margin-top: 16px;
+	font-size: 12px;
+}
+
+#parent-dashboard-page .jcnp-list-card { min-height: 72px; }
+#parent-dashboard-page .jcnp-list-card strong { font-size: 12px; }
+#parent-dashboard-page .jcnp-list-card p { font-size: 11px; }
+
+#parent-dashboard-page .jcnp-child-tab {
+	min-height: 34px;
+	padding: 5px 11px 5px 5px;
+	font-size: 11px;
+}
+
+#parent-dashboard-page .jcnp-child-tab small { font-size: 10px; }
+
+#parent-dashboard-page .jcnp-permission-card > h2,
+#parent-dashboard-page .jcnp-profile-card h2,
+#parent-dashboard-page .jcnp-report-panel > h2 {
+	font-size: 13px;
+}
+
+#parent-dashboard-page .jcnp-permission-row { min-height: 68px; }
+#parent-dashboard-page .jcnp-permission-row strong { font-size: 12px; }
+#parent-dashboard-page .jcnp-permission-row p { font-size: 11px; }
+
+#parent-dashboard-page .jcnp-table-wrap { border-radius: 8px; }
+#parent-dashboard-page .jcnp-assessment-table th { padding: 9px 12px; font-size: 11px; }
+#parent-dashboard-page .jcnp-assessment-table td { padding: 11px 12px; font-size: 12px; }
+#parent-dashboard-page .jcnp-assessment-table td > span:not(.jcnp-table-status) { font-size: 10px; }
+
+#parent-dashboard-page .jcnp-profile-facts {
+	grid-template-columns: 125px minmax(0, 1fr);
+	padding: 16px;
+	font-size: 12px;
+}
+
+#parent-dashboard-page .jcnp-navigator-card { padding: 16px; }
+#parent-dashboard-page .jcnp-navigator-title strong { font-size: 14px; }
+#parent-dashboard-page .jcnp-navigator-card p,
+#parent-dashboard-page .jcnp-navigator-bio { font-size: 11px; }
+#parent-dashboard-page .jcnp-navigator-tags span { font-size: 10px; }
+
+#parent-dashboard-page .jcnp-report-hero { border-radius: 8px; }
+#parent-dashboard-page .jcnp-report-hero h2 { font-size: 13px; }
+#parent-dashboard-page .jcnp-report-hero p,
+#parent-dashboard-page .jcnp-report-body p,
+#parent-dashboard-page .jcnp-report-list { font-size: 11px; }
+#parent-dashboard-page .jcnp-report-stream h3 { font-size: 12px; }
+#parent-dashboard-page .jcnp-report-stream p { font-size: 11px; }
+#parent-dashboard-page .jcnp-report-tags span { font-size: 10px; }
+
+/* Status indicators */
+#parent-dashboard-page .jcnp-status-badge,
+#parent-dashboard-page .jcnp-table-status,
+#parent-dashboard-page .jcnp-permission-pill,
+#navigator-portal .n-pill,
+#admin-portal .a-pill {
+	min-height: 22px;
+	padding: 3px 8px;
+	border-radius: 999px;
+	font-size: 11px;
+	font-weight: 500;
+	line-height: 14px;
+}
+
+/* Loading and error feedback */
+#student-dashboard-page .loading,
+#parent-dashboard-page .jcnp-parent-loading,
+#navigator-portal .n-loading,
+#admin-portal .a-loading {
+	padding: 56px 20px;
+	color: var(--jcnp-muted);
+	font-size: 13px;
+	text-align: center;
+}
+
+#parent-dashboard-page .jcnp-parent-loading::before,
+#navigator-portal .n-loading::before,
+#admin-portal .a-loading::before {
+	content: "";
+	display: block;
+	width: 18px;
+	height: 18px;
+	margin: 0 auto 12px;
+	border: 2px solid var(--jcnp-border);
+	border-top-color: var(--jcnp-text);
+	border-radius: 50%;
+	animation: jcnp-spin 700ms linear infinite;
+}
+
+#student-dashboard-page .dashboard-error,
+#parent-dashboard-page .jcnp-parent-error,
+#navigator-portal .n-error,
+#admin-portal .a-error {
+	padding: 16px;
+	border: 1px solid var(--red-200, #f6c6c6);
+	border-radius: 8px;
+	background: var(--red-50, #fff5f5);
+	color: var(--red-700, #c53030);
+	box-shadow: none;
+}
+
+@keyframes jcnp-spin {
+	to { transform: rotate(360deg); }
+}
+
+/* Student-only loading and empty states. They keep the page useful without
+   introducing placeholder student records or changing dashboard APIs. */
+#student-dashboard-page .student-section-heading {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 16px;
+}
+
+#student-dashboard-page .student-session-head {
+	display: flex;
+	align-items: flex-start;
+	justify-content: space-between;
+	gap: 20px;
+	margin-bottom: 16px;
+}
+
+#student-dashboard-page .student-session-head .student-page-heading {
+	margin-bottom: 0;
+}
+
+#student-dashboard-page .student-session-actions {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+	margin-top: 10px;
+}
+
+.student-modal-backdrop {
+	position: fixed;
+	inset: 0;
+	z-index: 1100;
+	display: grid;
+	place-items: center;
+	padding: 18px;
+	background: rgba(17, 24, 39, 0.42);
+}
+
+.student-modal {
+	width: min(520px, 100%);
+	border: 1px solid var(--jcnp-border);
+	border-radius: 8px;
+	background: var(--jcnp-surface);
+	box-shadow: 0 18px 48px rgba(17, 24, 39, 0.2);
+}
+
+.student-modal-head {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	padding: 14px 16px;
+	border-bottom: 1px solid var(--jcnp-border);
+}
+
+.student-modal-head h2 { margin: 0; font-size: 16px; }
+.student-modal-head button { border: 0; background: transparent; font-size: 22px; cursor: pointer; }
+.student-modal form { display: grid; gap: 14px; padding: 16px; }
+.student-modal label { display: grid; gap: 6px; color: var(--jcnp-muted); font-size: 12px; font-weight: 500; }
+.student-modal input,
+.student-modal select,
+.student-modal textarea { width: 100%; min-height: 38px; padding: 8px 10px; border: 1px solid var(--jcnp-border); border-radius: var(--jcnp-radius); background: var(--jcnp-control-bg); color: var(--jcnp-text); font: inherit; }
+.student-modal textarea { min-height: 90px; resize: vertical; }
+.student-modal-actions { display: flex; justify-content: flex-end; gap: 8px; padding-top: 4px; }
+.student-toast { position: fixed; right: 20px; bottom: 20px; z-index: 1200; max-width: 380px; padding: 12px 15px; border-radius: 7px; background: #1f272e; color: #fff; box-shadow: 0 10px 28px rgba(17, 24, 39, 0.22); font-size: 13px; }
+.student-toast.error { background: #c53030; }
+
+@media (max-width: 900px) {
+	#student-dashboard-page .main,
+	#parent-dashboard-page .jcnp-parent-main,
+	#navigator-portal .n-main,
+	#admin-portal .a-main {
+		padding: 24px 20px 56px;
+	}
+}
+
+@media (max-width: 760px) {
+	#student-dashboard-page .portal-header,
+	#parent-dashboard-page .jcnp-parent-header,
+	#navigator-portal .n-header,
+	#admin-portal .a-header {
+		height: 52px;
+		padding-inline: 12px;
+	}
+
+	#student-dashboard-page .sidebar,
+	#parent-dashboard-page .jcnp-parent-sidebar,
+	#navigator-portal .n-sidebar,
+	#admin-portal .a-sidebar {
+		position: sticky;
+		top: 52px;
+		z-index: 20;
+		width: 100%;
+		height: auto;
+		padding: 8px 10px;
+		border-right: 0;
+		border-bottom: 1px solid var(--jcnp-border);
+		overflow-x: auto;
+	}
+
+	#student-dashboard-page .main,
+	#parent-dashboard-page .jcnp-parent-main,
+	#navigator-portal .n-main,
+	#admin-portal .a-main {
+		padding: 20px 14px 48px;
+	}
+
+	#student-dashboard-page h1,
+	#parent-dashboard-page h1,
+	#navigator-portal .n-title,
+	#admin-portal .a-title {
+		font-size: 20px;
+	}
+
+	#student-dashboard-page .student-session-head { display: block; }
+	#student-dashboard-page .student-session-head > button { margin-top: 12px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+	#student-dashboard-page *,
+	#parent-dashboard-page *,
+	#navigator-portal *,
+	#admin-portal * {
+		scroll-behavior: auto !important;
+		transition-duration: 0.01ms !important;
+	}
+}

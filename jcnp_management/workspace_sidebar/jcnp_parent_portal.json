@@ -1,0 +1,23 @@
+{
+ "app": "jcnp_management",
+ "docstatus": 0,
+ "doctype": "Workspace Sidebar",
+ "header_icon": "users",
+ "items": [
+  {"icon": "home", "label": "Home", "link_type": "URL", "type": "Link", "url": "/desk/parent-dashboard#home"},
+  {"icon": "users", "label": "My Children", "link_type": "URL", "type": "Link", "url": "/desk/parent-dashboard#children"},
+  {"icon": "file-check", "label": "Consent & Permissions", "link_type": "URL", "type": "Link", "url": "/desk/parent-dashboard#consent"},
+  {"icon": "chart-bar", "label": "Assessment Status", "link_type": "URL", "type": "Link", "url": "/desk/parent-dashboard#assessments"},
+  {"icon": "file-text", "label": "Career Reports", "link_type": "URL", "type": "Link", "url": "/desk/parent-dashboard#reports"},
+  {"icon": "user-check", "label": "My Navigator", "link_type": "URL", "type": "Link", "url": "/desk/parent-dashboard#navigator"},
+  {"icon": "calendar", "label": "Sessions", "link_type": "URL", "type": "Link", "url": "/desk/parent-dashboard#sessions"},
+  {"link_type": "URL", "type": "Spacer"},
+  {"icon": "user", "label": "My Profile", "link_type": "URL", "type": "Link", "url": "/desk/parent-dashboard#profile"},
+  {"icon": "log-out", "label": "Logout", "link_type": "URL", "type": "Link", "url": "/desk/parent-dashboard#logout"},
+  {"icon": "help", "label": "Help & FAQ", "link_type": "URL", "type": "Link", "url": "/desk/parent-dashboard#help"}
+ ],
+ "module": "JCNP Management",
+ "name": "JCNP Parent Portal",
+ "standard": 1,
+ "title": "JCNP Parent Portal"
+}
