@@ -1,7 +1,8 @@
-.jcnp-mi-assessment {
+jcnp-mi-assessment {
     max-width: 900px;
     margin: 0 auto;
     padding: 30px 20px;
+    box-sizing: border-box;
 }
 
 .mi-header {
@@ -40,6 +41,7 @@
     border-radius: 12px;
     background: var(--card-bg);
     box-shadow: var(--card-shadow);
+    box-sizing: border-box;
 }
 
 .mi-question-number {
@@ -70,6 +72,7 @@
     background: var(--card-bg);
     cursor: pointer;
     transition: 0.15s;
+    box-sizing: border-box;
 }
 
 .mi-option:hover {
@@ -84,6 +87,7 @@
 .mi-option-number {
     width: 32px;
     height: 32px;
+    min-width: 32px;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -103,6 +107,7 @@
     border: 1px solid var(--border-color);
     border-radius: 12px;
     background: var(--card-bg);
+    box-sizing: border-box;
 }
 
 .mi-result-grid {
@@ -116,6 +121,7 @@
     padding: 25px;
     border: 1px solid var(--border-color);
     border-radius: 10px;
+    box-sizing: border-box;
 }
 
 .mi-result-item span {
@@ -128,10 +134,50 @@
     font-size: 20px;
 }
 
+
+/* =========================
+   Mobile Responsive
+   ========================= */
+
 @media (max-width: 700px) {
+
+    html,
+    body {
+        height: auto !important;
+        min-height: 100%;
+        overflow-y: auto !important;
+        overflow-x: hidden !important;
+    }
+
+    .page-container,
+    .page-body,
+    .layout-main-section,
+    .layout-main-section-wrapper {
+        height: auto !important;
+        min-height: 100vh;
+        overflow-y: visible !important;
+        overflow-x: hidden !important;
+    }
+
+    .jcnp-mi-assessment {
+        width: 100%;
+        max-width: 100%;
+        margin: 0;
+        padding: 20px 15px 40px;
+        height: auto !important;
+        min-height: auto !important;
+        overflow: visible !important;
+        box-sizing: border-box;
+    }
 
     .mi-header {
         display: block;
+        margin-bottom: 20px;
+    }
+
+    .mi-header h2 {
+        font-size: 24px;
+        line-height: 1.3;
     }
 
     .mi-progress-wrapper {
@@ -139,11 +185,160 @@
         margin-top: 20px;
     }
 
+    .mi-progress-text {
+        text-align: left;
+    }
+
+    .mi-domain-badge {
+        margin-bottom: 15px;
+        font-size: 14px;
+    }
+
     .mi-question-card {
-        padding: 22px;
+        width: 100%;
+        padding: 20px 16px;
+        margin: 0;
+        box-sizing: border-box;
+        height: auto !important;
+        max-height: none !important;
+        overflow: visible !important;
+    }
+
+    .mi-question-number {
+        margin-bottom: 12px;
+    }
+
+    .mi-question-card h3 {
+        font-size: 18px;
+        line-height: 1.5;
+        word-wrap: break-word;
+        overflow-wrap: break-word;
+    }
+
+    #mi-options {
+        margin-top: 22px;
+    }
+
+    .mi-option {
+        width: 100%;
+        min-height: 52px;
+        padding: 14px 12px;
+        gap: 12px;
+        box-sizing: border-box;
+        white-space: normal;
+    }
+
+    .mi-option-number {
+        width: 30px;
+        height: 30px;
+        min-width: 30px;
+        flex-shrink: 0;
+    }
+
+    .mi-navigation {
+        display: flex;
+        justify-content: space-between;
+        gap: 12px;
+        margin-top: 20px;
+        padding-bottom: 20px;
+    }
+
+    .mi-navigation button {
+        min-height: 44px;
+        max-width: 48%;
+    }
+
+    .mi-result-card {
+        width: 100%;
+        padding: 22px 16px;
+        height: auto !important;
+        max-height: none !important;
+        overflow: visible !important;
     }
 
     .mi-result-grid {
         grid-template-columns: 1fr;
+        gap: 15px;
+        margin-top: 20px;
+    }
+
+    .mi-result-item {
+        padding: 18px;
+    }
+}
+
+
+/* =========================
+   Small Mobile Screens
+   ========================= */
+
+@media (max-width: 400px) {
+
+    .jcnp-mi-assessment {
+        padding-left: 10px;
+        padding-right: 10px;
+    }
+
+    .mi-question-card {
+        padding: 18px 12px;
+    }
+
+    .mi-question-card h3 {
+        font-size: 17px;
+    }
+
+    .mi-option {
+        padding: 12px 10px;
+        gap: 10px;
+    }
+
+    .mi-option-number {
+        width: 28px;
+        height: 28px;
+        min-width: 28px;
+        font-size: 13px;
+    }
+}
+
+/* =========================
+   Mobile Page Scroll Fix
+   ========================= */
+
+@media (max-width: 700px) {
+
+    html,
+    body,
+    #body,
+    .main-section,
+    .page-container,
+    .page-body,
+    .layout-main-section,
+    .layout-main-section-wrapper {
+        height: auto !important;
+        max-height: none !important;
+        min-height: 0 !important;
+        overflow-y: auto !important;
+        overflow-x: hidden !important;
+    }
+
+    .jcnp-mi-assessment {
+        width: 100% !important;
+        max-width: 100% !important;
+        height: auto !important;
+        max-height: none !important;
+        overflow: visible !important;
+        padding-bottom: 60px !important;
+    }
+
+    .mi-question-card {
+        height: auto !important;
+        max-height: none !important;
+        overflow: visible !important;
+    }
+
+    #mi-options {
+        height: auto !important;
+        max-height: none !important;
+        overflow: visible !important;
     }
 }
