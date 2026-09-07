@@ -8,22 +8,6 @@ frappe.pages["student-dashboard"].on_page_load = function (wrapper) {
     });
 
     page.set_title_sub("JCNP Student Portal");
-    frappe.app.sidebar.setup("JCNP Student Portal");
-    frappe.app.sidebar.wrapper
-        .off("click.jcnpStudentNavigation")
-        .on("click.jcnpStudentNavigation", 'a[href^="/desk/student-dashboard#"]', function (event) {
-            event.preventDefault();
-            if (this.hash === "#logout") {
-                frappe.confirm("Are you sure you want to log out?", function () {
-                    frappe.call({ method: "logout" }).then(function () {
-                        window.location.replace("/jcnp-login");
-                    });
-                });
-                return;
-            }
-            window.location.assign(this.href);
-        });
-    frappe.app.sidebar.wrapper.find('a[href^="/desk/student-dashboard#"]').removeAttr("target");
     page.main.empty();
     page.main.addClass("jcnp-student-desk-page");
 
