@@ -9,6 +9,9 @@ function mountParentDeskPage(wrapper) {
 
     page.set_title_sub("JCNP Parent Portal");
     frappe.app.sidebar.setup("JCNP Parent Portal");
+    frappe.require("/assets/jcnp_management/js/jcnp_student_sidebar.js?v=20260907-2", function () {
+        frappe.jcnp_sync_portal_sidebar();
+    });
     page.main.empty();
     page.main.addClass("jcnp-parent-desk-page");
 
@@ -21,22 +24,6 @@ function mountParentDeskPage(wrapper) {
     }
 
     $(frappe.render_template("parent_dashboard")).appendTo(page.main);
-
-    frappe.app.sidebar.wrapper
-        .off("click.jcnpParentNavigation")
-        .on("click.jcnpParentNavigation", 'a[href^="/desk/parent-dashboard#"]', function (event) {
-            event.preventDefault();
-            if (this.hash === "#logout") {
-                frappe.confirm("Are you sure you want to log out?", function () {
-                    frappe.call({ method: "logout" }).then(function () {
-                        window.location.replace("/jcnp-login");
-                    });
-                });
-                return;
-            }
-            window.location.assign(this.href);
-        });
-    frappe.app.sidebar.wrapper.find('a[href^="/desk/parent-dashboard#"]').removeAttr("target");
 
     initializeParentDashboard();
 }
@@ -53,17 +40,6 @@ function initializeParentDashboard() {
     "use strict";
 
     const validViews = new Set(["home", "children", "consent", "assessments", "reports", "navigator", "sessions", "profile", "help"]);
-    const sidebarLabels = {
-        home: "Home",
-        children: "My Children",
-        consent: "Consent & Permissions",
-        assessments: "Assessment Status",
-        reports: "Career Reports",
-        navigator: "My Navigator",
-        sessions: "Sessions",
-        profile: "My Profile",
-        help: "Help & FAQ",
-    };
     let dashboardData = { children: [], attention_items: [] };
     let selectedStudent = null;
     let currentView = "home";
@@ -371,24 +347,7 @@ function initializeParentDashboard() {
             if (isActive) link.setAttribute("aria-current", "page");
             else link.removeAttribute("aria-current");
         });
-        updateParentSidebarActive();
         window.scrollTo({ top: 0, behavior: "auto" });
-    }
-
-    function updateParentSidebarActive() {
-        const applyActiveState = function () {
-            document.querySelectorAll(".body-sidebar .standard-sidebar-item.active-sidebar")
-                .forEach(function (item) { item.classList.remove("active-sidebar"); });
-
-            const activeLabel = sidebarLabels[currentView] || sidebarLabels.home;
-            const activeItem = Array.from(document.querySelectorAll(".body-sidebar .sidebar-item-container"))
-                .find(function (item) { return item.getAttribute("item-name") === activeLabel; });
-            activeItem?.querySelector(":scope > .standard-sidebar-item")?.classList.add("active-sidebar");
-        };
-
-        applyActiveState();
-        requestAnimationFrame(applyActiveState);
-        setTimeout(applyActiveState, 150);
     }
 
     function setView(view, updateHash) {

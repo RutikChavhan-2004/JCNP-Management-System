@@ -6,6 +6,11 @@ const path = require('node:path');
 const source = fs.readFileSync(path.join(__dirname, '../jcnp_management/public/js/jcnp_student_sidebar.js'), 'utf8');
 const fixture = JSON.parse(fs.readFileSync(path.join(__dirname, '../jcnp_management/workspace_sidebar/jcnp_student_portal.json'), 'utf8'));
 
+const fixtures = Object.fromEntries(['student', 'admin', 'parent', 'navigator'].map(role => {
+    const data = JSON.parse(fs.readFileSync(path.join(__dirname, `../jcnp_management/workspace_sidebar/jcnp_${role}_portal.json`), 'utf8'));
+    return [data.title.toLowerCase(), data];
+}));
+
 function harness() {
     const events = {};
     const timers = new Map();
@@ -34,16 +39,24 @@ function harness() {
             events.sidebar_setup();
             this.sidebar_title = title;
             this.setups++;
-            links = fixture.items.filter(i => i.type === 'Link').map(i => {
+            links = (fixtures[title.toLowerCase()] || fixture).items.filter(i => i.type === 'Link').map(i => {
                 const url = new URL(i.url || `/desk/${i.link_to}`, location.origin);
                 return { url, href: url.href, hash: url.hash, attrs: { target: '_blank' }, active: false,
                     setAttribute(k, v) { this.attrs[k] = v; }, removeAttribute(k) { delete this.attrs[k]; } };
             });
         }
     };
-    const frappe = { get_route: () => route, app: { sidebar }, boot: { workspace_sidebar_item: { 'jcnp student portal': fixture } },
+    const frappe = { get_route: () => route, app: { sidebar }, boot: { workspace_sidebar_item: { ...fixtures } },
         confirm(message, callback) { confirmations++; callback(); },
-        call() { logoutCalls++; return Promise.resolve(); } };
+        call(options) { logoutCalls++; const result = this.logoutError ? { exc: 'failed' } : {}; options?.callback?.(result); return Promise.resolve(result); } };
+    frappe.app.redirect_to_login = function () { location.replace('/login'); };
+    // Match Desk's logout lifecycle, including the server-error guard.
+    frappe.app.logout = function () {
+        this.logged_out = true;
+        return frappe.call({ method: 'logout', callback: result => {
+            if (!result.exc) this.redirect_to_login();
+        } });
+    };
     const $ = element => element === document ? { on(names, fn) { names.split(' ').forEach(n => events[n.split('.')[0]] = fn); } } : {
         parent: () => ({ toggleClass(name, active) { element.active = active; } })
     };
@@ -108,4 +121,55 @@ test('hash navigation runs once, preserves modified clicks, and confirms logout'
     h.click('#logout', event); await Promise.resolve();
     assert.equal(h.confirmations, 1); assert.equal(h.logoutCalls, 1);
     assert.equal(h.location.replaced, '/jcnp-login');
+});
+
+for (const role of ['student', 'admin', 'parent', 'navigator']) {
+    test(`${role}: every sidebar link survives a framework reset and back/forward`, () => {
+        const h = harness();
+        const data = fixtures[`jcnp ${role} portal`];
+        h.setRoute([`${role}-dashboard`]);
+        for (const item of data.items.filter(item => item.url && !item.url.endsWith('#logout'))) {
+            h.location.hash = new URL(item.url, h.location.origin).hash;
+            h.sidebar.setup('JCNP Management');
+            h.events['page-change'](); h.events.hashchange(); h.events.popstate(); h.flush();
+            assert.equal(h.sidebar.sidebar_title, data.title);
+            assert.deepEqual(h.links.filter(link => link.active).map(link => link.hash), [h.location.hash]);
+        }
+    });
+    test(`${role}: header logout and sidebar logout both redirect to JCNP login`, async () => {
+        for (const fromHeader of [true, false]) {
+            const h = harness(); h.setRoute([`${role}-dashboard`]);
+            h.events['page-change'](); h.flush();
+            if (fromHeader) await h.frappe.app.logout();
+            else h.click('#logout', { preventDefault() {}, stopPropagation() {} });
+            assert.equal(h.logoutCalls, 1);
+            assert.equal(h.location.replaced, '/jcnp-login');
+            assert.equal(h.frappe.app.logged_out, true);
+        }
+    });
+}
+
+test('logout failure does not redirect; normal Desk logout keeps its original destination', async () => {
+    const h = harness(); h.events['page-change'](); h.flush();
+    h.frappe.logoutError = true;
+    await h.frappe.app.logout();
+    assert.equal(h.location.replaced, undefined);
+    h.frappe.logoutError = false;
+    h.setRoute(['List', 'User']);
+    await h.frappe.app.logout();
+    assert.equal(h.location.replaced, '/login');
+});
+
+test('only admin has native user and permission links; existing dashboard links keep their order', () => {
+    const admin = fixtures['jcnp admin portal'];
+    assert.deepEqual(admin.items.filter(item => item.url).map(item => item.url.split('#')[1]), [
+        'home', 'students', 'parents', 'navigators', 'assessments', 'reports',
+        'assignments', 'sessions', 'consent', 'analytics', 'logout', 'settings'
+    ]);
+    assert.deepEqual(admin.items.filter(item => item.link_to).map(item => [item.link_type, item.link_to]), [
+        ['DocType', 'User'], ['DocType', 'User Permission'], ['Page', 'permission-manager']
+    ]);
+    for (const role of ['student', 'parent', 'navigator']) {
+        assert.ok(fixtures[`jcnp ${role} portal`].items.every(item => !['User', 'User Permission', 'permission-manager'].includes(item.link_to)));
+    }
 });

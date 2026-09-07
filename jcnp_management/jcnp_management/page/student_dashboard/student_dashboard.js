@@ -8,6 +8,10 @@ frappe.pages["student-dashboard"].on_page_load = function (wrapper) {
     });
 
     page.set_title_sub("JCNP Student Portal");
+    frappe.app.sidebar.setup("JCNP Student Portal");
+    frappe.require("/assets/jcnp_management/js/jcnp_student_sidebar.js?v=20260907-2", function () {
+        frappe.jcnp_sync_portal_sidebar();
+    });
     page.main.empty();
     page.main.addClass("jcnp-student-desk-page");
 

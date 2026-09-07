@@ -9,50 +9,9 @@ frappe.pages["admin-dashboard"].on_page_load = function (wrapper) {
 
     page.set_title_sub("JCNP Admin Portal");
     frappe.app.sidebar.setup("JCNP Admin Portal");
-    frappe.app.sidebar.wrapper
-        .off("click.jcnpAdminNavigation")
-        .on("click.jcnpAdminNavigation", 'a[href^="/desk/admin-dashboard#"]', function (event) {
-            event.preventDefault();
-            if (this.hash === "#logout") {
-                frappe.confirm("Are you sure you want to log out?", function () {
-                    frappe.call({ method: "logout" }).then(function () {
-                        window.location.replace("/jcnp-login");
-                    });
-                });
-                return;
-            }
-            window.location.assign(this.href);
-        });
-    frappe.app.sidebar.wrapper.find('a[href^="/desk/admin-dashboard#"]').removeAttr("target");
-
-    const sidebarLabels = {
-        home: "Dashboard",
-        students: "Student Register",
-        parents: "Parent Profiles",
-        navigators: "Navigators",
-        assessments: "Assessments",
-        reports: "Career Reports",
-        assignments: "Assignments",
-        sessions: "Counselling Sessions",
-        consent: "Consent Register",
-        analytics: "Reports & Analytics",
-        settings: "Settings",
-    };
-    const updateSidebarActive = function () {
-        document.querySelectorAll(".body-sidebar .standard-sidebar-item.active-sidebar")
-            .forEach((item) => item.classList.remove("active-sidebar"));
-        const label = sidebarLabels[window.location.hash.slice(1)] || sidebarLabels.home;
-        const activeItem = [...document.querySelectorAll(".body-sidebar .sidebar-item-container")]
-            .find((item) => item.getAttribute("item-name") === label)
-            ?.querySelector(":scope > .standard-sidebar-item");
-        activeItem?.classList.add("active-sidebar");
-    };
-    $(window)
-        .off("hashchange.jcnpAdminSidebar")
-        .on("hashchange.jcnpAdminSidebar", updateSidebarActive);
-    requestAnimationFrame(updateSidebarActive);
-    setTimeout(updateSidebarActive, 150);
-
+    frappe.require("/assets/jcnp_management/js/jcnp_student_sidebar.js?v=20260907-2", function () {
+        frappe.jcnp_sync_portal_sidebar();
+    });
     page.main.empty().addClass("jcnp-admin-desk-page");
     page.main.html(`
         <div id="admin-portal" class="jcnp-admin-desk">

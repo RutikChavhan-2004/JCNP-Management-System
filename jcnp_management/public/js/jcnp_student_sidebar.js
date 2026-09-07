@@ -1,18 +1,54 @@
 (function () {
     "use strict";
 
-    const title = "JCNP Student Portal";
-    const pages = new Set(["student-dashboard", "student-mi-assessment", "student-riasec-assessment"]);
-    const views = new Set(["home", "career-profile", "navigator", "sessions", "account", "help"]);
-    const dashboardLinks = 'a[href^="/desk/student-dashboard#"]';
+    if (frappe.jcnp_sync_portal_sidebar) {
+        frappe.jcnp_sync_portal_sidebar();
+        return;
+    }
+
+    // Shared Desk navigation for all JCNP portals (asset name retained for existing installs).
+    const portals = {
+        "student-dashboard": "JCNP Student Portal",
+        "student-mi-assessment": "JCNP Student Portal",
+        "student-riasec-assessment": "JCNP Student Portal",
+        "admin-dashboard": "JCNP Admin Portal",
+        "parent-dashboard": "JCNP Parent Portal",
+        "navigator-dashboard": "JCNP Navigator Portal",
+    };
+    function currentPortal() {
+        const route = frappe.get_route();
+        return route.length === 1 ? portals[route[0]] : null;
+    }
+
+    function configureLoginRedirect() {
+        const app = frappe.app;
+        if (!app || app.__jcnpLoginRedirect || typeof app.redirect_to_login !== "function") return;
+        const original = app.redirect_to_login;
+        app.redirect_to_login = function (...args) {
+            if (currentPortal()) {
+                window.location.replace("/jcnp-login");
+                return;
+            }
+            return original.apply(this, args);
+        };
+        app.__jcnpLoginRedirect = true;
+    }
+
     let pending;
 
     function syncSidebar() {
+        configureLoginRedirect();
         const route = frappe.get_route();
+        const title = currentPortal();
         const sidebar = frappe.app?.sidebar;
-        if (route.length !== 1 || !pages.has(route[0]) || !sidebar?.wrapper) return;
+        if (!title || !sidebar?.wrapper) return;
         if (!frappe.boot.workspace_sidebar_item?.[title.toLowerCase()]) return;
 
+        const data = frappe.boot.workspace_sidebar_item[title.toLowerCase()];
+        const dashboard = title === "JCNP Student Portal" ? "student-dashboard" : route[0];
+        const dashboardLinks = `a[href^="/desk/${dashboard}#"]`;
+        const views = new Set(data.items.filter(item => item.url && item.url.includes("#") && !item.url.endsWith("#logout"))
+            .map(item => item.url.split("#")[1]));
         if (sidebar.sidebar_title !== title) sidebar.setup(title);
 
         // URL items are rendered with target=_blank again on every sidebar rebuild.
@@ -25,9 +61,7 @@
                 event.stopPropagation();
                 if (this.hash === "#logout") {
                     frappe.confirm("Are you sure you want to log out?", function () {
-                        frappe.call({ method: "logout" }).then(function () {
-                            window.location.replace("/jcnp-login");
-                        });
+                        frappe.app.logout();
                     });
                     return;
                 }
@@ -41,7 +75,7 @@
         sidebar.wrapper.find(".item-anchor[href]").each(function () {
             const url = new URL(this.href, window.location.origin);
             const active = url.pathname === `/desk/${route[0]}` &&
-                (route[0] !== "student-dashboard" || url.hash === `#${view}`);
+                (route[0] !== dashboard || url.hash === `#${view}`);
             const item = $(this).parent();
             item.toggleClass("active-sidebar", active);
             if (active) {
@@ -59,6 +93,9 @@
         // Run after those handlers, checking the current route again before changing it.
         pending = setTimeout(syncSidebar, 0);
     }
+
+    frappe.jcnp_sync_portal_sidebar = scheduleSync;
+    scheduleSync();
 
     $(document).on("page-change.jcnpStudentSidebar sidebar_setup.jcnpStudentSidebar", scheduleSync);
     window.addEventListener("hashchange", scheduleSync);

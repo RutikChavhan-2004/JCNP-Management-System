@@ -44,7 +44,7 @@ fixtures = [
 
 # include js, css files in header of desk.html
 # app_include_css = "/assets/jcnp_management/css/jcnp_management.css"
-app_include_js = "/assets/jcnp_management/js/jcnp_student_sidebar.js"
+app_include_js = "/assets/jcnp_management/js/jcnp_student_sidebar.js?v=20260907-2"
 
 # include js, css files in header of web template
 # web_include_css = "/assets/jcnp_management/css/jcnp_management.css"
