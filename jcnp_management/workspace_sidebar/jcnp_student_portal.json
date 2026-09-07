@@ -12,7 +12,6 @@
   {"icon": "calendar", "label": "My Sessions", "link_type": "URL", "type": "Link", "url": "/desk/student-dashboard#sessions"},
   {"link_type": "URL", "type": "Spacer"},
   {"icon": "user", "label": "My Account", "link_type": "URL", "type": "Link", "url": "/desk/student-dashboard#account"},
-  {"icon": "log-out", "label": "Logout", "link_type": "URL", "type": "Link", "url": "/desk/student-dashboard#logout"},
   {"icon": "help", "label": "Help", "link_type": "URL", "type": "Link", "url": "/desk/student-dashboard#help"}
  ],
  "module": "JCNP Management",

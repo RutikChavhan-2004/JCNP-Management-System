@@ -13,7 +13,6 @@
   {"icon": "calendar", "label": "Sessions", "link_type": "URL", "type": "Link", "url": "/desk/parent-dashboard#sessions"},
   {"link_type": "URL", "type": "Spacer"},
   {"icon": "user", "label": "My Profile", "link_type": "URL", "type": "Link", "url": "/desk/parent-dashboard#profile"},
-  {"icon": "log-out", "label": "Logout", "link_type": "URL", "type": "Link", "url": "/desk/parent-dashboard#logout"},
   {"icon": "help", "label": "Help & FAQ", "link_type": "URL", "type": "Link", "url": "/desk/parent-dashboard#help"}
  ],
  "module": "JCNP Management",

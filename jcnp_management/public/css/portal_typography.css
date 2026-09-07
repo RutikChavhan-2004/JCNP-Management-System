@@ -1,0 +1,31 @@
+/* Match the native Desk typography without changing portal layout or sidebar. */
+[data-jcnp-student-app], .jcnp-admin-desk, .jcnp-navigator-desk, .jcnp-parent-desk {
+    font-family: var(--font-stack, Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif);
+    font-size: var(--text-base, 14px);
+}
+[data-jcnp-student-app] .desk-table-row,
+[data-jcnp-student-app] .desk-kv,
+[data-jcnp-student-app] p {
+    font-size: var(--text-base, 14px);
+}
+[data-jcnp-student-app] .desk-label {
+    font-size: var(--text-xs, 12px);
+}
+[data-jcnp-student-app] .desk-page-title {
+    font-size: var(--text-xl, 20px);
+}
+.jcnp-admin-desk .a-table td,
+.jcnp-admin-desk .a-kv dd,
+.jcnp-navigator-desk .n-table td,
+.jcnp-navigator-desk .n-kv dd,
+.jcnp-parent-desk .jcnp-assessment-table td {
+    font-size: var(--text-base, 14px);
+}
+.jcnp-admin-desk .a-table th,
+.jcnp-navigator-desk .n-table th,
+.jcnp-parent-desk .jcnp-assessment-table th,
+.jcnp-admin-desk .a-btn,
+.jcnp-admin-desk .a-tab,
+.jcnp-navigator-desk .n-btn {
+    font-size: var(--text-sm, 13px);
+}

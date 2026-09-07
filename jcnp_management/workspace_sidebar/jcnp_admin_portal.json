@@ -15,7 +15,6 @@
   {"icon": "file-check", "label": "Consent Register", "link_type": "URL", "type": "Link", "url": "/desk/admin-dashboard#consent"},
   {"link_type": "URL", "type": "Spacer"},
   {"icon": "chart-bar", "label": "Reports & Analytics", "link_type": "URL", "type": "Link", "url": "/desk/admin-dashboard#analytics"},
-  {"icon": "log-out", "label": "Logout", "link_type": "URL", "type": "Link", "url": "/desk/admin-dashboard#logout"},
   {"icon": "settings", "label": "Settings", "link_type": "URL", "type": "Link", "url": "/desk/admin-dashboard#settings"},
   {"icon": "user", "label": "User", "link_to": "User", "link_type": "DocType", "type": "Link"},
   {"icon": "lock", "label": "User Permission", "link_to": "User Permission", "link_type": "DocType", "type": "Link"},

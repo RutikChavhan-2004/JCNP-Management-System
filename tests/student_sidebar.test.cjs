@@ -11,7 +11,7 @@ const fixtures = Object.fromEntries(['student', 'admin', 'parent', 'navigator'].
     return [data.title.toLowerCase(), data];
 }));
 
-function harness() {
+function harness(storage = new Map()) {
     const events = {};
     const timers = new Map();
     let nextTimer = 0;
@@ -40,7 +40,7 @@ function harness() {
             this.sidebar_title = title;
             this.setups++;
             links = (fixtures[title.toLowerCase()] || fixture).items.filter(i => i.type === 'Link').map(i => {
-                const url = new URL(i.url || `/desk/${i.link_to}`, location.origin);
+                const url = new URL(i.url || `/desk/${i.link_to.toLowerCase().replace(/ /g, "-")}`, location.origin);
                 return { url, href: url.href, hash: url.hash, attrs: { target: '_blank' }, active: false,
                     setAttribute(k, v) { this.attrs[k] = v; }, removeAttribute(k) { delete this.attrs[k]; } };
             });
@@ -61,7 +61,7 @@ function harness() {
         parent: () => ({ toggleClass(name, active) { element.active = active; } })
     };
     vm.runInNewContext(source, { frappe, $, document, URL,
-        window: { location, addEventListener(name, fn) { events[name] = fn; } },
+        window: { sessionStorage: { getItem: key => storage.get(key), setItem: (key, value) => storage.set(key, value), removeItem: key => storage.delete(key) }, location, addEventListener(name, fn) { events[name] = fn; } },
         setTimeout(fn) { timers.set(++nextTimer, fn); return nextTimer; }, clearTimeout(id) { timers.delete(id); } });
     return { sidebar, frappe, events, location, get links() { return links; },
         setRoute(value) { route = value; },
@@ -109,7 +109,7 @@ test('pending work cannot override admin routes or unavailable portal sidebars',
     assert.equal(h.sidebar.setups, 0);
 });
 
-test('hash navigation runs once, preserves modified clicks, and confirms logout', async () => {
+test('hash navigation runs once and preserves modified clicks', async () => {
     const h = harness(); h.events['page-change'](); h.flush();
     let prevented = 0, stopped = 0;
     const event = { preventDefault() { prevented++; }, stopPropagation() { stopped++; } };
@@ -118,9 +118,6 @@ test('hash navigation runs once, preserves modified clicks, and confirms logout'
     h.click('#sessions', event);
     assert.equal(prevented, 1); assert.equal(stopped, 1);
     assert.equal(h.location.assigned, 'https://example.test/desk/student-dashboard#sessions');
-    h.click('#logout', event); await Promise.resolve();
-    assert.equal(h.confirmations, 1); assert.equal(h.logoutCalls, 1);
-    assert.equal(h.location.replaced, '/jcnp-login');
 });
 
 for (const role of ['student', 'admin', 'parent', 'navigator']) {
@@ -136,12 +133,12 @@ for (const role of ['student', 'admin', 'parent', 'navigator']) {
             assert.deepEqual(h.links.filter(link => link.active).map(link => link.hash), [h.location.hash]);
         }
     });
-    test(`${role}: header logout and sidebar logout both redirect to JCNP login`, async () => {
-        for (const fromHeader of [true, false]) {
+    test(`${role}: header logout remains available after removing sidebar logout`, async () => {
+        {
             const h = harness(); h.setRoute([`${role}-dashboard`]);
             h.events['page-change'](); h.flush();
-            if (fromHeader) await h.frappe.app.logout();
-            else h.click('#logout', { preventDefault() {}, stopPropagation() {} });
+            assert.ok(h.links.every(link => link.hash !== '#logout'));
+            await h.frappe.app.logout();
             assert.equal(h.logoutCalls, 1);
             assert.equal(h.location.replaced, '/jcnp-login');
             assert.equal(h.frappe.app.logged_out, true);
@@ -155,7 +152,7 @@ test('logout failure does not redirect; normal Desk logout keeps its original de
     await h.frappe.app.logout();
     assert.equal(h.location.replaced, undefined);
     h.frappe.logoutError = false;
-    h.setRoute(['List', 'User']);
+    h.setRoute(['List', 'Unrelated DocType']);
     await h.frappe.app.logout();
     assert.equal(h.location.replaced, '/login');
 });
@@ -164,7 +161,7 @@ test('only admin has native user and permission links; existing dashboard links 
     const admin = fixtures['jcnp admin portal'];
     assert.deepEqual(admin.items.filter(item => item.url).map(item => item.url.split('#')[1]), [
         'home', 'students', 'parents', 'navigators', 'assessments', 'reports',
-        'assignments', 'sessions', 'consent', 'analytics', 'logout', 'settings'
+        'assignments', 'sessions', 'consent', 'analytics', 'settings'
     ]);
     assert.deepEqual(admin.items.filter(item => item.link_to).map(item => [item.link_type, item.link_to]), [
         ['DocType', 'User'], ['DocType', 'User Permission'], ['Page', 'permission-manager']
@@ -172,4 +169,46 @@ test('only admin has native user and permission links; existing dashboard links 
     for (const role of ['student', 'parent', 'navigator']) {
         assert.ok(fixtures[`jcnp ${role} portal`].items.every(item => !['User', 'User Permission', 'permission-manager'].includes(item.link_to)));
     }
+});
+
+test('admin record navigation preserves sidebar through forms, lists, and refresh', () => {
+    const h = harness(); h.setRoute(['admin-dashboard']);
+    h.events['page-change'](); h.flush();
+    for (const [doctype, hash] of [['Student', '#students'], ['Parent Profile', '#parents'], ['Navigator Profile', '#navigators'], ['MI Assessment', '#assessments'], ['Career Report', '#reports'], ['Navigation Session', '#sessions'], ['JCNP Assignment', '#assignments']]) {
+        for (const route of [['Form', doctype, 'TEST-001'], ['List', doctype]]) {
+            h.setRoute(route); h.sidebar.setup('JCNP Management');
+            h.events['page-change'](); h.events['form-refresh'](); h.flush();
+            assert.equal(h.sidebar.sidebar_title, 'JCNP Admin Portal');
+            assert.deepEqual(h.links.filter(l => l.active).map(l => l.hash), [hash]);
+        }
+    }
+    h.setRoute(['Form', 'User', 'test@example.test']); h.events['page-change'](); h.flush();
+    assert.equal(h.sidebar.sidebar_title, 'JCNP Admin Portal');
+    assert.equal(h.links.find(l => l.active).url.pathname, '/desk/user');
+});
+
+test('changing portals replaces record context and unrelated pages release it', () => {
+    const h = harness();
+    for (const [role, type, view] of [['parent', 'Student', '#children'], ['navigator', 'Student', '#students']]) {
+        h.setRoute([`${role}-dashboard`]); h.events['page-change'](); h.flush();
+        const title = h.sidebar.sidebar_title;
+        h.setRoute(['Form', type, 'TEST-001']); h.sidebar.setup('JCNP Management');
+        h.events['page-change'](); h.flush();
+        assert.equal(h.sidebar.sidebar_title, title);
+        assert.deepEqual(h.links.filter(l => l.active).map(l => l.hash), [view]);
+    }
+    h.setRoute(['Workspaces', 'Other']); h.sidebar.setup('Other'); h.events['page-change'](); h.flush();
+    assert.equal(h.sidebar.sidebar_title, 'Other');
+    h.setRoute(['List', 'Student']); h.events['page-change'](); h.flush();
+    assert.equal(h.sidebar.sidebar_title, 'Other');
+});
+
+test('portal context survives a full-page record navigation in the same tab', () => {
+    const storage = new Map();
+    const dashboard = harness(storage);
+    dashboard.setRoute(['admin-dashboard']); dashboard.events['page-change'](); dashboard.flush();
+    const reloaded = harness(storage);
+    reloaded.setRoute(['Form', 'Student', 'TEST-001']); reloaded.flush();
+    assert.equal(reloaded.sidebar.sidebar_title, 'JCNP Admin Portal');
+    assert.deepEqual(reloaded.links.filter(l => l.active).map(l => l.hash), ['#students']);
 });
