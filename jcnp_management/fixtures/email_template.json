@@ -16,7 +16,7 @@
   "name": "JCNP Portal Login Credentials",
   "response": "<div class=\"ql-editor read-mode\"><p>Dear {{ first_name }},</p><p><br></p><p>Your JCNP portal account has been successfully created.</p><p><br></p><p>Account Type: {{ account_type }}</p><p>Email: {{ email }}</p><p>Temporary Password: {{ password }}</p><p><br></p><p>Login here:</p><p>{{ portal_url }}</p><p><br></p><p>Regards,</p><p>Jain Career Navigation Programme</p></div>",
   "response_html": null,
-  "subject": "CNP Portal Login Information",
+  "subject": "JCNP Portal Login Information",
   "use_html": 0
  }
 ]

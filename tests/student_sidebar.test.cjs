@@ -164,7 +164,7 @@ test('only admin has native user and permission links; existing dashboard links 
         'assignments', 'sessions', 'consent', 'analytics', 'settings'
     ]);
     assert.deepEqual(admin.items.filter(item => item.link_to).map(item => [item.link_type, item.link_to]), [
-        ['DocType', 'User'], ['DocType', 'User Permission'], ['Page', 'permission-manager']
+        ['DocType', 'Interest Registration'], ['DocType', 'User'], ['DocType', 'User Permission'], ['Page', 'permission-manager']
     ]);
     for (const role of ['student', 'parent', 'navigator']) {
         assert.ok(fixtures[`jcnp ${role} portal`].items.every(item => !['User', 'User Permission', 'permission-manager'].includes(item.link_to)));

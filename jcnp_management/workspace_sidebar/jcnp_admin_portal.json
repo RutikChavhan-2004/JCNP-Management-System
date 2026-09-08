@@ -5,6 +5,7 @@
  "header_icon": "layout-dashboard",
  "items": [
   {"icon": "home", "label": "Dashboard", "link_type": "URL", "type": "Link", "url": "/desk/admin-dashboard#home"},
+  {"icon": "file-text", "label": "Interest Registration", "link_to": "Interest Registration", "link_type": "DocType", "type": "Link"},
   {"icon": "graduation-cap", "label": "Student Register", "link_type": "URL", "type": "Link", "url": "/desk/admin-dashboard#students"},
   {"icon": "users", "label": "Parent Profiles", "link_type": "URL", "type": "Link", "url": "/desk/admin-dashboard#parents"},
   {"icon": "user-check", "label": "Navigators", "link_type": "URL", "type": "Link", "url": "/desk/admin-dashboard#navigators"},

@@ -615,7 +615,7 @@ def send_jcnp_login_credentials(
     user_type
 ):
 
-    if not email or not password:
+    if not email:
         return
 
     email = email.strip().lower()
@@ -640,10 +640,20 @@ def send_jcnp_login_credentials(
         "portal_url": portal_url,
     }
 
-    subject, message = render_jcnp_email_template(
-        "JCNP Portal Login Credentials",
-        context
-    )
+    if password:
+        subject, message = render_jcnp_email_template(
+            "JCNP Portal Login Credentials", context
+        )
+    else:
+        subject = "JCNP portal access is ready"
+        message = frappe.render_template(
+            """<p>Dear {{ first_name | e }},</p>
+            <p>Parent consent has been approved. Your {{ account_type | e }} portal access is ready.</p>
+            <p>Login email: {{ email | e }}</p>
+            <p>Your existing password is unchanged. Use the Forgot Password option if needed.</p>
+            <p><a href="{{ portal_url | e }}">Open JCNP Login</a></p>""",
+            context,
+        )
 
     frappe.sendmail(
         recipients=[
@@ -1585,21 +1595,18 @@ def give_guardian_consent(
     # Login emails
     # ---------------------------------------------------------
 
-    if student_password:
-        send_jcnp_login_credentials(
-            email=registration.email_id,
-            first_name=registration.first_name,
-            password=student_password,
-            user_type="Student"
-        )
-
-    if parent_password:
-        send_jcnp_login_credentials(
-            email=registration.parent_email_id,
-            first_name=registration.parent_first_name,
-            password=parent_password,
-            user_type="Parent"
-        )
+    send_jcnp_login_credentials(
+        email=registration.email_id,
+        first_name=registration.first_name,
+        password=student_password,
+        user_type="Student"
+    )
+    send_jcnp_login_credentials(
+        email=registration.parent_email_id,
+        first_name=registration.parent_first_name,
+        password=parent_password,
+        user_type="Parent"
+    )
 
     frappe.db.commit()
 
@@ -1615,7 +1622,7 @@ def give_guardian_consent(
             (
                 "Guardian consent given successfully. "
                 "Student and Parent portal access is ready. "
-                "Login credentials have been emailed for newly created accounts."
+                "Login emails have been sent to the Student and Parent. New accounts receive credentials; existing accounts keep their current password."
             ),
 
         "consent":
