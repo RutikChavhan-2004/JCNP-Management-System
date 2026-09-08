@@ -6931,8 +6931,7 @@ def submit_riasec_assessment(
     }
 def jcnp_login_redirect(login_manager):
     # `on_login` runs before Frappe creates the new session, so
-    # frappe.session.user is still Guest here. LoginManager already has the
-    # authenticated user and must be the source for role-based routing.
+    # frappe.session.user may still be Guest here.
     user = getattr(login_manager, "user", None) or frappe.session.user
 
     if not user or user == "Guest":
@@ -6951,10 +6950,10 @@ def jcnp_login_redirect(login_manager):
     else:
         return
 
-    # LoginManager.set_user_info reads this after the on_login hooks finish
-    # and returns it as `redirect_to` in the same successful login response.
+    # Store the JCNP portal route for the custom login page.
+    # Do not set frappe.local.response["redirect_to"] here,
+    # because it can interfere with Frappe's standard login/forgot-password flow.
     frappe.cache.hset("redirect_after_login", user, route)
-    frappe.local.response["redirect_to"] = route
 
 @frappe.whitelist(allow_guest=True)
 def get_jcnp_user_redirect():
