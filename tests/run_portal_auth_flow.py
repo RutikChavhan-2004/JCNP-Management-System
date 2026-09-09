@@ -66,13 +66,18 @@ try:
         assert get('/jcnp-login').status_code == 200, 'reset left user logged in'
         response = post('/api/method/login', {'usr':email,'pwd':password})
         assert response.status_code == 200, ('login',response.status_code)
-        expected = {'JCNP Student':'/student-dashboard','JCNP Parent':'/parent-dashboard','JCNP Navigator':'/navigator-dashboard'}[role]
+        expected = {'JCNP Student':'/desk/student-dashboard','JCNP Parent':'/parent-dashboard','JCNP Navigator':'/navigator-dashboard'}[role]
         assert response.get_json()['home_page'] == expected, response.get_json()
         response = get(expected)
         assert response.status_code == 200, ('portal',expected,response.status_code,response.get_data(as_text=True)[-600:])
+        if role == 'JCNP Student':
+            alias = get('/student-dashboard')
+            assert alias.status_code == 302 and alias.headers['Location'].endswith(expected)
+            for page in ('student-mi-assessment', 'student-riasec-assessment'):
+                assert get('/desk/' + page).status_code == 200
         response = get('/desk')
         assert response.status_code in (301,302,303,307,308) and response.headers['Location'].endswith(expected), ('desk guard', response.status_code,response.headers.get('Location'))
-        print(role+': forgot email link → reset → /jcnp-login → login → '+expected+'; Desk blocked: PASS')
+        print(role+': forgot email link → reset → /jcnp-login → login → '+expected+'; dashboard routing: PASS')
 finally:
     connect()
     for email, role in users:

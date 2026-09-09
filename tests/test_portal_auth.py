@@ -20,10 +20,10 @@ class PortalAuthTests(unittest.TestCase):
     def test_login_response_routes_both_user_types(self):
         for message in ('Logged In', 'No App'):
             response = Response(auth.frappe.as_json({'message': message, 'home_page': '/desk'}), mimetype='application/json')
-            with patch.object(auth, 'portal_route', return_value='/student-dashboard'):
+            with patch.object(auth, 'portal_route', return_value='/desk/student-dashboard'):
                 auth.after_request(response, None)
-            self.assertEqual(response.get_json()['home_page'], '/student-dashboard')
-            self.assertEqual(response.get_json()['redirect_to'], '/student-dashboard')
+            self.assertEqual(response.get_json()['home_page'], '/desk/student-dashboard')
+            self.assertEqual(response.get_json()['redirect_to'], '/desk/student-dashboard')
 
     def test_internal_response_unchanged(self):
         response = Response('{"message":"Logged In","home_page":"/desk"}', mimetype='application/json')
@@ -39,7 +39,7 @@ class PortalAuthTests(unittest.TestCase):
             local.login_manager.logout.assert_called_once()
 
     def test_invalid_key_and_internal_reset_preserved(self):
-        for code, route, expected in [(410, '/student-dashboard', 'Invalid Link'), (200, None, '/desk')]:
+        for code, route, expected in [(410, '/desk/student-dashboard', 'Invalid Link'), (200, None, '/desk')]:
             local = SimpleNamespace(response={'http_status_code': code}, login_manager=Mock())
             with patch.object(auth.frappe, 'local', local), patch.object(auth, 'portal_route', return_value=route), patch('frappe.core.doctype.user.user.update_password', return_value=expected):
                 self.assertEqual(auth.update_password('password', key='key'), expected)
@@ -47,11 +47,24 @@ class PortalAuthTests(unittest.TestCase):
 
     def test_desk_aliases_and_login_redirect_to_portal(self):
         for path in ('/desk', '/desk/student/TEST', '/app/student', '/login', '/jcnp-login'):
-            with self.subTest(path=path), patch.object(auth.frappe, 'request', SimpleNamespace(path=path)), patch.object(auth, 'portal_route', return_value='/student-dashboard'):
+            with self.subTest(path=path), patch.object(auth.frappe, 'request', SimpleNamespace(path=path)), patch.object(auth, 'portal_route', return_value='/desk/student-dashboard'):
                 with self.assertRaises(auth.PortalRedirect) as redirect:
                     auth.before_request()
-                self.assertEqual(redirect.exception.new_url, '/student-dashboard')
+                self.assertEqual(redirect.exception.new_url, '/desk/student-dashboard')
                 self.assertEqual(redirect.exception.code, 302)
+
+    def test_student_frappe_pages_do_not_redirect_in_a_loop(self):
+        for prefix in ('desk', 'app'):
+            for page in ('student-dashboard', 'student-mi-assessment', 'student-riasec-assessment'):
+                with patch.object(auth.frappe, 'request', SimpleNamespace(path=f'/{prefix}/{page}')), patch.object(auth, 'portal_route', return_value='/desk/student-dashboard'):
+                    auth.before_request()
+
+    def test_student_website_aliases_restore_frappe_pages(self):
+        for path, expected in (('/student-dashboard', '/desk/student-dashboard'), ('/mi-assessment', '/desk/student-mi-assessment'), ('/riasec-assessment', '/desk/student-riasec-assessment')):
+            with patch.object(auth.frappe, 'request', SimpleNamespace(path=path)), patch.object(auth, 'portal_route', return_value='/desk/student-dashboard'):
+                with self.assertRaises(auth.PortalRedirect) as redirect:
+                    auth.before_request()
+                self.assertEqual(redirect.exception.new_url, expected)
 
     def test_internal_desk_is_not_redirected(self):
         with patch.object(auth.frappe, 'request', SimpleNamespace(path='/desk')), patch.object(auth, 'portal_route', return_value=None):
