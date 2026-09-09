@@ -38,3 +38,8 @@ This app can use GitHub Actions for CI. The following workflows are configured:
 ### License
 
 mit
+
+### Code organization and tests
+
+See [Project structure](docs/project_structure.md) for folder responsibilities,
+Frappe naming constraints, compatibility rules and local test commands.

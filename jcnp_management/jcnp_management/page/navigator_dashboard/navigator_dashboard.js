@@ -9,7 +9,7 @@ frappe.pages["navigator-dashboard"].on_page_load = function (wrapper) {
 
     page.set_title_sub("JCNP Navigator Portal");
     frappe.app.sidebar.setup("JCNP Navigator Portal");
-    frappe.require(["/assets/jcnp_management/js/jcnp_student_sidebar.js?v=20260907-3", "/assets/jcnp_management/css/portal_typography.css?v=20260907-3"], function () {
+    frappe.require(["/assets/jcnp_management/js/jcnp_student_sidebar.js?v=20260907-3", "/assets/jcnp_management/css/portal_typography.css?v=20260907-3", "/assets/jcnp_management/css/portal_mobile.css?v=20260908-1"], function () {
         frappe.jcnp_sync_portal_sidebar();
     });
     page.main.empty().addClass("jcnp-navigator-desk-page");

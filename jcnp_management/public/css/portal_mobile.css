@@ -1,0 +1,50 @@
+/* Mobile adjustments scoped to JCNP Desk content. */
+@media (max-width: 767px) {
+    .jcnp-admin-desk, .jcnp-navigator-desk, .jcnp-parent-desk, [data-jcnp-student-app] {
+        min-width: 0; max-width: 100%; overflow-wrap: anywhere;
+    }
+    .jcnp-admin-desk .a-content, .jcnp-navigator-desk .n-content {
+        width: 100%; min-width: 0;
+        padding: 16px 12px calc(24px + env(safe-area-inset-bottom, 0px));
+    }
+    .jcnp-admin-desk .a-page-actions, .jcnp-navigator-desk .n-page-actions,
+    .jcnp-admin-desk .a-card-head, .jcnp-navigator-desk .n-card-head {
+        flex-wrap: wrap; gap: 8px;
+    }
+    .jcnp-admin-desk .a-btn, .jcnp-admin-desk .a-tab, .jcnp-navigator-desk .n-btn,
+    .jcnp-parent-desk .jcnp-action-primary, .jcnp-parent-desk .jcnp-action-secondary,
+    .jcnp-parent-desk .jcnp-child-tab, [data-jcnp-student-app] button {
+        min-height: 44px; white-space: normal; height: auto;
+    }
+    .jcnp-admin-desk .a-search, .jcnp-admin-desk .a-select, .jcnp-navigator-desk .n-search,
+    .jcnp-parent-desk input, .jcnp-parent-desk select,
+    [data-jcnp-student-app] input, [data-jcnp-student-app] select, [data-jcnp-student-app] textarea {
+        max-width: 100%; min-height: 44px; font-size: 16px;
+    }
+    .jcnp-admin-desk .a-table-wrap, .jcnp-navigator-desk .n-table-wrap {
+        width: 100%; max-width: 100%; overflow-x: auto;
+        overscroll-behavior-x: contain; -webkit-overflow-scrolling: touch;
+    }
+    .jcnp-admin-desk .a-table, .jcnp-navigator-desk .n-table { min-width: 560px; }
+    .jcnp-admin-desk .a-table td, .jcnp-navigator-desk .n-table td {
+        padding-top: 12px; padding-bottom: 12px;
+    }
+    .jcnp-admin-desk .a-table td .a-btn, .jcnp-navigator-desk .n-table td .n-btn {
+        display: inline-flex; align-items: center; margin: 3px 2px;
+    }
+    .jcnp-navigator-desk .n-attention { grid-template-columns: 22px minmax(0, 1fr); }
+    .jcnp-navigator-desk .n-attention > .n-btn { grid-column: 2; justify-self: start; }
+    .jcnp-navigator-desk .n-kv { grid-template-columns: minmax(0, 1fr); }
+    .jcnp-navigator-desk .n-kv dd { margin-left: 0; }
+    [data-jcnp-student-app] .jcnp-session-row { grid-template-columns: minmax(0, 1fr); gap: 10px; }
+    [data-jcnp-student-app] .jcnp-session-row > * { min-width: 0; }
+    .n-modal-backdrop { padding: 12px; }
+    .n-modal { max-height: calc(100vh - 24px); max-height: calc(100dvh - 24px); overscroll-behavior: contain; }
+    .n-modal .n-modal-close { width: 44px; height: 44px; flex-shrink: 0; }
+    .n-modal .n-modal-actions { flex-wrap: wrap; }
+    .n-modal .n-btn { min-height: 44px; }
+    .n-modal input, .n-modal select, .n-modal textarea { font-size: 16px; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .jcnp-admin-desk .a-loading::before, .jcnp-navigator-desk .n-loading::before { animation: none; }
+}

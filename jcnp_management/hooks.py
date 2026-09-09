@@ -343,3 +343,9 @@ website_route_rules = [
         "to_route": "student_dashboard"
     }
 ]
+
+before_request = ["jcnp_management.portal_auth.before_request"]
+after_request = ["jcnp_management.portal_auth.after_request"]
+override_whitelisted_methods = {
+    "frappe.core.doctype.user.user.update_password": "jcnp_management.portal_auth.update_password",
+}

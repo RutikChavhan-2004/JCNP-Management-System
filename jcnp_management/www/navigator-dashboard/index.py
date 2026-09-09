@@ -3,9 +3,9 @@ import frappe
 
 def redirect_to_allowed_portal(roles):
     if "JCNP Student" in roles:
-        route = "/desk/student-dashboard"
+        route = "/student-dashboard"
     elif "JCNP Parent" in roles:
-        route = "/desk/parent-dashboard"
+        route = "/parent-dashboard"
     elif roles.intersection({"JCNP Admin", "JCNP Manager", "System Manager"}):
         route = "/desk/admin-dashboard"
     else:
