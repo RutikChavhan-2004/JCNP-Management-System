@@ -349,3 +349,6 @@ after_request = ["jcnp_management.portal_auth.after_request"]
 override_whitelisted_methods = {
     "frappe.core.doctype.user.user.update_password": "jcnp_management.portal_auth.update_password",
 }
+
+# Only customize the Forgot Password form's return link, not Frappe authentication.
+web_include_js = ["/assets/jcnp_management/js/jcnp_forgot_password.js?v=20260909-1"]
