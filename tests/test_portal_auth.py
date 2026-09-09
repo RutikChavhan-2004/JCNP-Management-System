@@ -66,6 +66,20 @@ class PortalAuthTests(unittest.TestCase):
                     auth.before_request()
                 self.assertEqual(redirect.exception.new_url, expected)
 
+    def test_parent_and_navigator_use_frappe_dashboard(self):
+        for role, page in (('JCNP Parent', 'parent-dashboard'), ('JCNP Navigator', 'navigator-dashboard')):
+            route = '/desk/' + page
+            with patch.object(auth.frappe, 'get_roles', return_value=[role]):
+                self.assertEqual(auth.portal_route('portal@example.test'), route)
+            for path in (route, '/app/' + page):
+                with patch.object(auth.frappe, 'request', SimpleNamespace(path=path)), patch.object(auth, 'portal_route', return_value=route):
+                    auth.before_request()
+            for path in ('/' + page, '/desk', '/login', '/jcnp-login', '/desk/admin-dashboard'):
+                with patch.object(auth.frappe, 'request', SimpleNamespace(path=path)), patch.object(auth, 'portal_route', return_value=route):
+                    with self.assertRaises(auth.PortalRedirect) as redirect:
+                        auth.before_request()
+                    self.assertEqual(redirect.exception.new_url, route)
+
     def test_internal_desk_is_not_redirected(self):
         with patch.object(auth.frappe, 'request', SimpleNamespace(path='/desk')), patch.object(auth, 'portal_route', return_value=None):
             auth.before_request()

@@ -66,10 +66,12 @@ try:
         assert get('/jcnp-login').status_code == 200, 'reset left user logged in'
         response = post('/api/method/login', {'usr':email,'pwd':password})
         assert response.status_code == 200, ('login',response.status_code)
-        expected = {'JCNP Student':'/desk/student-dashboard','JCNP Parent':'/parent-dashboard','JCNP Navigator':'/navigator-dashboard'}[role]
+        expected = {'JCNP Student':'/desk/student-dashboard','JCNP Parent':'/desk/parent-dashboard','JCNP Navigator':'/desk/navigator-dashboard'}[role]
         assert response.get_json()['home_page'] == expected, response.get_json()
         response = get(expected)
         assert response.status_code == 200, ('portal',expected,response.status_code,response.get_data(as_text=True)[-600:])
+        alias = get(expected.removeprefix('/desk'))
+        assert alias.status_code == 302 and alias.headers['Location'].endswith(expected)
         if role == 'JCNP Student':
             alias = get('/student-dashboard')
             assert alias.status_code == 302 and alias.headers['Location'].endswith(expected)

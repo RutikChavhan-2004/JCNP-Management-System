@@ -9,8 +9,8 @@ class PortalRedirect(RequestRedirect):
 INTERNAL_ROLES = {"System Manager", "JCNP Admin", "JCNP Manager"}
 PORTALS = (
     ("JCNP Student", "/desk/student-dashboard"),
-    ("JCNP Parent", "/parent-dashboard"),
-    ("JCNP Navigator", "/navigator-dashboard"),
+    ("JCNP Parent", "/desk/parent-dashboard"),
+    ("JCNP Navigator", "/desk/navigator-dashboard"),
 )
 
 
@@ -48,6 +48,12 @@ def before_request():
     route = portal_route()
     if not route:
         return
+    if route in {"/desk/parent-dashboard", "/desk/navigator-dashboard"}:
+        page = route.rsplit("/", 1)[-1]
+        if path in {route, f"/app/{page}"}:
+            return
+        if path == f"/{page}":
+            raise PortalRedirect(route)
     if route == "/desk/student-dashboard":
         # Students use the existing Frappe portal pages, not the standalone UI.
         student_pages = {"student-dashboard", "student-mi-assessment", "student-riasec-assessment"}
