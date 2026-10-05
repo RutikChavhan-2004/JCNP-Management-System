@@ -179,7 +179,7 @@ def run_assessment_result_import(rows, overwrite=0, generate_reports=1):
                 doc.third_riasec_domain = domains[ranked[2]]
                 doc.holland_code = "".join(RIASEC_CODES[key] for key in ranked[:3])
             top_average = row["scores"][ranked[0]]["average"]
-            doc.profile_band = "High" if top_average >= 3.25 else ("Moderate" if top_average >= 2.5 else "Emerging")
+            doc.profile_band = "High" if top_average >= 3 else ("Moderate" if top_average >= 2 else "Emerging")
             doc.save(ignore_permissions=True) if existing_name else doc.insert(ignore_permissions=True)
             imported.append({"row": index, "student": row["student"], "assessment": doc.name})
             affected_students.add(row["student"])
