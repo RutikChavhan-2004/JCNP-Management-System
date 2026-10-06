@@ -161,7 +161,9 @@ def guardian_consent_permission_query(user=None):
     if not user:
         user = frappe.session.user
 
-    if user == "Administrator":
+    if user == "Administrator" or (
+        set(frappe.get_roles(user)) & JCNP_ADMIN_ROLES
+    ):
         return ""
 
     parent_profile = frappe.db.get_value(
