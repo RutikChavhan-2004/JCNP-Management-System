@@ -320,6 +320,15 @@ has_permission = {
 }
 
 doc_events = {
+    "MI Assessment": {"on_update": [
+        "jcnp_management.services.in_app_notifications.assessment_completed",
+    ]},
+    "RIASEC Assessment": {"on_update": [
+        "jcnp_management.services.in_app_notifications.assessment_completed",
+    ]},
+    "Career Report": {"on_update": [
+        "jcnp_management.services.in_app_notifications.career_report_ready",
+    ]},
     "Interest Registration": {
         "before_insert":
             "jcnp_management.api.validate_interest_registration",
@@ -352,3 +361,6 @@ override_whitelisted_methods = {
 
 # Customize password form return links without changing Frappe authentication.
 web_include_js = ["/assets/jcnp_management/js/jcnp_forgot_password.js?v=20260909-2"]
+
+# Make counselling sessions available in the Desk calendar switcher.
+calendars = ["Navigation Session"]

@@ -1,5 +1,6 @@
 {
  "actions": [],
+ "allow_import": 1,
  "allow_rename": 1,
  "autoname": "naming_series:naming_series",
  "creation": "2026-08-13 12:24:04.221613",
@@ -140,7 +141,7 @@
  "grid_page_length": 50,
  "index_web_pages_for_search": 1,
  "links": [],
- "modified": "2026-08-19 09:47:14.567437",
+ "modified": "2026-10-01 10:56:28.976939",
  "modified_by": "Administrator",
  "module": "JCNP Management",
  "name": "Student",

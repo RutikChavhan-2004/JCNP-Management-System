@@ -27,9 +27,23 @@ class NavigatorProfile(Document):
 			frappe.throw("A Navigator application already exists for this email address.")
 
 	def after_insert(self):
+		if (
+			frappe.flags.get("jcnp_suppress_email")
+			or frappe.flags.get("in_import")
+			or frappe.flags.get("in_migrate")
+		):
+			return
+
 		self._create_applicant_user()
 
 	def on_update(self):
+		if (
+			frappe.flags.get("jcnp_suppress_email")
+			or frappe.flags.get("in_import")
+			or frappe.flags.get("in_migrate")
+		):
+			return
+
 		if self.status == "Active":
 			self._activate_navigator_user()
 		elif self.status == "Inactive":
@@ -91,6 +105,9 @@ class NavigatorProfile(Document):
 				password=password,
 				user_type="Navigator",
 			)
+
+			from jcnp_management.services.in_app_notifications import navigator_activated
+			navigator_activated(self)
 
 	def _disable_navigator_user(self):
 		if not self.user or not frappe.db.exists("User", self.user):

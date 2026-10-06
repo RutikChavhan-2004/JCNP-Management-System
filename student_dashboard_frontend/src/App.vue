@@ -402,7 +402,7 @@ function dateTimeInputValue(value) {
   const date = new Date(String(value || '').replace(' ', 'T'))
   return Number.isNaN(date.getTime()) ? '' : new Date(date.getTime() - date.getTimezoneOffset() * 60000).toISOString().slice(0, 16)
 }
-function openSessionCalendar() { window.location.assign('/app/navigation-session/view/calendar') }
+function openSessionCalendar() { window.location.assign('/desk/navigation-session/view/calendar/default') }
 function openStudentLogDialog(session) {
   editingStudentLog.value = session
   studentLogForm.value = { session_date: dateTimeInputValue(session.session_date), session_mode: session.session_mode || 'Online', discussion_notes: String(session.discussion_notes || '').replace(/<[^>]*>/g, '').trim(), action_items: session.action_items || '', student_questions: session.student_questions || '' }

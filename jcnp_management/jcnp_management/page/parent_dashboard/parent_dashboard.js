@@ -105,7 +105,7 @@ function initializeParentDashboard() {
 
     function pageHead(eyebrow, title, description) {
         return `<header class="jcnp-view-head"><div class="jcnp-eyebrow">${escapeHtml(eyebrow)}</div>
-            <h1>${escapeHtml(title)}</h1>${description ? `<p>${escapeHtml(description)}</p>` : ""}</header>`;
+            <h1>${escapeHtml(title)}</h1>${description ? `<p>${escapeHtml(description)}</p>` : ""}<a class="jcnp-action-secondary" href="/desk/navigation-session/view/calendar/default">Calendar</a></header>`;
     }
 
     function statusBadge(label, status, complete, report) {

@@ -1,19 +1,22 @@
 frappe.views.calendar["Navigation Session"] = {
 	field_map: {
-		start: "session_date",
-		end: "session_date",
+		start: "starts_on",
+		end: "ends_on",
 		id: "name",
-		title: "student",
+		title: "title",
 		status: "status",
+		allDay: "all_day",
+		editable: "can_edit",
 	},
-	style_map: {
+	options: { editable: false, selectable: false, droppable: false },
+	get_css_class: (event) => ({
 		Proposed: "orange",
 		Confirmed: "green",
 		Scheduled: "blue",
 		"In Progress": "yellow",
 		Completed: "green",
 		Cancelled: "red",
-	},
+	}[event.status] || "blue"),
 	filters: [
 		{
 			fieldtype: "Select",
@@ -22,5 +25,5 @@ frappe.views.calendar["Navigation Session"] = {
 			options: "\nProposed\nConfirmed\nScheduled\nIn Progress\nCompleted\nCancelled",
 		},
 	],
-	get_events_method: "frappe.desk.calendar.get_events",
+	get_events_method: "jcnp_management.services.session_calendar.get_events",
 };

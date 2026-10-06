@@ -16,7 +16,8 @@ have different purposes; do not merge them.
 | `jcnp_management/workspace_sidebar/` | Versioned portal sidebar definitions. |
 | `jcnp_management/fixtures/` | Versioned configuration imported by Frappe. |
 | `jcnp_management/patches/` | Versioned migrations; keep historical patches for upgrades. |
-| `tests/` | Standalone service and JavaScript tests that need no site database. |
+| `jcnp_management/tests/` | Canonical Frappe-compatible Python test suite, including isolated service contracts. |
+| `tests/` | Standalone JavaScript tests and explicit manual end-to-end runners. |
 | `docs/` | Maintainer documentation and migration notes. |
 
 ## Changes and compatibility
@@ -39,12 +40,12 @@ have different purposes; do not merge them.
 From the app root, using the bench Python environment:
 
 ```bash
-../../env/bin/python tests/test_notifications.py
+bench --site <local-site> run-tests --app jcnp_management
 node tests/student_sidebar.test.cjs
 git diff --check
 ```
 
-From the bench root, with tests enabled on a local test site:
+For a focused DocType run from the bench root, with tests enabled on a local test site:
 
 ```bash
 bench --site <local-site> run-tests --doctype 'Interest Registration' --skip-before-tests

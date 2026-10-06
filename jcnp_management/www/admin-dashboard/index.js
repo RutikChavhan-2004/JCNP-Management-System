@@ -236,7 +236,7 @@
 
     function renderSettings() {
         const s = data.settings || {};
-        return head("Settings", "Programme settings", "Configuration for the whole programme.") + `<section class="a-section"><div class="a-card"><div class="a-card-head">Programme details<a class="a-btn" style="margin-left:auto" href="/app/jcnp-settings">Edit in Desk</a></div><div class="a-card-body"><dl class="a-kv"><dt>Programme name</dt><dd>${escapeHtml(s.programme_name || "Jain Career Navigation Programme")}</dd><dt>Programme email</dt><dd>${escapeHtml(s.programme_email || "—")}</dd><dt>Admin email</dt><dd>${escapeHtml(s.admin_email || "—")}</dd><dt>Site URL</dt><dd>${escapeHtml(s.site_url || "—")}</dd><dt>Consent version</dt><dd>${escapeHtml(s.consent_version || "—")}</dd><dt>WhatsApp</dt><dd>${pill(Number(s.whatsapp_enabled) ? "Active" : "Inactive")}</dd><dt>Parent OTP</dt><dd>${pill(Number(s.parent_mobile_otp_enabled) ? "Active" : "Inactive")}</dd><dt>Student login</dt><dd>${pill(Number(s.student_login_enabled) ? "Active" : "Inactive")}</dd></dl></div></div></section>`;
+        return head("Settings", "Programme settings", "Configuration for the whole programme.") + `<section class="a-section"><div class="a-card"><div class="a-card-head">Programme details<a class="a-btn" style="margin-left:auto" href="/desk/jcnp-settings">Edit in Desk</a></div><div class="a-card-body"><dl class="a-kv"><dt>Programme name</dt><dd>${escapeHtml(s.programme_name || "Jain Career Navigation Programme")}</dd><dt>Programme email</dt><dd>${escapeHtml(s.programme_email || "—")}</dd><dt>Admin email</dt><dd>${escapeHtml(s.admin_email || "—")}</dd><dt>Site URL</dt><dd>${escapeHtml(s.site_url || "—")}</dd><dt>Consent version</dt><dd>${escapeHtml(s.consent_version || "—")}</dd><dt>WhatsApp</dt><dd>${pill(Number(s.whatsapp_enabled) ? "Active" : "Inactive")}</dd><dt>Parent OTP</dt><dd>${pill(Number(s.parent_mobile_otp_enabled) ? "Active" : "Inactive")}</dd><dt>Student login</dt><dd>${pill(Number(s.student_login_enabled) ? "Active" : "Inactive")}</dd></dl></div></div></section>`;
     }
 
     const views = { home: renderHome, students: renderStudents, parents: renderParents, navigators: renderNavigators, assessments: renderAssessments, reports: renderReports, assignments: renderAssignments, sessions: renderSessions, consent: renderConsent, analytics: renderAnalytics, settings: renderSettings };
@@ -333,7 +333,7 @@
         }
         const viewButton = event.target.closest("[data-view],[data-go]");
         if (viewButton && data) showView(viewButton.dataset.view || viewButton.dataset.go);
-        if (event.target.closest("[data-open-calendar]")) window.location.assign("/app/navigation-session/view/calendar");
+        if (event.target.closest("[data-open-calendar]")) window.location.assign("/desk/navigation-session/view/calendar/default");
         if (event.target.closest("[data-open-notifications]") && data) openAdminNotifications();
         const resultButton = event.target.closest("[data-assessment-result]");
         if (resultButton && data) openAssessmentResult(resultButton.dataset.student, resultButton.dataset.assessmentType);

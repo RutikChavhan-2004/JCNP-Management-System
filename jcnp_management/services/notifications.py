@@ -6,6 +6,14 @@ Transport behavior is preserved; callers own the surrounding transaction.
 import frappe
 
 
+def _email_suppressed():
+    return bool(
+        frappe.flags.get("jcnp_suppress_email")
+        or frappe.flags.get("in_import")
+        or frappe.flags.get("in_migrate")
+    )
+
+
 def render_jcnp_email_template(
     template_name,
     context
@@ -72,6 +80,9 @@ def send_parent_consent_email(
     consent_token
 ):
 
+    if _email_suppressed():
+        return
+
     if not parent_email:
         return
 
@@ -103,7 +114,7 @@ def send_parent_consent_email(
         ],
         subject=subject,
         message=message,
-        now=True
+        now=False
     )
 
 
@@ -113,6 +124,9 @@ def send_student_interest_confirmation(
     parent_email
 ):
     """Confirm registration receipt without creating portal credentials yet."""
+
+    if _email_suppressed():
+        return
 
     if not student_email:
         return
@@ -138,7 +152,7 @@ def send_student_interest_confirmation(
         recipients=[student_email.strip().lower()],
         subject=subject,
         message=message,
-        now=True
+        now=False
     )
 
 
@@ -152,6 +166,9 @@ def send_jcnp_login_credentials(
     password,
     user_type
 ):
+
+    if _email_suppressed():
+        return
 
     if not email:
         return
@@ -199,12 +216,15 @@ def send_jcnp_login_credentials(
         ],
         subject=subject,
         message=message,
-        now=True
+        now=False
     )
 
 
 def send_navigator_application_confirmation(email, first_name):
     """Acknowledge a Navigator application without granting portal access."""
+
+    if _email_suppressed():
+        return
 
     if not email:
         return
@@ -224,5 +244,5 @@ def send_navigator_application_confirmation(email, first_name):
         recipients=[email.strip().lower()],
         subject="JCNP Navigator application received",
         message=message,
-        now=True,
+        now=False,
     )

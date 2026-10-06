@@ -1,4 +1,5 @@
 import frappe
+from jcnp_management.services import in_app_notifications as desk_notifications
 import secrets
 import json
 
@@ -354,6 +355,17 @@ def create_jcnp_user(
     role
 ):
 
+    if not isinstance(role, str) or role not in (
+        "JCNP Student", "JCNP Parent", "JCNP Navigator"
+    ):
+        frappe.throw("A single valid JCNP Student, Parent, or Navigator role is required")
+
+    if not frappe.db.exists("Role", role):
+        frappe.throw(f"Required JCNP role does not exist: {role}")
+
+    if frappe.db.get_value("Role", role, "disabled"):
+        frappe.throw(f"Required JCNP role is disabled: {role}")
+
     if not email:
         frappe.throw(
             "Email is required to create user"
@@ -420,6 +432,11 @@ def create_jcnp_user(
             user.last_name = last_name
             changed = True
 
+        has_role = any(user_role.role == role for user_role in user.roles)
+        if not has_role:
+            user.append("roles", {"role": role})
+            changed = True
+
         if changed:
             user.save(
                 ignore_permissions=True
@@ -442,31 +459,11 @@ def create_jcnp_user(
             "user_type": account_user_type,
 
             "send_welcome_email": 0,
+
+            "roles": [{"role": role}],
         })
 
         user.insert(
-            ignore_permissions=True
-        )
-
-    # ---------------------------------------------------------
-    # Ensure role
-    # ---------------------------------------------------------
-
-    has_role = any(
-        user_role.role == role
-        for user_role in user.roles
-    )
-
-    if not has_role:
-
-        user.append(
-            "roles",
-            {
-                "role": role
-            }
-        )
-
-        user.save(
             ignore_permissions=True
         )
 
@@ -520,6 +517,13 @@ def validate_interest_registration(doc, method=None):
 def process_interest_registration(doc, method=None):
     """Create consent and send one confirmation email to each recipient."""
 
+    if (
+        frappe.flags.get("jcnp_suppress_email")
+        or frappe.flags.get("in_import")
+        or frappe.flags.get("in_migrate")
+    ):
+        return
+
     consent = create_guardian_consent_token(doc)
 
     if not consent:
@@ -543,6 +547,7 @@ def process_interest_registration(doc, method=None):
 
     doc.db_set("status", "Consent Sent", update_modified=False)
     doc.status = "Consent Sent"
+    desk_notifications.interest_registration(doc, consent)
 
 
 def configure_jcnp_registration_flow():
@@ -1394,6 +1399,9 @@ def give_guardian_consent(
         user_type="Parent"
     )
 
+    desk_notifications.guardian_consent_approved(
+        consent, student, parent, student_account["is_new"], parent_account["is_new"]
+    )
     frappe.db.commit()
 
     # ---------------------------------------------------------
@@ -2446,29 +2454,7 @@ def _session_party_details(session):
 
 def _create_session_notification(user, session, subject, message):
     """Create an in-app notification without making session saves depend on it."""
-
-    if not user or user == "Guest" or not frappe.db.exists("User", user):
-        return
-    try:
-        roles = set(frappe.get_roles(user))
-        if roles.intersection(JCNP_ADMIN_ROLES):
-            link = "/desk/admin-dashboard#sessions"
-        elif "JCNP Student" in roles:
-            link = "/desk/student-dashboard#sessions"
-        else:
-            link = "/desk/navigator-dashboard#upcoming"
-        frappe.get_doc({
-            "doctype": "Notification Log",
-            "for_user": user,
-            "type": "Alert",
-            "subject": subject,
-            "email_content": message,
-            "document_type": "Navigation Session",
-            "document_name": session.name,
-            "link": link,
-        }).insert(ignore_permissions=True)
-    except Exception:
-        frappe.log_error(frappe.get_traceback(), "JCNP session notification failed")
+    return desk_notifications.session_notification(user, session, subject, message)
 
 
 def _send_session_email(recipient, subject, message):
@@ -2648,7 +2634,7 @@ def _get_portal_notifications(user):
         filters={
             "for_user": user,
             "read": 0,
-            "document_type": "Navigation Session",
+            "document_type": ["in", desk_notifications.JCNP_NOTIFICATION_DOCTYPES],
         },
         fields=["name", "subject", "email_content", "link", "creation"],
         order_by="creation desc",
@@ -5738,6 +5724,7 @@ def complete_riasec_assessment():
         now_datetime()
     )
 
+    desk_notifications.assessment_completed(assessment, force=True)
     frappe.db.commit()
 
     return {

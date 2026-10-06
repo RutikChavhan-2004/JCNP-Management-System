@@ -377,7 +377,7 @@
     document.addEventListener("click", function (event) {
         const viewButton = event.target.closest("[data-view]");
         if (viewButton && dashboard) showView(viewButton.dataset.view);
-        if (event.target.closest("[data-open-calendar]")) window.location.assign("/app/navigation-session/view/calendar");
+        if (event.target.closest("[data-open-calendar]")) window.location.assign("/desk/navigation-session/view/calendar/default");
         if (event.target.closest("[data-open-notifications]") && dashboard) openNotificationsModal();
         const resultButton = event.target.closest("[data-assessment-result]");
         if (resultButton && dashboard) openAssessmentResult(resultButton.dataset.student, resultButton.dataset.assessmentType);

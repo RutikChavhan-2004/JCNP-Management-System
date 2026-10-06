@@ -84,6 +84,27 @@ class PortalAuthTests(unittest.TestCase):
         with patch.object(auth.frappe, 'request', SimpleNamespace(path='/desk')), patch.object(auth, 'portal_route', return_value=None):
             auth.before_request()
 
+    def test_all_portals_can_open_and_reload_session_calendar(self):
+        for role, route in auth.PORTALS:
+            for prefix in ('desk', 'app'):
+                for suffix in ('', '/default', '/default/'):
+                    path = f'/{prefix}/navigation-session/view/calendar{suffix}'
+                    with self.subTest(role=role, path=path), \
+                         patch.object(auth.frappe, 'request', SimpleNamespace(path=path)), \
+                         patch.object(auth, 'portal_route', return_value=route):
+                        auth.before_request()
+
+    def test_calendar_exception_does_not_open_unrelated_desk_routes(self):
+        for role, route in auth.PORTALS:
+            for path in ('/desk/user', '/desk/admin-dashboard',
+                         '/desk/navigation-session/view/calendar-fake',
+                         '/desk/navigation-session/view/calendar/default/extra'):
+                with self.subTest(role=role, path=path), \
+                     patch.object(auth.frappe, 'request', SimpleNamespace(path=path)), \
+                     patch.object(auth, 'portal_route', return_value=route):
+                    with self.assertRaises(auth.PortalRedirect):
+                        auth.before_request()
+
     def test_legacy_login_alias_uses_jcnp_login(self):
         with patch.object(auth.frappe, 'request', SimpleNamespace(path='/portal-login')):
             with self.assertRaises(auth.PortalRedirect) as redirect:

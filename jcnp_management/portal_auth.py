@@ -48,6 +48,16 @@ def before_request():
     route = portal_route()
     if not route:
         return
+    # Calendar buttons perform a full page navigation. Let the native Desk
+    # calendar load; Navigation Session's read and query permissions still
+    # restrict the sessions visible to each portal user.
+    calendar_paths = {
+        f"/{prefix}/navigation-session/view/calendar{suffix}"
+        for prefix in ("desk", "app")
+        for suffix in ("", "/default")
+    }
+    if path in calendar_paths:
+        return
     if route in {"/desk/parent-dashboard", "/desk/navigator-dashboard"}:
         page = route.rsplit("/", 1)[-1]
         if path in {route, f"/app/{page}"}:
