@@ -1,0 +1,123 @@
+﻿student,assessment_type,question,score,completed_on,started_on
+CONVERSION-DEMO-STUDENT,MI,"I enjoy making things — models, art, food, or other physical creations",1,2026-09-01 10:00:00,2026-09-01 09:00:00
+CONVERSION-DEMO-STUDENT,MI,I pick up new languages or vocabulary fairly easily,4,2026-09-01 10:00:00,2026-09-01 09:00:00
+CONVERSION-DEMO-STUDENT,MI,I notice when someone is upset even if they do not say so,3,2026-09-01 10:00:00,2026-09-01 09:00:00
+CONVERSION-DEMO-STUDENT,MI,Maps and diagrams are easier for me to understand than written directions,2,2026-09-01 10:00:00,2026-09-01 09:00:00
+CONVERSION-DEMO-STUDENT,MI,I am good at resolving conflicts or misunderstandings between people,3,2026-09-01 10:00:00,2026-09-01 09:00:00
+CONVERSION-DEMO-STUDENT,MI,I am good at reading other people's emotions and moods,3,2026-09-01 10:00:00,2026-09-01 09:00:00
+CONVERSION-DEMO-STUDENT,MI,"I enjoy public speaking, storytelling, or presenting ideas",4,2026-09-01 10:00:00,2026-09-01 09:00:00
+CONVERSION-DEMO-STUDENT,MI,I appreciate different genres of music and understand what makes them distinct,2,2026-09-01 10:00:00,2026-09-01 09:00:00
+CONVERSION-DEMO-STUDENT,MI,I prefer instructions in words rather than diagrams,4,2026-09-01 10:00:00,2026-09-01 09:00:00
+CONVERSION-DEMO-STUDENT,MI,I think in steps and enjoy breaking problems into logical parts,3,2026-09-01 10:00:00,2026-09-01 09:00:00
+CONVERSION-DEMO-STUDENT,MI,"I keep a journal or diary, or often reflect mentally on my experiences",2,2026-09-01 10:00:00,2026-09-01 09:00:00
+CONVERSION-DEMO-STUDENT,MI,I feel energised after spending time with a group of people,3,2026-09-01 10:00:00,2026-09-01 09:00:00
+CONVERSION-DEMO-STUDENT,MI,I find it easier to study or work with music playing in the background,2,2026-09-01 10:00:00,2026-09-01 09:00:00
+CONVERSION-DEMO-STUDENT,MI,Computer programming or coding seems interesting to me,3,2026-09-01 10:00:00,2026-09-01 09:00:00
+CONVERSION-DEMO-STUDENT,MI,"Working with my hands — crafts, building, cooking — comes naturally to me",1,2026-09-01 10:00:00,2026-09-01 09:00:00
+CONVERSION-DEMO-STUDENT,MI,"I enjoy reading books, articles, or stories in my spare time",4,2026-09-01 10:00:00,2026-09-01 09:00:00
+CONVERSION-DEMO-STUDENT,MI,"Photography, filmmaking, or visual storytelling interests me",2,2026-09-01 10:00:00,2026-09-01 09:00:00
+CONVERSION-DEMO-STUDENT,MI,Friends and classmates often come to me for advice or support,3,2026-09-01 10:00:00,2026-09-01 09:00:00
+CONVERSION-DEMO-STUDENT,MI,I notice grammatical errors or word choices that others miss,4,2026-09-01 10:00:00,2026-09-01 09:00:00
+CONVERSION-DEMO-STUDENT,MI,I can tell when a note is off-key or a rhythm is wrong,2,2026-09-01 10:00:00,2026-09-01 09:00:00
+CONVERSION-DEMO-STUDENT,MI,"Strategy games like chess, Sudoku, or logic puzzles appeal to me",3,2026-09-01 10:00:00,2026-09-01 09:00:00
+CONVERSION-DEMO-STUDENT,MI,"I think deeply about questions of meaning, purpose, and identity",2,2026-09-01 10:00:00,2026-09-01 09:00:00
+CONVERSION-DEMO-STUDENT,MI,"I notice details in nature that others often overlook — insects, clouds, plants",1,2026-09-01 10:00:00,2026-09-01 09:00:00
+CONVERSION-DEMO-STUDENT,MI,I learn well through outdoor experiences and field trips,1,2026-09-01 10:00:00,2026-09-01 09:00:00
+CONVERSION-DEMO-STUDENT,MI,I remember things better when I read or hear them rather than see pictures,4,2026-09-01 10:00:00,2026-09-01 09:00:00
+CONVERSION-DEMO-STUDENT,MI,I set personal goals and think carefully about the direction of my life,2,2026-09-01 10:00:00,2026-09-01 09:00:00
+CONVERSION-DEMO-STUDENT,MI,Environmental issues and conservation matter deeply to me,1,2026-09-01 10:00:00,2026-09-01 09:00:00
+CONVERSION-DEMO-STUDENT,MI,Spending time outdoors refreshes and energises me,1,2026-09-01 10:00:00,2026-09-01 09:00:00
+CONVERSION-DEMO-STUDENT,MI,"I learn best when I can physically do something, not just read about it",1,2026-09-01 10:00:00,2026-09-01 09:00:00
+CONVERSION-DEMO-STUDENT,MI,I find it hard to sit still for long periods — I like to move,1,2026-09-01 10:00:00,2026-09-01 09:00:00
+CONVERSION-DEMO-STUDENT,MI,"I enjoy mentoring, tutoring, or helping others learn something new",3,2026-09-01 10:00:00,2026-09-01 09:00:00
+CONVERSION-DEMO-STUDENT,MI,"I enjoy estimating, calculating, or working with numbers in daily life",3,2026-09-01 10:00:00,2026-09-01 09:00:00
+CONVERSION-DEMO-STUDENT,MI,I notice rhythm and beat in everyday sounds around me,2,2026-09-01 10:00:00,2026-09-01 09:00:00
+CONVERSION-DEMO-STUDENT,MI,"I enjoy organising people for activities, projects, or events",3,2026-09-01 10:00:00,2026-09-01 09:00:00
+CONVERSION-DEMO-STUDENT,MI,I trust my own judgement and intuition when making decisions,2,2026-09-01 10:00:00,2026-09-01 09:00:00
+CONVERSION-DEMO-STUDENT,MI,"I enjoy sorting and categorising things — collections, species, types",1,2026-09-01 10:00:00,2026-09-01 09:00:00
+CONVERSION-DEMO-STUDENT,MI,I am comfortable meeting new people and starting conversations,3,2026-09-01 10:00:00,2026-09-01 09:00:00
+CONVERSION-DEMO-STUDENT,MI,I like understanding cause and effect — why things happen the way they do,3,2026-09-01 10:00:00,2026-09-01 09:00:00
+CONVERSION-DEMO-STUDENT,MI,"Word games, crosswords, or debates appeal to me",4,2026-09-01 10:00:00,2026-09-01 09:00:00
+CONVERSION-DEMO-STUDENT,MI,"I like writing — stories, essays, poems, or journal entries",4,2026-09-01 10:00:00,2026-09-01 09:00:00
+CONVERSION-DEMO-STUDENT,MI,I have good coordination and balance in physical activities,1,2026-09-01 10:00:00,2026-09-01 09:00:00
+CONVERSION-DEMO-STUDENT,MI,Creating music — even simple rhythms or melodies — appeals to me,2,2026-09-01 10:00:00,2026-09-01 09:00:00
+CONVERSION-DEMO-STUDENT,MI,"Acting, drama, or mime appeals to me as a form of expression",1,2026-09-01 10:00:00,2026-09-01 09:00:00
+CONVERSION-DEMO-STUDENT,MI,I think in images and pictures rather than words,2,2026-09-01 10:00:00,2026-09-01 09:00:00
+CONVERSION-DEMO-STUDENT,MI,I play or have played a musical instrument,2,2026-09-01 10:00:00,2026-09-01 09:00:00
+CONVERSION-DEMO-STUDENT,MI,"I enjoy drawing, sketching, painting, or creating visual art",2,2026-09-01 10:00:00,2026-09-01 09:00:00
+CONVERSION-DEMO-STUDENT,MI,"I enjoy spending quiet time alone, thinking or reflecting",2,2026-09-01 10:00:00,2026-09-01 09:00:00
+CONVERSION-DEMO-STUDENT,MI,"I enjoy learning about animals, plants, ecosystems, or the environment",1,2026-09-01 10:00:00,2026-09-01 09:00:00
+CONVERSION-DEMO-STUDENT,MI,"I often hum, tap rhythms, or have music playing in my head",2,2026-09-01 10:00:00,2026-09-01 09:00:00
+CONVERSION-DEMO-STUDENT,MI,"I can name many plants, birds, or animals from my local environment",1,2026-09-01 10:00:00,2026-09-01 09:00:00
+CONVERSION-DEMO-STUDENT,MI,I like finding patterns or sequences in numbers and data,3,2026-09-01 10:00:00,2026-09-01 09:00:00
+CONVERSION-DEMO-STUDENT,MI,"I am very aware of how my body feels — tension, energy, comfort",1,2026-09-01 10:00:00,2026-09-01 09:00:00
+CONVERSION-DEMO-STUDENT,MI,"I am good at identifying patterns in nature — weather, seasons, animal behaviour",1,2026-09-01 10:00:00,2026-09-01 09:00:00
+CONVERSION-DEMO-STUDENT,MI,I can usually tell what motivates or worries the people around me,3,2026-09-01 10:00:00,2026-09-01 09:00:00
+CONVERSION-DEMO-STUDENT,MI,"I like designing things — spaces, graphics, layouts, or products",2,2026-09-01 10:00:00,2026-09-01 09:00:00
+CONVERSION-DEMO-STUDENT,MI,I need time alone to recharge after busy social situations,2,2026-09-01 10:00:00,2026-09-01 09:00:00
+CONVERSION-DEMO-STUDENT,MI,I prefer working in groups rather than on my own,3,2026-09-01 10:00:00,2026-09-01 09:00:00
+CONVERSION-DEMO-STUDENT,MI,I enjoy solving maths problems or brain teasers for fun,3,2026-09-01 10:00:00,2026-09-01 09:00:00
+CONVERSION-DEMO-STUDENT,MI,I am good at imagining how something will look before it is built,2,2026-09-01 10:00:00,2026-09-01 09:00:00
+CONVERSION-DEMO-STUDENT,MI,I find it easy to explain things clearly to others in words,4,2026-09-01 10:00:00,2026-09-01 09:00:00
+CONVERSION-DEMO-STUDENT,MI,I am motivated by personal growth more than external rewards,2,2026-09-01 10:00:00,2026-09-01 09:00:00
+CONVERSION-DEMO-STUDENT,MI,I prefer to work independently rather than in a group,2,2026-09-01 10:00:00,2026-09-01 09:00:00
+CONVERSION-DEMO-STUDENT,MI,I tend to question claims and look for evidence before I believe something,3,2026-09-01 10:00:00,2026-09-01 09:00:00
+CONVERSION-DEMO-STUDENT,MI,I can easily remember tunes and lyrics after hearing them a few times,2,2026-09-01 10:00:00,2026-09-01 09:00:00
+CONVERSION-DEMO-STUDENT,MI,Science experiments and understanding how things work excite me,3,2026-09-01 10:00:00,2026-09-01 09:00:00
+CONVERSION-DEMO-STUDENT,MI,"I enjoy sports, dance, martial arts, or physical activity",1,2026-09-01 10:00:00,2026-09-01 09:00:00
+CONVERSION-DEMO-STUDENT,MI,I find it natural to create systems or categories for organising things,3,2026-09-01 10:00:00,2026-09-01 09:00:00
+CONVERSION-DEMO-STUDENT,MI,"Jigsaw puzzles, 3D models, or spatial challenges appeal to me",2,2026-09-01 10:00:00,2026-09-01 09:00:00
+CONVERSION-DEMO-STUDENT,MI,"I can easily picture objects, rooms, or routes in my mind",2,2026-09-01 10:00:00,2026-09-01 09:00:00
+CONVERSION-DEMO-STUDENT,MI,I know clearly what I value and what matters most to me,2,2026-09-01 10:00:00,2026-09-01 09:00:00
+CONVERSION-DEMO-STUDENT,MI,Music affects my mood strongly — it energises or calms me,2,2026-09-01 10:00:00,2026-09-01 09:00:00
+CONVERSION-DEMO-STUDENT,MI,"I am very aware of my own strengths, weaknesses, and emotions",2,2026-09-01 10:00:00,2026-09-01 09:00:00
+CONVERSION-DEMO-STUDENT,MI,I prefer hands-on experiments over reading textbooks,1,2026-09-01 10:00:00,2026-09-01 09:00:00
+CONVERSION-DEMO-STUDENT,MI,I express myself well through body language and physical gestures,1,2026-09-01 10:00:00,2026-09-01 09:00:00
+CONVERSION-DEMO-STUDENT,MI,"Gardening, farming, or working with animals appeals to me",1,2026-09-01 10:00:00,2026-09-01 09:00:00
+CONVERSION-DEMO-STUDENT,MI,I have a good sense of direction and rarely get lost,2,2026-09-01 10:00:00,2026-09-01 09:00:00
+CONVERSION-DEMO-STUDENT,MI,Writing is one of the ways I process my thoughts and feelings,4,2026-09-01 10:00:00,2026-09-01 09:00:00
+CONVERSION-DEMO-STUDENT,MI,"I notice colours, shapes, and visual details that others often miss",2,2026-09-01 10:00:00,2026-09-01 09:00:00
+CONVERSION-DEMO-STUDENT,MI,Singing — alone or with others — is something I enjoy,2,2026-09-01 10:00:00,2026-09-01 09:00:00
+CONVERSION-DEMO-STUDENT,MI,"I enjoy observing and learning about plants, animals, and the natural world.",1,2026-09-01 10:00:00,2026-09-01 09:00:00
+CONVERSION-DEMO-STUDENT,RIASEC,I enjoy working with people rather than working alone.,1,2026-09-01 10:00:00,2026-09-01 09:00:00
+CONVERSION-DEMO-STUDENT,RIASEC,I enjoy setting goals and motivating others to achieve them.,2,2026-09-01 10:00:00,2026-09-01 09:00:00
+CONVERSION-DEMO-STUDENT,RIASEC,I enjoy science experiments and discovering new information.,4,2026-09-01 10:00:00,2026-09-01 09:00:00
+CONVERSION-DEMO-STUDENT,RIASEC,I prefer practical activities where I can see a clear physical result.,2,2026-09-01 10:00:00,2026-09-01 09:00:00
+CONVERSION-DEMO-STUDENT,RIASEC,"I would enjoy working with equipment, machinery, or technical tools.",2,2026-09-01 10:00:00,2026-09-01 09:00:00
+CONVERSION-DEMO-STUDENT,RIASEC,I prefer clear instructions and organised procedures.,1,2026-09-01 10:00:00,2026-09-01 09:00:00
+CONVERSION-DEMO-STUDENT,RIASEC,"I like experimenting with colours, designs, or visual styles.",3,2026-09-01 10:00:00,2026-09-01 09:00:00
+CONVERSION-DEMO-STUDENT,RIASEC,I like teaching or explaining things to others.,1,2026-09-01 10:00:00,2026-09-01 09:00:00
+CONVERSION-DEMO-STUDENT,RIASEC,I enjoy researching a topic deeply to find accurate answers.,4,2026-09-01 10:00:00,2026-09-01 09:00:00
+CONVERSION-DEMO-STUDENT,RIASEC,I often ask questions because I want to understand how things work.,4,2026-09-01 10:00:00,2026-09-01 09:00:00
+CONVERSION-DEMO-STUDENT,RIASEC,I feel comfortable meeting and talking to new people.,1,2026-09-01 10:00:00,2026-09-01 09:00:00
+CONVERSION-DEMO-STUDENT,RIASEC,"I like working with numbers, records, or spreadsheets.",1,2026-09-01 10:00:00,2026-09-01 09:00:00
+CONVERSION-DEMO-STUDENT,RIASEC,I enjoy creating original ideas rather than following fixed instructions.,3,2026-09-01 10:00:00,2026-09-01 09:00:00
+CONVERSION-DEMO-STUDENT,RIASEC,I like persuading or convincing people about my ideas.,2,2026-09-01 10:00:00,2026-09-01 09:00:00
+CONVERSION-DEMO-STUDENT,RIASEC,I am comfortable making decisions and taking responsibility.,2,2026-09-01 10:00:00,2026-09-01 09:00:00
+CONVERSION-DEMO-STUDENT,RIASEC,"I like keeping things neat, structured, and well organised.",1,2026-09-01 10:00:00,2026-09-01 09:00:00
+CONVERSION-DEMO-STUDENT,RIASEC,I like situations where I can influence or guide other people.,2,2026-09-01 10:00:00,2026-09-01 09:00:00
+CONVERSION-DEMO-STUDENT,RIASEC,I like expressing my ideas through creative activities.,3,2026-09-01 10:00:00,2026-09-01 09:00:00
+CONVERSION-DEMO-STUDENT,RIASEC,"I enjoy mentoring, coaching, or supporting others.",1,2026-09-01 10:00:00,2026-09-01 09:00:00
+CONVERSION-DEMO-STUDENT,RIASEC,"I enjoy organising information, files, or documents.",1,2026-09-01 10:00:00,2026-09-01 09:00:00
+CONVERSION-DEMO-STUDENT,RIASEC,I enjoy working with my hands rather than only using a computer.,2,2026-09-01 10:00:00,2026-09-01 09:00:00
+CONVERSION-DEMO-STUDENT,RIASEC,"I enjoy understanding how machines, engines, or mechanical systems work.",2,2026-09-01 10:00:00,2026-09-01 09:00:00
+CONVERSION-DEMO-STUDENT,RIASEC,"I enjoy organising projects, events, or activities.",2,2026-09-01 10:00:00,2026-09-01 09:00:00
+CONVERSION-DEMO-STUDENT,RIASEC,"I like building, repairing, or fixing things.",2,2026-09-01 10:00:00,2026-09-01 09:00:00
+CONVERSION-DEMO-STUDENT,RIASEC,I enjoy tasks that require accuracy and attention to detail.,1,2026-09-01 10:00:00,2026-09-01 09:00:00
+CONVERSION-DEMO-STUDENT,RIASEC,I would enjoy running a business or starting a new venture.,2,2026-09-01 10:00:00,2026-09-01 09:00:00
+CONVERSION-DEMO-STUDENT,RIASEC,"I enjoy music, theatre, photography, or filmmaking.",3,2026-09-01 10:00:00,2026-09-01 09:00:00
+CONVERSION-DEMO-STUDENT,RIASEC,I prefer activities where there is freedom to use my imagination.,3,2026-09-01 10:00:00,2026-09-01 09:00:00
+CONVERSION-DEMO-STUDENT,RIASEC,I like solving difficult problems that require careful thinking.,4,2026-09-01 10:00:00,2026-09-01 09:00:00
+CONVERSION-DEMO-STUDENT,RIASEC,"I enjoy working with tools, machines, or equipment.",2,2026-09-01 10:00:00,2026-09-01 09:00:00
+CONVERSION-DEMO-STUDENT,RIASEC,I like analysing information before making a decision.,4,2026-09-01 10:00:00,2026-09-01 09:00:00
+CONVERSION-DEMO-STUDENT,RIASEC,"I enjoy drawing, painting, or creating visual artwork.",3,2026-09-01 10:00:00,2026-09-01 09:00:00
+CONVERSION-DEMO-STUDENT,RIASEC,"I enjoy working with numbers, data, or evidence.",4,2026-09-01 10:00:00,2026-09-01 09:00:00
+CONVERSION-DEMO-STUDENT,RIASEC,I enjoy checking information carefully for mistakes.,1,2026-09-01 10:00:00,2026-09-01 09:00:00
+CONVERSION-DEMO-STUDENT,RIASEC,Friends often come to me when they need advice.,1,2026-09-01 10:00:00,2026-09-01 09:00:00
+CONVERSION-DEMO-STUDENT,RIASEC,"I enjoy writing stories, poems, scripts, or other creative work.",3,2026-09-01 10:00:00,2026-09-01 09:00:00
+CONVERSION-DEMO-STUDENT,RIASEC,I enjoy helping people solve their problems.,1,2026-09-01 10:00:00,2026-09-01 09:00:00
+CONVERSION-DEMO-STUDENT,RIASEC,I prefer having a clear plan and following it step by step.,1,2026-09-01 10:00:00,2026-09-01 09:00:00
+CONVERSION-DEMO-STUDENT,RIASEC,I can understand when someone is upset or needs help.,1,2026-09-01 10:00:00,2026-09-01 09:00:00
+CONVERSION-DEMO-STUDENT,RIASEC,I like outdoor activities that involve physical work.,2,2026-09-01 10:00:00,2026-09-01 09:00:00
+CONVERSION-DEMO-STUDENT,RIASEC,I enjoy investigating why things happen.,4,2026-09-01 10:00:00,2026-09-01 09:00:00
+CONVERSION-DEMO-STUDENT,RIASEC,I enjoy taking the lead in group activities.,2,2026-09-01 10:00:00,2026-09-01 09:00:00

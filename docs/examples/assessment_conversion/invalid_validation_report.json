@@ -1,0 +1,111 @@
+{
+  "schema_version": 1,
+  "valid": false,
+  "source_rows": 123,
+  "errors": [
+    {
+      "code": "unmatched_question",
+      "student": "CONVERSION-DEMO-STUDENT",
+      "assessment_type": "MI",
+      "row": 2,
+      "question": "Unmatched dummy question"
+    },
+    {
+      "code": "invalid_score",
+      "student": "CONVERSION-DEMO-STUDENT",
+      "assessment_type": "MI",
+      "row": 3,
+      "value": "5",
+      "expected": "Integer 1, 2, 3 or 4"
+    },
+    {
+      "code": "duplicate_response",
+      "student": "CONVERSION-DEMO-STUDENT",
+      "assessment_type": "MI",
+      "row": 124,
+      "question": "I notice when someone is upset even if they do not say so"
+    },
+    {
+      "code": "incomplete_assessment",
+      "student": "CONVERSION-DEMO-STUDENT",
+      "assessment_type": "MI",
+      "missing_questions": [
+        "I enjoy making things — models, art, food, or other physical creations",
+        "I pick up new languages or vocabulary fairly easily"
+      ]
+    }
+  ],
+  "incomplete_assessments": [
+    {
+      "student": "CONVERSION-DEMO-STUDENT",
+      "assessment_type": "MI",
+      "valid_questions": 78,
+      "required_questions": 80,
+      "missing_questions": [
+        "I enjoy making things — models, art, food, or other physical creations",
+        "I pick up new languages or vocabulary fairly easily"
+      ],
+      "missing_domains": []
+    }
+  ],
+  "assessments": [
+    {
+      "student": "CONVERSION-DEMO-STUDENT",
+      "assessment_type": "RIASEC",
+      "response_count": 42,
+      "derived": {
+        "name": "RIASEC-RAW-8ced0ec32ab0cc126a4cfac4",
+        "student": "CONVERSION-DEMO-STUDENT",
+        "naming_series": "RIASEC-Assessment-.#####",
+        "assessment_status": "Completed",
+        "started_on": "2026-09-01 09:00:00",
+        "completed_on": "2026-09-01 10:00:00",
+        "realistic_average": 2.0,
+        "realistic_percentage": 50.0,
+        "investigative_average": 4.0,
+        "investigative_percentage": 100.0,
+        "artistic_average": 3.0,
+        "artistic_percentage": 75.0,
+        "social_average": 1.0,
+        "social_percentage": 25.0,
+        "enterprising_average": 2.0,
+        "enterprising_percentage": 50.0,
+        "conventional_average": 1.0,
+        "conventional_percentage": 25.0,
+        "profile_band": "High",
+        "top_riasec_domain": "Investigative",
+        "second_riasec_domain": "Artistic",
+        "third_riasec_domain": "Realistic",
+        "holland_code": "IAR"
+      }
+    }
+  ],
+  "question_masters": {
+    "MI": {
+      "question_count": 80,
+      "domain_counts": {
+        "Bodily Kinesthetic": 10,
+        "Linguistic": 10,
+        "Interpersonal": 10,
+        "Spatial": 10,
+        "Musical": 10,
+        "Logical Mathematical": 10,
+        "Intrapersonal": 10,
+        "Naturalistic": 10
+      },
+      "sha256": "9c422c1cc0337462f624940e29869750b54682b6c798384cb2107350bb944f5b"
+    },
+    "RIASEC": {
+      "question_count": 42,
+      "domain_counts": {
+        "Social": 7,
+        "Enterprising": 7,
+        "Investigative": 7,
+        "Realistic": 7,
+        "Conventional": 7,
+        "Artistic": 7
+      },
+      "sha256": "51cec3e9ecda109d7d31b3df7fbff77e5dd34d85748d87d6eabb1de284493438"
+    }
+  }
+}

@@ -1,0 +1,81 @@
+﻿name,student,naming_series,assessment_status,started_on,completed_on,total_score,percentage,linguistic_average,linguistic_percentage,logical_mathematical_average,logical_mathematical_percentage,spatial_average,spatial_percentage,bodily_kinesthetic_average,bodily_kinesthetic_percentage,musical_average,musical_percentage,interpersonal_average,interpersonal_percentage,intrapersonal_average,intrapersonal_percentage,naturalistic_average,naturalistic_percentage,top_mi_domain,profile_band,assessment_items.mi_assessment_item,assessment_items.domain,assessment_items.score
+MI-RAW-8ced0ec32ab0cc126a4cfac4,CONVERSION-DEMO-STUDENT,MI-Assessment-.#####,Completed,2026-09-01 09:00:00,2026-09-01 10:00:00,180,56.25,4.0,100.0,3.0,75.0,2.0,50.0,1.0,25.0,2.0,50.0,3.0,75.0,2.0,50.0,1.0,25.0,Linguistic,High,"I enjoy making things — models, art, food, or other physical creations",Bodily Kinesthetic,1
+,,,,,,,,,,,,,,,,,,,,,,,,,,I pick up new languages or vocabulary fairly easily,Linguistic,4
+,,,,,,,,,,,,,,,,,,,,,,,,,,I notice when someone is upset even if they do not say so,Interpersonal,3
+,,,,,,,,,,,,,,,,,,,,,,,,,,Maps and diagrams are easier for me to understand than written directions,Spatial,2
+,,,,,,,,,,,,,,,,,,,,,,,,,,I am good at resolving conflicts or misunderstandings between people,Interpersonal,3
+,,,,,,,,,,,,,,,,,,,,,,,,,,I am good at reading other people's emotions and moods,Interpersonal,3
+,,,,,,,,,,,,,,,,,,,,,,,,,,"I enjoy public speaking, storytelling, or presenting ideas",Linguistic,4
+,,,,,,,,,,,,,,,,,,,,,,,,,,I appreciate different genres of music and understand what makes them distinct,Musical,2
+,,,,,,,,,,,,,,,,,,,,,,,,,,I prefer instructions in words rather than diagrams,Linguistic,4
+,,,,,,,,,,,,,,,,,,,,,,,,,,I think in steps and enjoy breaking problems into logical parts,Logical Mathematical,3
+,,,,,,,,,,,,,,,,,,,,,,,,,,"I keep a journal or diary, or often reflect mentally on my experiences",Intrapersonal,2
+,,,,,,,,,,,,,,,,,,,,,,,,,,I feel energised after spending time with a group of people,Interpersonal,3
+,,,,,,,,,,,,,,,,,,,,,,,,,,I find it easier to study or work with music playing in the background,Musical,2
+,,,,,,,,,,,,,,,,,,,,,,,,,,Computer programming or coding seems interesting to me,Logical Mathematical,3
+,,,,,,,,,,,,,,,,,,,,,,,,,,"Working with my hands — crafts, building, cooking — comes naturally to me",Bodily Kinesthetic,1
+,,,,,,,,,,,,,,,,,,,,,,,,,,"I enjoy reading books, articles, or stories in my spare time",Linguistic,4
+,,,,,,,,,,,,,,,,,,,,,,,,,,"Photography, filmmaking, or visual storytelling interests me",Spatial,2
+,,,,,,,,,,,,,,,,,,,,,,,,,,Friends and classmates often come to me for advice or support,Interpersonal,3
+,,,,,,,,,,,,,,,,,,,,,,,,,,I notice grammatical errors or word choices that others miss,Linguistic,4
+,,,,,,,,,,,,,,,,,,,,,,,,,,I can tell when a note is off-key or a rhythm is wrong,Musical,2
+,,,,,,,,,,,,,,,,,,,,,,,,,,"Strategy games like chess, Sudoku, or logic puzzles appeal to me",Logical Mathematical,3
+,,,,,,,,,,,,,,,,,,,,,,,,,,"I think deeply about questions of meaning, purpose, and identity",Intrapersonal,2
+,,,,,,,,,,,,,,,,,,,,,,,,,,"I notice details in nature that others often overlook — insects, clouds, plants",Naturalistic,1
+,,,,,,,,,,,,,,,,,,,,,,,,,,I learn well through outdoor experiences and field trips,Naturalistic,1
+,,,,,,,,,,,,,,,,,,,,,,,,,,I remember things better when I read or hear them rather than see pictures,Linguistic,4
+,,,,,,,,,,,,,,,,,,,,,,,,,,I set personal goals and think carefully about the direction of my life,Intrapersonal,2
+,,,,,,,,,,,,,,,,,,,,,,,,,,Environmental issues and conservation matter deeply to me,Naturalistic,1
+,,,,,,,,,,,,,,,,,,,,,,,,,,Spending time outdoors refreshes and energises me,Naturalistic,1
+,,,,,,,,,,,,,,,,,,,,,,,,,,"I learn best when I can physically do something, not just read about it",Bodily Kinesthetic,1
+,,,,,,,,,,,,,,,,,,,,,,,,,,I find it hard to sit still for long periods — I like to move,Bodily Kinesthetic,1
+,,,,,,,,,,,,,,,,,,,,,,,,,,"I enjoy mentoring, tutoring, or helping others learn something new",Interpersonal,3
+,,,,,,,,,,,,,,,,,,,,,,,,,,"I enjoy estimating, calculating, or working with numbers in daily life",Logical Mathematical,3
+,,,,,,,,,,,,,,,,,,,,,,,,,,I notice rhythm and beat in everyday sounds around me,Musical,2
+,,,,,,,,,,,,,,,,,,,,,,,,,,"I enjoy organising people for activities, projects, or events",Interpersonal,3
+,,,,,,,,,,,,,,,,,,,,,,,,,,I trust my own judgement and intuition when making decisions,Intrapersonal,2
+,,,,,,,,,,,,,,,,,,,,,,,,,,"I enjoy sorting and categorising things — collections, species, types",Naturalistic,1
+,,,,,,,,,,,,,,,,,,,,,,,,,,I am comfortable meeting new people and starting conversations,Interpersonal,3
+,,,,,,,,,,,,,,,,,,,,,,,,,,I like understanding cause and effect — why things happen the way they do,Logical Mathematical,3
+,,,,,,,,,,,,,,,,,,,,,,,,,,"Word games, crosswords, or debates appeal to me",Linguistic,4
+,,,,,,,,,,,,,,,,,,,,,,,,,,"I like writing — stories, essays, poems, or journal entries",Linguistic,4
+,,,,,,,,,,,,,,,,,,,,,,,,,,I have good coordination and balance in physical activities,Bodily Kinesthetic,1
+,,,,,,,,,,,,,,,,,,,,,,,,,,Creating music — even simple rhythms or melodies — appeals to me,Musical,2
+,,,,,,,,,,,,,,,,,,,,,,,,,,"Acting, drama, or mime appeals to me as a form of expression",Bodily Kinesthetic,1
+,,,,,,,,,,,,,,,,,,,,,,,,,,I think in images and pictures rather than words,Spatial,2
+,,,,,,,,,,,,,,,,,,,,,,,,,,I play or have played a musical instrument,Musical,2
+,,,,,,,,,,,,,,,,,,,,,,,,,,"I enjoy drawing, sketching, painting, or creating visual art",Spatial,2
+,,,,,,,,,,,,,,,,,,,,,,,,,,"I enjoy spending quiet time alone, thinking or reflecting",Intrapersonal,2
+,,,,,,,,,,,,,,,,,,,,,,,,,,"I enjoy learning about animals, plants, ecosystems, or the environment",Naturalistic,1
+,,,,,,,,,,,,,,,,,,,,,,,,,,"I often hum, tap rhythms, or have music playing in my head",Musical,2
+,,,,,,,,,,,,,,,,,,,,,,,,,,"I can name many plants, birds, or animals from my local environment",Naturalistic,1
+,,,,,,,,,,,,,,,,,,,,,,,,,,I like finding patterns or sequences in numbers and data,Logical Mathematical,3
+,,,,,,,,,,,,,,,,,,,,,,,,,,"I am very aware of how my body feels — tension, energy, comfort",Bodily Kinesthetic,1
+,,,,,,,,,,,,,,,,,,,,,,,,,,"I am good at identifying patterns in nature — weather, seasons, animal behaviour",Naturalistic,1
+,,,,,,,,,,,,,,,,,,,,,,,,,,I can usually tell what motivates or worries the people around me,Interpersonal,3
+,,,,,,,,,,,,,,,,,,,,,,,,,,"I like designing things — spaces, graphics, layouts, or products",Spatial,2
+,,,,,,,,,,,,,,,,,,,,,,,,,,I need time alone to recharge after busy social situations,Intrapersonal,2
+,,,,,,,,,,,,,,,,,,,,,,,,,,I prefer working in groups rather than on my own,Interpersonal,3
+,,,,,,,,,,,,,,,,,,,,,,,,,,I enjoy solving maths problems or brain teasers for fun,Logical Mathematical,3
+,,,,,,,,,,,,,,,,,,,,,,,,,,I am good at imagining how something will look before it is built,Spatial,2
+,,,,,,,,,,,,,,,,,,,,,,,,,,I find it easy to explain things clearly to others in words,Linguistic,4
+,,,,,,,,,,,,,,,,,,,,,,,,,,I am motivated by personal growth more than external rewards,Intrapersonal,2
+,,,,,,,,,,,,,,,,,,,,,,,,,,I prefer to work independently rather than in a group,Intrapersonal,2
+,,,,,,,,,,,,,,,,,,,,,,,,,,I tend to question claims and look for evidence before I believe something,Logical Mathematical,3
+,,,,,,,,,,,,,,,,,,,,,,,,,,I can easily remember tunes and lyrics after hearing them a few times,Musical,2
+,,,,,,,,,,,,,,,,,,,,,,,,,,Science experiments and understanding how things work excite me,Logical Mathematical,3
+,,,,,,,,,,,,,,,,,,,,,,,,,,"I enjoy sports, dance, martial arts, or physical activity",Bodily Kinesthetic,1
+,,,,,,,,,,,,,,,,,,,,,,,,,,I find it natural to create systems or categories for organising things,Logical Mathematical,3
+,,,,,,,,,,,,,,,,,,,,,,,,,,"Jigsaw puzzles, 3D models, or spatial challenges appeal to me",Spatial,2
+,,,,,,,,,,,,,,,,,,,,,,,,,,"I can easily picture objects, rooms, or routes in my mind",Spatial,2
+,,,,,,,,,,,,,,,,,,,,,,,,,,I know clearly what I value and what matters most to me,Intrapersonal,2
+,,,,,,,,,,,,,,,,,,,,,,,,,,Music affects my mood strongly — it energises or calms me,Musical,2
+,,,,,,,,,,,,,,,,,,,,,,,,,,"I am very aware of my own strengths, weaknesses, and emotions",Intrapersonal,2
+,,,,,,,,,,,,,,,,,,,,,,,,,,I prefer hands-on experiments over reading textbooks,Bodily Kinesthetic,1
+,,,,,,,,,,,,,,,,,,,,,,,,,,I express myself well through body language and physical gestures,Bodily Kinesthetic,1
+,,,,,,,,,,,,,,,,,,,,,,,,,,"Gardening, farming, or working with animals appeals to me",Naturalistic,1
+,,,,,,,,,,,,,,,,,,,,,,,,,,I have a good sense of direction and rarely get lost,Spatial,2
+,,,,,,,,,,,,,,,,,,,,,,,,,,Writing is one of the ways I process my thoughts and feelings,Linguistic,4
+,,,,,,,,,,,,,,,,,,,,,,,,,,"I notice colours, shapes, and visual details that others often miss",Spatial,2
+,,,,,,,,,,,,,,,,,,,,,,,,,,Singing — alone or with others — is something I enjoy,Musical,2
+,,,,,,,,,,,,,,,,,,,,,,,,,,"I enjoy observing and learning about plants, animals, and the natural world.",Naturalistic,1

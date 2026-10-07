@@ -4,7 +4,6 @@ import re
 
 import frappe
 from frappe.utils import cint, now_datetime
-from frappe.utils.file_manager import save_file
 
 from jcnp_management.career_report_generator import REPORT_VERSION, build_career_assessment_pdf
 
@@ -35,6 +34,26 @@ MI_DOMAIN_NAMES = {
 }
 
 
+def generate_career_report_for_imported_assessment(doc):
+	"""Generate within native Data Import, after the completed parent/items are saved.
+
+	Keep ``in_import`` active so the existing report-ready notification guards apply.
+	Errors propagate to the importer so a failed PDF cannot appear as a successful import.
+	"""
+	reference = doc.flags.get("updater_reference") or {}
+	if (
+		not frappe.flags.get("in_import")
+		or frappe.flags.get("in_migrate")
+		or frappe.flags.get("in_install")
+		or reference.get("doctype") != "Data Import"
+		or doc.doctype not in ("MI Assessment", "RIASEC Assessment")
+		or doc.assessment_status != "Completed"
+		or not doc.student
+	):
+		return None
+	return generate_and_attach_career_report(doc.student)
+
+
 def _completed_assessment(doctype, student):
 	name = frappe.db.get_value(
 		doctype,
@@ -52,6 +71,19 @@ def _item_groups(rows, text_field, domain_aliases=None):
 		domain = domain_aliases.get(row.domain, row.domain)
 		groups.setdefault(domain, []).append((row.get(text_field), float(row.score or 0)))
 	return groups
+
+
+def save_report_pdf(filename, content, doctype, name, *, is_private, df):
+	"""Attach binary PDF bytes directly, avoiding a read/decode/re-encode cycle."""
+	return frappe.get_doc({
+		"doctype": "File",
+		"file_name": filename,
+		"content": content,
+		"is_private": is_private,
+		"attached_to_doctype": doctype,
+		"attached_to_name": name,
+		"attached_to_field": df,
+	}).insert(ignore_permissions=True)
 
 
 def generate_and_attach_career_report(student, force=False):
@@ -100,7 +132,7 @@ def generate_and_attach_career_report(student, force=False):
 			ri_items=ri_items,
 		)
 		slug = re.sub(r"[^A-Za-z0-9]+", "_", student_doc.full_name or student).strip("_") or "Student"
-		file_doc = save_file(
+		file_doc = save_report_pdf(
 			f"{slug}_Career_Assessment_Report.pdf",
 			pdf_bytes,
 			"Career Report",

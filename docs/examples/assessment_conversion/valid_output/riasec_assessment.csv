@@ -1,0 +1,43 @@
+﻿name,student,naming_series,assessment_status,started_on,completed_on,realistic_average,realistic_percentage,investigative_average,investigative_percentage,artistic_average,artistic_percentage,social_average,social_percentage,enterprising_average,enterprising_percentage,conventional_average,conventional_percentage,top_riasec_domain,second_riasec_domain,third_riasec_domain,holland_code,profile_band,assessment_items.question,assessment_items.domain,assessment_items.score
+RIASEC-RAW-8ced0ec32ab0cc126a4cfac4,CONVERSION-DEMO-STUDENT,RIASEC-Assessment-.#####,Completed,2026-09-01 09:00:00,2026-09-01 10:00:00,2.0,50.0,4.0,100.0,3.0,75.0,1.0,25.0,2.0,50.0,1.0,25.0,Investigative,Artistic,Realistic,IAR,High,I enjoy working with people rather than working alone.,Social,1
+,,,,,,,,,,,,,,,,,,,,,,,I enjoy setting goals and motivating others to achieve them.,Enterprising,2
+,,,,,,,,,,,,,,,,,,,,,,,I enjoy science experiments and discovering new information.,Investigative,4
+,,,,,,,,,,,,,,,,,,,,,,,I prefer practical activities where I can see a clear physical result.,Realistic,2
+,,,,,,,,,,,,,,,,,,,,,,,"I would enjoy working with equipment, machinery, or technical tools.",Realistic,2
+,,,,,,,,,,,,,,,,,,,,,,,I prefer clear instructions and organised procedures.,Conventional,1
+,,,,,,,,,,,,,,,,,,,,,,,"I like experimenting with colours, designs, or visual styles.",Artistic,3
+,,,,,,,,,,,,,,,,,,,,,,,I like teaching or explaining things to others.,Social,1
+,,,,,,,,,,,,,,,,,,,,,,,I enjoy researching a topic deeply to find accurate answers.,Investigative,4
+,,,,,,,,,,,,,,,,,,,,,,,I often ask questions because I want to understand how things work.,Investigative,4
+,,,,,,,,,,,,,,,,,,,,,,,I feel comfortable meeting and talking to new people.,Social,1
+,,,,,,,,,,,,,,,,,,,,,,,"I like working with numbers, records, or spreadsheets.",Conventional,1
+,,,,,,,,,,,,,,,,,,,,,,,I enjoy creating original ideas rather than following fixed instructions.,Artistic,3
+,,,,,,,,,,,,,,,,,,,,,,,I like persuading or convincing people about my ideas.,Enterprising,2
+,,,,,,,,,,,,,,,,,,,,,,,I am comfortable making decisions and taking responsibility.,Enterprising,2
+,,,,,,,,,,,,,,,,,,,,,,,"I like keeping things neat, structured, and well organised.",Conventional,1
+,,,,,,,,,,,,,,,,,,,,,,,I like situations where I can influence or guide other people.,Enterprising,2
+,,,,,,,,,,,,,,,,,,,,,,,I like expressing my ideas through creative activities.,Artistic,3
+,,,,,,,,,,,,,,,,,,,,,,,"I enjoy mentoring, coaching, or supporting others.",Social,1
+,,,,,,,,,,,,,,,,,,,,,,,"I enjoy organising information, files, or documents.",Conventional,1
+,,,,,,,,,,,,,,,,,,,,,,,I enjoy working with my hands rather than only using a computer.,Realistic,2
+,,,,,,,,,,,,,,,,,,,,,,,"I enjoy understanding how machines, engines, or mechanical systems work.",Realistic,2
+,,,,,,,,,,,,,,,,,,,,,,,"I enjoy organising projects, events, or activities.",Enterprising,2
+,,,,,,,,,,,,,,,,,,,,,,,"I like building, repairing, or fixing things.",Realistic,2
+,,,,,,,,,,,,,,,,,,,,,,,I enjoy tasks that require accuracy and attention to detail.,Conventional,1
+,,,,,,,,,,,,,,,,,,,,,,,I would enjoy running a business or starting a new venture.,Enterprising,2
+,,,,,,,,,,,,,,,,,,,,,,,"I enjoy music, theatre, photography, or filmmaking.",Artistic,3
+,,,,,,,,,,,,,,,,,,,,,,,I prefer activities where there is freedom to use my imagination.,Artistic,3
+,,,,,,,,,,,,,,,,,,,,,,,I like solving difficult problems that require careful thinking.,Investigative,4
+,,,,,,,,,,,,,,,,,,,,,,,"I enjoy working with tools, machines, or equipment.",Realistic,2
+,,,,,,,,,,,,,,,,,,,,,,,I like analysing information before making a decision.,Investigative,4
+,,,,,,,,,,,,,,,,,,,,,,,"I enjoy drawing, painting, or creating visual artwork.",Artistic,3
+,,,,,,,,,,,,,,,,,,,,,,,"I enjoy working with numbers, data, or evidence.",Investigative,4
+,,,,,,,,,,,,,,,,,,,,,,,I enjoy checking information carefully for mistakes.,Conventional,1
+,,,,,,,,,,,,,,,,,,,,,,,Friends often come to me when they need advice.,Social,1
+,,,,,,,,,,,,,,,,,,,,,,,"I enjoy writing stories, poems, scripts, or other creative work.",Artistic,3
+,,,,,,,,,,,,,,,,,,,,,,,I enjoy helping people solve their problems.,Social,1
+,,,,,,,,,,,,,,,,,,,,,,,I prefer having a clear plan and following it step by step.,Conventional,1
+,,,,,,,,,,,,,,,,,,,,,,,I can understand when someone is upset or needs help.,Social,1
+,,,,,,,,,,,,,,,,,,,,,,,I like outdoor activities that involve physical work.,Realistic,2
+,,,,,,,,,,,,,,,,,,,,,,,I enjoy investigating why things happen.,Investigative,4
+,,,,,,,,,,,,,,,,,,,,,,,I enjoy taking the lead in group activities.,Enterprising,2

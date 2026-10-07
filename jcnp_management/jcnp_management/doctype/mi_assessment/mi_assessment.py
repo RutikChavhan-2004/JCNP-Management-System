@@ -6,4 +6,7 @@ from frappe.model.document import Document
 
 
 class MIAssessment(Document):
-	pass
+	def on_update(self):
+		from jcnp_management.career_report_service import generate_career_report_for_imported_assessment
+
+		generate_career_report_for_imported_assessment(self)
