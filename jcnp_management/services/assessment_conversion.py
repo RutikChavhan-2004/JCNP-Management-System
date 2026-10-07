@@ -1,4 +1,4 @@
-"""Read-only conversion of local question/answer files to Frappe Data Import CSVs.
+"""Read-only conversion of question/answer files to Frappe Data Import CSVs.
 
 No API, migration, notification service, or document insertion is used here.
 """
@@ -255,8 +255,10 @@ def convert(rows, masters, students, existing=None):
 def load_local_site_context(rows):
     """Read active banks exactly as populate_assessment_questions does, without API import."""
     import frappe
-    if frappe.local.site != 's1.com' or frappe.conf.db_host not in (None, 'localhost', '127.0.0.1', '::1'):
-        raise ValueError('This utility is restricted to the local s1.com database')
+    if not getattr(frappe.local, 'site', None):
+        raise ValueError('An explicitly initialized Frappe site is required')
+    if frappe.conf.db_host not in (None, 'localhost', '127.0.0.1', '::1'):
+        raise ValueError('This utility requires a local database connection')
     masters = {}
     for kind in DOMAINS:
         dt = kind + ' Assessment'

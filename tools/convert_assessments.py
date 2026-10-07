@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Local s1.com converter. Writes CSV/report files; never imports records."""
+"""Read-only converter for an explicitly selected local Frappe site."""
 import argparse
 import json
 import os
@@ -13,11 +13,13 @@ from jcnp_management.services.assessment_conversion import (
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--site', choices=['s1.com'], default='s1.com')
+    parser.add_argument('--site', required=True, help='Frappe site to read; no default site')
     parser.add_argument('--input', required=True)
     parser.add_argument('--output-dir', required=True, help='New directory; must not already exist')
     parser.add_argument('--sheet', help='XLSX worksheet name when multiple sheets are present')
     args = parser.parse_args()
+    if not args.site.strip():
+        parser.error('--site must not be empty')
     source = Path(args.input).resolve()
     output = Path(args.output_dir).resolve()
     if output.exists():

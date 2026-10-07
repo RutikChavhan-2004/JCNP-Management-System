@@ -1,7 +1,10 @@
 # Local assessment conversion for standard Data Import
 
 This utility converts `.xlsx` or UTF-8 CSV question/answer rows into two standard
-Frappe Data Import CSVs. It only reads the local `s1.com` database and writes files.
+Frappe Data Import CSVs. It only reads the explicitly selected Frappe site's
+local database and writes files. `--site` is required and has no default;
+`s1.com` and the CI `test_site` are both supported. Remote database connections
+remain blocked.
 It does not use `migration.py`, create accounts, import assessments, generate
 reports, or call email/WhatsApp services. There is no whitelisted endpoint.
 

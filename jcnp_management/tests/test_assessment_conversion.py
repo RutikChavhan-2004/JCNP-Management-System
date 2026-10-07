@@ -1,11 +1,18 @@
 """Pure converter regressions; synthetic question masters, no site access."""
 import csv
+import importlib.util
+import io
+import json
+import sys
 import tempfile
 import unittest
+from contextlib import ExitStack, redirect_stderr
 from pathlib import Path
+from types import SimpleNamespace
+from unittest.mock import MagicMock, patch
 
 from jcnp_management.services.assessment_conversion import (
-    DOMAINS, convert, csv_columns, read_raw, write_outputs,
+    DOMAINS, TEXT_FIELDS, convert, csv_columns, load_local_site_context, read_raw, write_outputs,
 )
 
 
@@ -173,6 +180,111 @@ class ConversionTests(unittest.TestCase):
                 p.write_text(header + '\nTEST,MI,Q,1,1\n')
                 with self.assertRaises(ValueError):
                     read_raw(p)
+
+
+class SiteSelectionTests(unittest.TestCase):
+    def setUp(self):
+        self.stack = ExitStack()
+        self.addCleanup(self.stack.close)
+        import frappe
+        self.frappe = frappe
+        self.local = SimpleNamespace(site='test_site')
+        self.conf = frappe._dict(db_host='localhost')
+        self.stack.enter_context(patch.object(frappe, 'local', self.local))
+        self.stack.enter_context(patch.object(frappe, 'conf', self.conf))
+        self.db = self.stack.enter_context(patch.object(frappe, 'db', MagicMock()))
+        self.db.exists.side_effect = lambda doctype, value: doctype == 'Student'
+        self.stack.enter_context(patch.object(frappe, 'get_meta', return_value=SimpleNamespace(has_field=lambda name: True)))
+        self.get_all = self.stack.enter_context(patch.object(frappe, 'get_all', side_effect=self.master_records))
+
+    def master_records(self, doctype, **kwargs):
+        kind = 'MI' if doctype.startswith('MI ') else 'RIASEC'
+        if doctype.endswith('Assessment'):
+            return ['CI-MASTER-' + kind]
+        return [{'name': f'{kind}-{i}', TEXT_FIELDS[kind]: f'{kind} question {i}.', 'domain': domain}
+                for i, domain in enumerate(DOMAINS[kind])]
+
+    def test_initialized_ci_and_other_local_site_names_are_supported(self):
+        for site in ('test_site', 's1.com', 'another-local.test'):
+            with self.subTest(site=site):
+                self.local.site = site
+                masters, students, existing = load_local_site_context([{'student': 'TEST-STUDENT'}])
+                self.assertEqual(students, {'TEST-STUDENT'})
+                self.assertFalse(existing)
+                self.assertEqual(len(masters['MI']), 8)
+                self.assertEqual(len(masters['RIASEC']), 6)
+
+    def test_uninitialized_site_is_rejected_before_queries(self):
+        self.local.site = None
+        with self.assertRaisesRegex(ValueError, 'initialized Frappe site'):
+            load_local_site_context([{'student': 'TEST-STUDENT'}])
+        self.get_all.assert_not_called()
+        self.db.exists.assert_not_called()
+
+    def test_remote_database_guard_is_preserved(self):
+        self.conf.db_host = 'remote-db.example.test'
+        with self.assertRaisesRegex(ValueError, 'local database connection'):
+            load_local_site_context([{'student': 'TEST-STUDENT'}])
+        self.get_all.assert_not_called()
+        self.db.exists.assert_not_called()
+
+    def test_student_and_existing_assessment_checks_are_preserved(self):
+        self.db.exists.side_effect = lambda doctype, value: (
+            value == 'KNOWN' if doctype == 'Student' else value['student'] == 'KNOWN'
+        )
+        _, students, existing = load_local_site_context([{'student': 'KNOWN'}, {'student': 'UNKNOWN'}])
+        self.assertEqual(students, {'KNOWN'})
+        self.assertEqual(existing, {('KNOWN', 'MI'), ('KNOWN', 'RIASEC')})
+
+
+class ConverterCliSiteTests(unittest.TestCase):
+    def setUp(self):
+        path = Path(__file__).resolve().parents[2] / 'tools' / 'convert_assessments.py'
+        spec = importlib.util.spec_from_file_location('assessment_converter_cli_test', path)
+        self.cli = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(self.cli)
+
+    def test_site_omission_is_rejected_before_file_or_database_access(self):
+        self.reject_arguments(['--input', 'dummy.csv', '--output-dir', 'unused'], 'required: --site')
+
+    def test_empty_site_is_rejected_before_file_or_database_access(self):
+        for site in ('', '   '):
+            with self.subTest(site=site):
+                self.reject_arguments(['--site', site, '--input', 'dummy.csv', '--output-dir', 'unused'], '--site must not be empty')
+
+    def reject_arguments(self, arguments, message):
+        import frappe
+        errors = io.StringIO()
+        with patch.object(sys, 'argv', ['convert_assessments.py', *arguments]), \
+             patch.object(self.cli, 'read_raw') as read, patch.object(frappe, 'init') as init, \
+             redirect_stderr(errors), self.assertRaises(SystemExit) as failure:
+            self.cli.main()
+        self.assertEqual(failure.exception.code, 2)
+        self.assertIn(message, errors.getvalue())
+        read.assert_not_called()
+        init.assert_not_called()
+
+    def test_explicit_ci_site_is_used_and_recorded_without_writes_to_database(self):
+        import frappe
+        fixture = ConversionTests()
+        fixture.setUp()
+        with tempfile.TemporaryDirectory() as tmp:
+            output = Path(tmp) / 'output'
+            db = MagicMock()
+            with patch.object(sys, 'argv', ['convert_assessments.py', '--site', 'test_site', '--input', 'dummy.csv', '--output-dir', str(output)]), \
+                 patch.object(self.cli, 'read_raw', return_value=fixture.rows), \
+                 patch.object(self.cli, 'load_local_site_context', return_value=(fixture.masters, {'TEST-STUDENT'}, set())), \
+                 patch.object(self.cli.os, 'chdir'), patch.object(frappe, 'init') as init, \
+                 patch.object(frappe, 'connect'), patch.object(frappe, 'destroy'), \
+                 patch.object(frappe, 'conf', frappe._dict(db_host='localhost')), patch.object(frappe, 'db', db):
+                self.assertEqual(self.cli.main(), 0)
+            self.assertEqual(init.call_args.kwargs['site'], 'test_site')
+            report = json.loads((output / 'validation_report.json').read_text())
+            self.assertEqual(report['site'], 'test_site')
+            self.assertTrue(report['valid'])
+            db.rollback.assert_called_once()
+            db.commit.assert_not_called()
+            db.set_value.assert_not_called()
 
 
 if __name__ == '__main__':
