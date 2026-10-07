@@ -17,6 +17,11 @@ def main():
     parser.add_argument('--input', required=True)
     parser.add_argument('--output-dir', required=True, help='New directory; must not already exist')
     parser.add_argument('--sheet', help='XLSX worksheet name when multiple sheets are present')
+    parser.add_argument(
+        '--allow-historical-mi-79',
+        action='store_true',
+        help='Allow the approved historical 79-question MI dataset with only the known legacy question absent',
+    )
     args = parser.parse_args()
     if not args.site.strip():
         parser.error('--site must not be empty')
@@ -40,7 +45,13 @@ def main():
     frappe.connect()
     try:
         masters, students, existing = load_local_site_context(rows)
-        outputs, report = convert(rows, masters, students, existing)
+        outputs, report = convert(
+            rows,
+            masters,
+            students,
+            existing,
+            allow_historical_mi_79=args.allow_historical_mi_79,
+        )
         report['site'] = args.site
         report['source_file'] = source.name
         write_outputs(output, outputs, report)

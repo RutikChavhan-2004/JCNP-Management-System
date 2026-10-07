@@ -112,7 +112,7 @@ def parse_timestamp(value):
     return parsed.isoformat(sep=' ', timespec='microseconds' if parsed.microsecond else 'seconds')
 
 
-def convert(rows, masters, students, existing=None):
+def convert(rows, masters, students, existing=None, allow_historical_mi_79=False):
     """Return parent/child CSV rows and an error report; any error blocks all CSVs.
 
     masters[kind]: ordered dictionaries with id, text, domain.
@@ -206,14 +206,42 @@ def convert(rows, masters, students, existing=None):
         missing_questions = [q['text'] for q in masters.get(kind, []) if normalize_question(q['text']) not in matched]
         present_domains = {q['domain'] for q, score in matched.values()}
         missing_domains = sorted(set(DOMAINS[kind]) - present_domains)
+
+        historical_mi_79_question = (
+            "I enjoy observing and learning about plants, animals, and the natural world."
+        )
+        historical_mi_79 = (
+            allow_historical_mi_79
+            and kind == 'MI'
+            and len(matched) == 79
+            and missing_questions == [historical_mi_79_question]
+            and not missing_domains
+            and len(report['errors']) == error_start
+        )
+
         if missing_domains:
             error('missing_domains', **context, domains=missing_domains)
-        if missing_questions:
+
+        if missing_questions and not historical_mi_79:
             error('incomplete_assessment', **context, missing_questions=missing_questions)
-        if missing_questions or missing_domains or len(report['errors']) > error_start:
-            report['incomplete_assessments'].append({**context, 'valid_questions': len(matched),
-                'required_questions': len(masters.get(kind, [])), 'missing_questions': missing_questions, 'missing_domains': missing_domains})
+
+        if (
+            (missing_questions and not historical_mi_79)
+            or missing_domains
+            or len(report['errors']) > error_start
+        ):
+            report['incomplete_assessments'].append({
+                **context,
+                'valid_questions': len(matched),
+                'required_questions': len(masters.get(kind, [])),
+                'missing_questions': missing_questions,
+                'missing_domains': missing_domains,
+            })
             continue
+
+        if historical_mi_79:
+            report['historical_mi_79_mode'] = True
+            report['historical_mi_79_missing_question'] = historical_mi_79_question
         domain_scores = defaultdict(list)
         for q, score in matched.values():
             domain_scores[q['domain']].append(score)
@@ -237,7 +265,11 @@ def convert(rows, masters, students, existing=None):
             parent.update(dict(zip(['top_riasec_domain', 'second_riasec_domain', 'third_riasec_domain'], ranked[:3], strict=True)))
             parent['holland_code'] = ''.join(CODES[d] for d in ranked[:3])
         # Blank parent columns mark continuation child rows in the native importer.
-        for i, q in enumerate(masters[kind]):
+        output_questions = [
+            q for q in masters[kind]
+            if normalize_question(q['text']) in matched
+        ]
+        for i, q in enumerate(output_questions):
             record = dict(parent) if i == 0 else {}
             record.update({'assessment_items.' + TEXT_FIELDS[kind]: q['text'],
                            'assessment_items.domain': q['domain'],
