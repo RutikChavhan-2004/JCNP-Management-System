@@ -7,6 +7,10 @@
     const submit = document.getElementById("jcnp-login-button");
     const message = document.getElementById("jcnp-login-message");
     const toggle = document.getElementById("jcnp-show-password");
+    const dashboardRoutes = new Set([
+        "/desk/student-dashboard", "/desk/parent-dashboard",
+        "/desk/navigator-dashboard", "/desk/admin-dashboard"
+    ]);
 
     if (!form || !email || !password || !submit || !message) return;
 
@@ -27,7 +31,7 @@
             headers: { Accept: "application/json" }
         })
             .then(function (response) {
-                if (!response.ok) throw new Error("Unable to determine portal route");
+                if (!response.ok) throw new Error(`Unable to determine portal route (HTTP ${response.status}). Please try again.`);
                 return response.json();
             })
             .then(function (response) {
@@ -83,7 +87,11 @@
                 loginSucceeded = true;
                 showMessage("Login successful. Redirecting...", "success");
 
-                const route = response.redirect_to;
+                // Frappe also supplies home_page after creating the session.
+                // Generic Website/Desk home pages still need the role lookup.
+                const route = response.redirect_to && response.redirect_to !== "/jcnp-login"
+                    ? response.redirect_to
+                    : (dashboardRoutes.has(response.home_page) ? response.home_page : null);
                 if (route && route !== "/jcnp-login") {
                     window.location.replace(route);
                     return;
@@ -94,7 +102,7 @@
             .catch(function (error) {
                 console.error("JCNP login error:", error);
                 const text = loginSucceeded
-                    ? "Login successful, but the portal could not redirect. Please refresh this page."
+                    ? `Login successful, but the portal could not redirect. ${error.message || "Please refresh this page."}`
                     : "Invalid email address or password.";
                 showMessage(text, "error");
                 setSubmitting(false);

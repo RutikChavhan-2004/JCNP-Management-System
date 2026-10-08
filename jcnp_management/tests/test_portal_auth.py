@@ -7,6 +7,99 @@ from jcnp_management import portal_auth as auth
 
 
 class PortalAuthTests(unittest.TestCase):
+    def test_login_hook_uses_authenticated_user_before_session_creation(self):
+        from jcnp_management.api import jcnp_login_redirect
+
+        cache = Mock()
+        for role, route in auth.PORTALS:
+            cache.reset_mock()
+            with self.subTest(role=role), \
+                 patch.object(auth.frappe, 'session', auth.frappe._dict(user='Guest')), \
+                 patch.object(auth.frappe, 'get_roles', return_value=[role]) as roles, \
+                 patch.object(auth.frappe, 'cache', cache):
+                jcnp_login_redirect(SimpleNamespace(user='portal@example.test'))
+                roles.assert_called_once_with('portal@example.test')
+                cache.hset.assert_called_once_with('redirect_after_login', 'portal@example.test', route)
+
+    def test_frappe_login_response_keeps_session_cookie_and_dashboard_route(self):
+        from frappe.auth import CookieManager, LoginManager
+
+        for user_type, message in [('System User', 'Logged In'), ('Website User', 'No App')]:
+            with self.subTest(user_type=user_type):
+                response = {}
+                cookies = CookieManager()
+                session = auth.frappe._dict(user='portal@example.test', sid='synthetic-session')
+                request = SimpleNamespace(scheme='https', cookies={})
+                local = SimpleNamespace(response=response, session=session, cookie_manager=cookies,
+                                        request=request, lang='en')
+                manager = LoginManager.__new__(LoginManager)
+                manager.user = session.user
+                manager.info = auth.frappe._dict(user_type=user_type, first_name='Portal', last_name='Test')
+                cache = Mock()
+                cache.hget.return_value = '/desk/student-dashboard'
+                with patch.object(auth.frappe, 'local', local), \
+                     patch.object(auth.frappe, 'session', session), \
+                     patch.object(auth.frappe, 'response', response), \
+                     patch.object(auth.frappe, 'cache', cache), \
+                     patch('frappe.auth.get_expiry_in_seconds', return_value=3600), \
+                     patch('frappe.auth.get_home_page', return_value='desk'), \
+                     patch('frappe.auth.get_default_path', return_value='/'):
+                    manager.set_user_info()
+                    wrapped = Response(auth.frappe.as_json(response), mimetype='application/json')
+                    with patch.object(auth.frappe, 'get_roles', return_value=['JCNP Student']):
+                        auth.after_request(wrapped, request)
+                self.assertEqual(wrapped.get_json()['message'], message)
+                self.assertEqual(wrapped.get_json()['home_page'], '/desk/student-dashboard')
+                self.assertEqual(wrapped.get_json()['redirect_to'], '/desk/student-dashboard')
+                self.assertEqual(cookies.cookies['sid']['value'], 'synthetic-session')
+                self.assertTrue(cookies.cookies['sid']['httponly'])
+                self.assertTrue(cookies.cookies['sid']['secure'])
+                cache.hdel.assert_called_once_with('redirect_after_login', session.user)
+
+    def test_redirect_api_uses_the_current_session_roles(self):
+        from jcnp_management.api import get_jcnp_user_redirect
+
+        cases = [(role, route) for role, route in auth.PORTALS]
+        cases += [(role, '/desk/admin-dashboard') for role in auth.INTERNAL_ROLES]
+        for role, route in cases:
+            with self.subTest(role=role), \
+                 patch.object(auth.frappe, 'session', auth.frappe._dict(user='portal@example.test')), \
+                 patch.object(auth.frappe, 'get_roles', return_value=[role]) as roles:
+                self.assertEqual(get_jcnp_user_redirect(), {'route': route})
+                roles.assert_called_with('portal@example.test')
+
+    def test_redirect_api_guest_and_unconfigured_accounts_are_not_granted_portal_access(self):
+        from jcnp_management.api import get_jcnp_user_redirect
+
+        with patch.object(auth.frappe, 'session', auth.frappe._dict(user='Guest')), \
+             patch.object(auth.frappe, 'get_roles') as roles:
+            self.assertEqual(get_jcnp_user_redirect(), {'route': '/jcnp-login'})
+            roles.assert_not_called()
+        for user_type, expected in [('Website User', '/jcnp-login'), ('System User', '/desk')]:
+            with self.subTest(user_type=user_type), \
+                 patch.object(auth.frappe, 'session', auth.frappe._dict(user='other@example.test')), \
+                 patch.object(auth.frappe, 'get_roles', return_value=['All']), \
+                 patch.object(auth.frappe, 'get_cached_value', return_value=user_type):
+                self.assertEqual(get_jcnp_user_redirect(), {'route': expected})
+
+    def test_redirect_api_internal_roles_override_portal_roles(self):
+        from jcnp_management.api import get_jcnp_user_redirect
+
+        with patch.object(auth.frappe, 'session', auth.frappe._dict(user='admin@example.test')), \
+             patch.object(auth.frappe, 'get_roles', return_value=['JCNP Student', 'JCNP Admin']):
+            self.assertEqual(get_jcnp_user_redirect(), {'route': '/desk/admin-dashboard'})
+        with patch.object(auth.frappe, 'session', auth.frappe._dict(user='Administrator')):
+            self.assertEqual(get_jcnp_user_redirect(), {'route': '/desk/admin-dashboard'})
+
+    def test_failed_login_response_is_not_rewritten_as_success(self):
+        for payload in ({'message': 'Invalid login credentials'}, {'verification': {'method': 'OTP App'}},
+                        {'message': 'Password Reset', 'redirect_to': '/update-password?key=test'}):
+            response = Response(auth.frappe.as_json(payload), mimetype='application/json')
+            original = response.get_data()
+            with patch.object(auth, 'portal_route', return_value='/desk/student-dashboard'):
+                auth.after_request(response, None)
+            self.assertEqual(response.get_data(), original)
+
     def test_role_routes_and_internal_precedence(self):
         for role, expected in auth.PORTALS:
             with self.subTest(role=role), patch.object(auth.frappe, 'get_roles', return_value=[role]):
