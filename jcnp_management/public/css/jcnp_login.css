@@ -403,3 +403,8 @@ body[data-route="jcnp-login"] .layout-main-section {
 body[data-route="jcnp-login"] .navbar {
     display: none !important;
 }
+
+/* Keep the native Forgot Password form without a logo above its heading. */
+.for-forgot .app-logo {
+    display: none;
+}
