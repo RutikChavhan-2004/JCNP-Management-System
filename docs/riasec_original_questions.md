@@ -24,7 +24,7 @@ block applies to the previous release.
 No database patch or assessment reset is required. Deploy the reviewed app version,
 clear the site cache and hard-refresh the browser. Verify with a new assessment
 attempt; resuming an existing attempt intentionally preserves its saved questions.
-The original workbook and MI fixture are unchanged. The RIASEC fixture now contains only the original 42 question/domain records, with no saved student IDs, parent IDs or answers.
+The original workbook and MI fixture are unchanged. The RIASEC fixture now contains only the original 42 question/domain records, with no saved student IDs or answers. Stable bank IDs and a synthetic bank parent provide the metadata required by Frappe fixture import.
 
 ## Push only this change
 
@@ -71,6 +71,30 @@ the reset. This was a one-off local action, not a deploy-time migration or a
 cloud reset. Reload the local student page and answer the new questions.
 
 Final fixture/reset verification: 49/49 local tests passed, including a check
-that the fixture contains no parent IDs or saved scores. A local-only headless
+that the fixture contains no student attempt IDs or saved scores. A local-only headless
 Chrome session for the screenshot's student confirmed the original first question
 on `/desk/student-riasec-assessment`. The temporary student session was removed.
+
+## CI fixture installation fix (2026-10-13)
+
+The question-only fixture in commit 16a1488 failed Frappe's native fixture import
+with `KeyError: 'name'`. Unlike the runtime bank reader, Frappe scans and imports
+every JSON in `fixtures/` during app installation and migration.
+The 42 questions now have stable `jcnp-riasec-bank-...` names and child-table
+metadata pointing to the synthetic `JCNP-RIASEC-QUESTION-BANK` source, not to an
+existing student assessment. No question text/domain or student answers changed.
+Native fixture import passed locally; the regression test imports twice inside
+a rollback-only fixture and verifies unchanged assessments, students and reports.
+The 50-test local suite passed; GitHub CLI is unauthenticated, so the next GitHub
+run still needs to verify the entire hosted CI workflow.
+
+Push this follow-up with:
+
+```bash
+cd /home/rutik/frappe-bench/apps/jcnp_management
+git add jcnp_management/fixtures/riasec_assessment_item.json jcnp_management/tests/test_riasec_question_bank.py docs/riasec_original_questions.md
+git diff --cached --stat
+git diff --cached --check
+git commit -m "Fix RIASEC fixture metadata for Frappe CI import"
+git push origin feature/jcnp-doctypes
+```

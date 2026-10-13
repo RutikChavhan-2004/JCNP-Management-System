@@ -30,8 +30,12 @@ class OriginalQuestionBankTests(unittest.TestCase):
         fixture = Path(riasec_question_bank.__file__).parents[1] / 'fixtures' / 'riasec_assessment_item.json'
         rows = json.loads(fixture.read_text())
         self.assertEqual(len(rows), 42)
-        self.assertTrue(all(set(row) == {'doctype', 'domain', 'question'} for row in rows))
+        self.assertTrue(all(set(row) == {'doctype', 'domain', 'question', 'name', 'parent', 'parenttype', 'parentfield'} for row in rows))
         self.assertTrue(all(row['doctype'] == 'RIASEC Assessment Item' for row in rows))
+        self.assertEqual(len({row['name'] for row in rows}), 42)
+        self.assertTrue(all(row['name'].startswith('jcnp-riasec-bank-') for row in rows))
+        self.assertTrue(all(row['parent'] == 'JCNP-RIASEC-QUESTION-BANK' for row in rows))
+        self.assertTrue(all(row['parenttype'] == 'RIASEC Assessment' and row['parentfield'] == 'assessment_items' for row in rows))
 
     def test_riasec_population_uses_original_bank_without_database_templates(self):
         from jcnp_management.api import populate_assessment_questions
@@ -58,6 +62,25 @@ class OriginalQuestionBankIntegrationTests(unittest.TestCase):
         self.fixture = report_fixtures.AssessmentReportLocalIntegrationTests()
         self.addCleanup(self.fixture.doCleanups)
         self.fixture.setUp()
+
+    def test_native_fixture_import_is_repeatable_and_preserves_assessments(self):
+        from frappe.core.doctype.data_import.data_import import import_doc
+        from jcnp_management.services.riasec_historical_correction import digest
+        tables = ('RIASEC Assessment', 'MI Assessment', 'Student', 'Career Report')
+        def snapshot():
+            return {t: digest(frappe.db.sql(f'SELECT * FROM `tab{t}` ORDER BY name', as_dict=True)) for t in tables}
+        before = snapshot()
+        path = frappe.get_app_path('jcnp_management', 'fixtures', 'riasec_assessment_item.json')
+        with open(path, encoding='utf-8') as stream:
+            bank = json.load(stream)
+        with patch.object(frappe, 'flags', frappe._dict(frappe.flags, in_fixtures=True)):
+            for _ in range(2):
+                import_doc(path, sort=True)
+                self.assertEqual(snapshot(), before)
+                rows = frappe.get_all('RIASEC Assessment Item', filters={'parent': 'JCNP-RIASEC-QUESTION-BANK'},
+                                      fields=['name', 'question', 'domain'], order_by='name')
+                expected = [{k: row[k] for k in ('name', 'question', 'domain')} for row in bank]
+                self.assertEqual(rows, sorted(expected, key=lambda row: row['name']))
 
     def test_new_attempt_uses_original_questions_and_resume_keeps_saved_answers(self):
         from jcnp_management import api

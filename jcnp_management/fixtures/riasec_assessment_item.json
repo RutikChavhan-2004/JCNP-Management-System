@@ -2,211 +2,379 @@
   {
     "doctype": "RIASEC Assessment Item",
     "domain": "Realistic",
-    "question": "Build or repair something with your hands (furniture, electronics, machines)"
+    "question": "Build or repair something with your hands (furniture, electronics, machines)",
+    "name": "jcnp-riasec-bank-realistic-01",
+    "parent": "JCNP-RIASEC-QUESTION-BANK",
+    "parenttype": "RIASEC Assessment",
+    "parentfield": "assessment_items"
   },
   {
     "doctype": "RIASEC Assessment Item",
     "domain": "Realistic",
-    "question": "Work outdoors doing physical or technical tasks"
+    "question": "Work outdoors doing physical or technical tasks",
+    "name": "jcnp-riasec-bank-realistic-02",
+    "parent": "JCNP-RIASEC-QUESTION-BANK",
+    "parenttype": "RIASEC Assessment",
+    "parentfield": "assessment_items"
   },
   {
     "doctype": "RIASEC Assessment Item",
     "domain": "Realistic",
-    "question": "Operate tools, equipment, or machinery"
+    "question": "Operate tools, equipment, or machinery",
+    "name": "jcnp-riasec-bank-realistic-03",
+    "parent": "JCNP-RIASEC-QUESTION-BANK",
+    "parenttype": "RIASEC Assessment",
+    "parentfield": "assessment_items"
   },
   {
     "doctype": "RIASEC Assessment Item",
     "domain": "Realistic",
-    "question": "Follow step-by-step instructions to assemble something"
+    "question": "Follow step-by-step instructions to assemble something",
+    "name": "jcnp-riasec-bank-realistic-04",
+    "parent": "JCNP-RIASEC-QUESTION-BANK",
+    "parenttype": "RIASEC Assessment",
+    "parentfield": "assessment_items"
   },
   {
     "doctype": "RIASEC Assessment Item",
     "domain": "Realistic",
-    "question": "Fix a broken gadget or appliance at home"
+    "question": "Fix a broken gadget or appliance at home",
+    "name": "jcnp-riasec-bank-realistic-05",
+    "parent": "JCNP-RIASEC-QUESTION-BANK",
+    "parenttype": "RIASEC Assessment",
+    "parentfield": "assessment_items"
   },
   {
     "doctype": "RIASEC Assessment Item",
     "domain": "Realistic",
-    "question": "Do activities like carpentry, plumbing, or electrical work"
+    "question": "Do activities like carpentry, plumbing, or electrical work",
+    "name": "jcnp-riasec-bank-realistic-06",
+    "parent": "JCNP-RIASEC-QUESTION-BANK",
+    "parenttype": "RIASEC Assessment",
+    "parentfield": "assessment_items"
   },
   {
     "doctype": "RIASEC Assessment Item",
     "domain": "Realistic",
-    "question": "Play a sport or do physical exercise regularly"
+    "question": "Play a sport or do physical exercise regularly",
+    "name": "jcnp-riasec-bank-realistic-07",
+    "parent": "JCNP-RIASEC-QUESTION-BANK",
+    "parenttype": "RIASEC Assessment",
+    "parentfield": "assessment_items"
   },
   {
     "doctype": "RIASEC Assessment Item",
     "domain": "Investigative",
-    "question": "Read about how things in science or nature work"
+    "question": "Read about how things in science or nature work",
+    "name": "jcnp-riasec-bank-investigative-01",
+    "parent": "JCNP-RIASEC-QUESTION-BANK",
+    "parenttype": "RIASEC Assessment",
+    "parentfield": "assessment_items"
   },
   {
     "doctype": "RIASEC Assessment Item",
     "domain": "Investigative",
-    "question": "Conduct experiments or explore scientific ideas"
+    "question": "Conduct experiments or explore scientific ideas",
+    "name": "jcnp-riasec-bank-investigative-02",
+    "parent": "JCNP-RIASEC-QUESTION-BANK",
+    "parenttype": "RIASEC Assessment",
+    "parentfield": "assessment_items"
   },
   {
     "doctype": "RIASEC Assessment Item",
     "domain": "Investigative",
-    "question": "Solve complex puzzles or brain teasers"
+    "question": "Solve complex puzzles or brain teasers",
+    "name": "jcnp-riasec-bank-investigative-03",
+    "parent": "JCNP-RIASEC-QUESTION-BANK",
+    "parenttype": "RIASEC Assessment",
+    "parentfield": "assessment_items"
   },
   {
     "doctype": "RIASEC Assessment Item",
     "domain": "Investigative",
-    "question": "Research a topic deeply before forming an opinion"
+    "question": "Research a topic deeply before forming an opinion",
+    "name": "jcnp-riasec-bank-investigative-04",
+    "parent": "JCNP-RIASEC-QUESTION-BANK",
+    "parenttype": "RIASEC Assessment",
+    "parentfield": "assessment_items"
   },
   {
     "doctype": "RIASEC Assessment Item",
     "domain": "Investigative",
-    "question": "Analyse data or patterns to find hidden answers"
+    "question": "Analyse data or patterns to find hidden answers",
+    "name": "jcnp-riasec-bank-investigative-05",
+    "parent": "JCNP-RIASEC-QUESTION-BANK",
+    "parenttype": "RIASEC Assessment",
+    "parentfield": "assessment_items"
   },
   {
     "doctype": "RIASEC Assessment Item",
     "domain": "Investigative",
-    "question": "Study biology, chemistry, physics, or maths for fun"
+    "question": "Study biology, chemistry, physics, or maths for fun",
+    "name": "jcnp-riasec-bank-investigative-06",
+    "parent": "JCNP-RIASEC-QUESTION-BANK",
+    "parenttype": "RIASEC Assessment",
+    "parentfield": "assessment_items"
   },
   {
     "doctype": "RIASEC Assessment Item",
     "domain": "Investigative",
-    "question": "Ask \"why\" and \"how\" about things around you"
+    "question": "Ask \"why\" and \"how\" about things around you",
+    "name": "jcnp-riasec-bank-investigative-07",
+    "parent": "JCNP-RIASEC-QUESTION-BANK",
+    "parenttype": "RIASEC Assessment",
+    "parentfield": "assessment_items"
   },
   {
     "doctype": "RIASEC Assessment Item",
     "domain": "Artistic",
-    "question": "Draw, paint, sketch, or create visual art"
+    "question": "Draw, paint, sketch, or create visual art",
+    "name": "jcnp-riasec-bank-artistic-01",
+    "parent": "JCNP-RIASEC-QUESTION-BANK",
+    "parenttype": "RIASEC Assessment",
+    "parentfield": "assessment_items"
   },
   {
     "doctype": "RIASEC Assessment Item",
     "domain": "Artistic",
-    "question": "Write stories, poems, scripts, or creative essays"
+    "question": "Write stories, poems, scripts, or creative essays",
+    "name": "jcnp-riasec-bank-artistic-02",
+    "parent": "JCNP-RIASEC-QUESTION-BANK",
+    "parenttype": "RIASEC Assessment",
+    "parentfield": "assessment_items"
   },
   {
     "doctype": "RIASEC Assessment Item",
     "domain": "Artistic",
-    "question": "Play a musical instrument or compose music"
+    "question": "Play a musical instrument or compose music",
+    "name": "jcnp-riasec-bank-artistic-03",
+    "parent": "JCNP-RIASEC-QUESTION-BANK",
+    "parenttype": "RIASEC Assessment",
+    "parentfield": "assessment_items"
   },
   {
     "doctype": "RIASEC Assessment Item",
     "domain": "Artistic",
-    "question": "Design things — posters, apps, clothes, or spaces"
+    "question": "Design things — posters, apps, clothes, or spaces",
+    "name": "jcnp-riasec-bank-artistic-04",
+    "parent": "JCNP-RIASEC-QUESTION-BANK",
+    "parenttype": "RIASEC Assessment",
+    "parentfield": "assessment_items"
   },
   {
     "doctype": "RIASEC Assessment Item",
     "domain": "Artistic",
-    "question": "Act in a play, do drama, or perform on stage"
+    "question": "Act in a play, do drama, or perform on stage",
+    "name": "jcnp-riasec-bank-artistic-05",
+    "parent": "JCNP-RIASEC-QUESTION-BANK",
+    "parenttype": "RIASEC Assessment",
+    "parentfield": "assessment_items"
   },
   {
     "doctype": "RIASEC Assessment Item",
     "domain": "Artistic",
-    "question": "Visit art exhibitions, museums, or watch films critically"
+    "question": "Visit art exhibitions, museums, or watch films critically",
+    "name": "jcnp-riasec-bank-artistic-06",
+    "parent": "JCNP-RIASEC-QUESTION-BANK",
+    "parenttype": "RIASEC Assessment",
+    "parentfield": "assessment_items"
   },
   {
     "doctype": "RIASEC Assessment Item",
     "domain": "Artistic",
-    "question": "Express your thoughts and feelings through creative work"
+    "question": "Express your thoughts and feelings through creative work",
+    "name": "jcnp-riasec-bank-artistic-07",
+    "parent": "JCNP-RIASEC-QUESTION-BANK",
+    "parenttype": "RIASEC Assessment",
+    "parentfield": "assessment_items"
   },
   {
     "doctype": "RIASEC Assessment Item",
     "domain": "Social",
-    "question": "Help a friend or family member solve a personal problem"
+    "question": "Help a friend or family member solve a personal problem",
+    "name": "jcnp-riasec-bank-social-01",
+    "parent": "JCNP-RIASEC-QUESTION-BANK",
+    "parenttype": "RIASEC Assessment",
+    "parentfield": "assessment_items"
   },
   {
     "doctype": "RIASEC Assessment Item",
     "domain": "Social",
-    "question": "Teach or explain a topic to someone younger"
+    "question": "Teach or explain a topic to someone younger",
+    "name": "jcnp-riasec-bank-social-02",
+    "parent": "JCNP-RIASEC-QUESTION-BANK",
+    "parenttype": "RIASEC Assessment",
+    "parentfield": "assessment_items"
   },
   {
     "doctype": "RIASEC Assessment Item",
     "domain": "Social",
-    "question": "Volunteer for community service or social causes"
+    "question": "Volunteer for community service or social causes",
+    "name": "jcnp-riasec-bank-social-03",
+    "parent": "JCNP-RIASEC-QUESTION-BANK",
+    "parenttype": "RIASEC Assessment",
+    "parentfield": "assessment_items"
   },
   {
     "doctype": "RIASEC Assessment Item",
     "domain": "Social",
-    "question": "Listen carefully when someone shares a problem with you"
+    "question": "Listen carefully when someone shares a problem with you",
+    "name": "jcnp-riasec-bank-social-04",
+    "parent": "JCNP-RIASEC-QUESTION-BANK",
+    "parenttype": "RIASEC Assessment",
+    "parentfield": "assessment_items"
   },
   {
     "doctype": "RIASEC Assessment Item",
     "domain": "Social",
-    "question": "Organise group activities or team events"
+    "question": "Organise group activities or team events",
+    "name": "jcnp-riasec-bank-social-05",
+    "parent": "JCNP-RIASEC-QUESTION-BANK",
+    "parenttype": "RIASEC Assessment",
+    "parentfield": "assessment_items"
   },
   {
     "doctype": "RIASEC Assessment Item",
     "domain": "Social",
-    "question": "Work in a team and cooperate with diverse people"
+    "question": "Work in a team and cooperate with diverse people",
+    "name": "jcnp-riasec-bank-social-06",
+    "parent": "JCNP-RIASEC-QUESTION-BANK",
+    "parenttype": "RIASEC Assessment",
+    "parentfield": "assessment_items"
   },
   {
     "doctype": "RIASEC Assessment Item",
     "domain": "Social",
-    "question": "Care for the sick, elderly, or young children"
+    "question": "Care for the sick, elderly, or young children",
+    "name": "jcnp-riasec-bank-social-07",
+    "parent": "JCNP-RIASEC-QUESTION-BANK",
+    "parenttype": "RIASEC Assessment",
+    "parentfield": "assessment_items"
   },
   {
     "doctype": "RIASEC Assessment Item",
     "domain": "Enterprising",
-    "question": "Lead a group project or take charge of a team"
+    "question": "Lead a group project or take charge of a team",
+    "name": "jcnp-riasec-bank-enterprising-01",
+    "parent": "JCNP-RIASEC-QUESTION-BANK",
+    "parenttype": "RIASEC Assessment",
+    "parentfield": "assessment_items"
   },
   {
     "doctype": "RIASEC Assessment Item",
     "domain": "Enterprising",
-    "question": "Convince someone to agree with your idea or point of view"
+    "question": "Convince someone to agree with your idea or point of view",
+    "name": "jcnp-riasec-bank-enterprising-02",
+    "parent": "JCNP-RIASEC-QUESTION-BANK",
+    "parenttype": "RIASEC Assessment",
+    "parentfield": "assessment_items"
   },
   {
     "doctype": "RIASEC Assessment Item",
     "domain": "Enterprising",
-    "question": "Start a small business, stall, or initiative at school"
+    "question": "Start a small business, stall, or initiative at school",
+    "name": "jcnp-riasec-bank-enterprising-03",
+    "parent": "JCNP-RIASEC-QUESTION-BANK",
+    "parenttype": "RIASEC Assessment",
+    "parentfield": "assessment_items"
   },
   {
     "doctype": "RIASEC Assessment Item",
     "domain": "Enterprising",
-    "question": "Debate, negotiate, or argue a position confidently"
+    "question": "Debate, negotiate, or argue a position confidently",
+    "name": "jcnp-riasec-bank-enterprising-04",
+    "parent": "JCNP-RIASEC-QUESTION-BANK",
+    "parenttype": "RIASEC Assessment",
+    "parentfield": "assessment_items"
   },
   {
     "doctype": "RIASEC Assessment Item",
     "domain": "Enterprising",
-    "question": "Set goals and motivate others to achieve them"
+    "question": "Set goals and motivate others to achieve them",
+    "name": "jcnp-riasec-bank-enterprising-05",
+    "parent": "JCNP-RIASEC-QUESTION-BANK",
+    "parenttype": "RIASEC Assessment",
+    "parentfield": "assessment_items"
   },
   {
     "doctype": "RIASEC Assessment Item",
     "domain": "Enterprising",
-    "question": "Take risks to try something new or different"
+    "question": "Take risks to try something new or different",
+    "name": "jcnp-riasec-bank-enterprising-06",
+    "parent": "JCNP-RIASEC-QUESTION-BANK",
+    "parenttype": "RIASEC Assessment",
+    "parentfield": "assessment_items"
   },
   {
     "doctype": "RIASEC Assessment Item",
     "domain": "Enterprising",
-    "question": "Speak in public or present ideas to a group"
+    "question": "Speak in public or present ideas to a group",
+    "name": "jcnp-riasec-bank-enterprising-07",
+    "parent": "JCNP-RIASEC-QUESTION-BANK",
+    "parenttype": "RIASEC Assessment",
+    "parentfield": "assessment_items"
   },
   {
     "doctype": "RIASEC Assessment Item",
     "domain": "Conventional",
-    "question": "Maintain neat notes, files, or organised records"
+    "question": "Maintain neat notes, files, or organised records",
+    "name": "jcnp-riasec-bank-conventional-01",
+    "parent": "JCNP-RIASEC-QUESTION-BANK",
+    "parenttype": "RIASEC Assessment",
+    "parentfield": "assessment_items"
   },
   {
     "doctype": "RIASEC Assessment Item",
     "domain": "Conventional",
-    "question": "Follow a fixed routine or schedule every day"
+    "question": "Follow a fixed routine or schedule every day",
+    "name": "jcnp-riasec-bank-conventional-02",
+    "parent": "JCNP-RIASEC-QUESTION-BANK",
+    "parenttype": "RIASEC Assessment",
+    "parentfield": "assessment_items"
   },
   {
     "doctype": "RIASEC Assessment Item",
     "domain": "Conventional",
-    "question": "Work with numbers, spreadsheets, or financial data"
+    "question": "Work with numbers, spreadsheets, or financial data",
+    "name": "jcnp-riasec-bank-conventional-03",
+    "parent": "JCNP-RIASEC-QUESTION-BANK",
+    "parenttype": "RIASEC Assessment",
+    "parentfield": "assessment_items"
   },
   {
     "doctype": "RIASEC Assessment Item",
     "domain": "Conventional",
-    "question": "Check work carefully to avoid errors or mistakes"
+    "question": "Check work carefully to avoid errors or mistakes",
+    "name": "jcnp-riasec-bank-conventional-04",
+    "parent": "JCNP-RIASEC-QUESTION-BANK",
+    "parenttype": "RIASEC Assessment",
+    "parentfield": "assessment_items"
   },
   {
     "doctype": "RIASEC Assessment Item",
     "domain": "Conventional",
-    "question": "Follow rules and procedures precisely"
+    "question": "Follow rules and procedures precisely",
+    "name": "jcnp-riasec-bank-conventional-05",
+    "parent": "JCNP-RIASEC-QUESTION-BANK",
+    "parenttype": "RIASEC Assessment",
+    "parentfield": "assessment_items"
   },
   {
     "doctype": "RIASEC Assessment Item",
     "domain": "Conventional",
-    "question": "Manage and track budgets, expenses, or inventory"
+    "question": "Manage and track budgets, expenses, or inventory",
+    "name": "jcnp-riasec-bank-conventional-06",
+    "parent": "JCNP-RIASEC-QUESTION-BANK",
+    "parenttype": "RIASEC Assessment",
+    "parentfield": "assessment_items"
   },
   {
     "doctype": "RIASEC Assessment Item",
     "domain": "Conventional",
-    "question": "Plan and organise events step by step in detail"
+    "question": "Plan and organise events step by step in detail",
+    "name": "jcnp-riasec-bank-conventional-07",
+    "parent": "JCNP-RIASEC-QUESTION-BANK",
+    "parenttype": "RIASEC Assessment",
+    "parentfield": "assessment_items"
   }
 ]
