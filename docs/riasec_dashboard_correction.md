@@ -149,3 +149,21 @@ in `local-test-data/riasec-admin-20261012/desk-ui-verification.json` and
 `desk-correction-ui.png`; the temporary Administrator session was removed.
 The browser also reported pre-existing sidebar route and asset-loader exceptions;
 these did not prevent the correction button/dialog checks from passing.
+
+### CI fixture correction (2026-10-13)
+
+The pushed tests failed when correction integration fixtures ran under the
+GitHub workflow's `test_site` name: the real correction site allowlist only
+accepts `s1.com` and `jcnpblr.frappe.cloud`. The rollback-only integration fixture
+now mocks that guard at both import locations; the separate unit test explicitly
+verifies that the real application guard continues to reject CI site names.
+The fixture also creates its own separate shared RIASEC template, so corrections
+do not depend on historical data already present in the local database.
+
+Local reproduction using the committed app snapshot, logical `test_site` name
+and transactionally emptied assessment tables produced 7 errors before the fix.
+With the fixture change, all 44 tests passed; hashes of assessment, Student,
+Parent Profile, Career Report and File tables were identical after rollback.
+The normal local suite also passed all 44 tests. This simulated the relevant CI
+state locally; the actual GitHub run log was unavailable and the next GitHub run
+still needs to confirm the complete workflow. No cloud data was changed.

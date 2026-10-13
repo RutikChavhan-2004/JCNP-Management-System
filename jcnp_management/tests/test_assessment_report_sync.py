@@ -122,13 +122,17 @@ class AssessmentReportUnitTests(unittest.TestCase):
         from jcnp_management.services.riasec_historical_apply import check_execution_site
         for site in ('s1.com', 'jcnpblr.frappe.cloud'):
             check_execution_site(site)
-        for site in (None, 'other.frappe.cloud', '../s1.com'):
+        for site in (None, 'test_site', 'test_riasec_ci', 'other.frappe.cloud', '../s1.com'):
             with self.assertRaises(ValueError):
                 check_execution_site(site)
 
 
 class AssessmentReportLocalIntegrationTests(unittest.TestCase):
     def setUp(self):
+        # Integration fixtures run on isolated CI sites too. Keep the application
+        # allowlist unchanged; its real guard is tested separately above.
+        if frappe.local.site not in ('s1.com', 'test_site', 'test_riasec_ci'):
+            raise RuntimeError('Assessment correction fixtures require a local or CI test site')
         from jcnp_management.tests.test_assessment_uniqueness import AssessmentUniquenessIntegrationTests
         self.fixture = AssessmentUniquenessIntegrationTests()
         self.addCleanup(self.fixture.doCleanups)
@@ -138,6 +142,20 @@ class AssessmentReportLocalIntegrationTests(unittest.TestCase):
         self.stack = ExitStack()
         self.addCleanup(self.stack.close)
         self.stack.enter_context(patch.object(reports, 'save_report_pdf', side_effect=self.save_pdf))
+        from jcnp_management.services import riasec_correction_admin, riasec_historical_apply
+        self.stack.enter_context(patch.object(riasec_historical_apply, 'check_execution_site'))
+        self.stack.enter_context(patch.object(riasec_correction_admin, 'check_execution_site'))
+        # A fresh CI database has no historical shared question template. Create
+        # a separate rollback-only template so the assessment under test is not
+        # itself the shared source protected by the correction service.
+        student = frappe.get_doc('Student', self.students[0])
+        template_student = frappe.get_doc({
+            'doctype': 'Student', 'full_name': 'Report Template Dummy',
+            'last_name': frappe.generate_hash(length=12), 'class': '10',
+            'city': 'Local Test', 'parent_profile': student.parent_profile,
+            'email': 'report-template-' + frappe.generate_hash(length=12) + '@example.test',
+        }).insert(ignore_permissions=True)
+        self.template = self.create_riasec(template_student.name)
 
     def save_pdf(self, filename, content, *args, **kwargs):
         self.pdfs.append(content)
