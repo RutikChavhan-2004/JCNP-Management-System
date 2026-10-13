@@ -140,7 +140,7 @@ class HistoricalCorrectionTests(unittest.TestCase):
         spec.loader.exec_module(tool)
         return tool
 
-    def test_shared_question_template_cannot_be_corrected(self):
+    def test_historical_assessments_are_no_longer_question_templates(self):
         from types import SimpleNamespace
         path = Path(correction.__file__).parents[2] / 'tools' / 'correct_riasec_historical.py'
         spec = importlib.util.spec_from_file_location('historical_tool', path)
@@ -148,9 +148,8 @@ class HistoricalCorrectionTests(unittest.TestCase):
         spec.loader.exec_module(tool)
         frappe = SimpleNamespace(get_all=lambda *args, **kwargs: ['EMPTY', 'SHARED', 'DUMMY'],
                                  get_doc=lambda doctype, name: SimpleNamespace(assessment_items=[] if name == 'EMPTY' else [1]))
-        with self.assertRaisesRegex(ValueError, 'shared question template'):
-            tool.protect_effective_template(frappe, 'SHARED')
-        self.assertEqual(tool.protect_effective_template(frappe, 'DUMMY'), 'SHARED')
+        self.assertIsNone(tool.protect_effective_template(frappe, 'SHARED'))
+        self.assertIsNone(tool.protect_effective_template(frappe, 'DUMMY'))
 
     def test_offline_reconciliation_never_matches_by_row_position(self):
         attempt = {'student': 'Test-Only', 'completed_on': '2026-01-01 12:00:00',

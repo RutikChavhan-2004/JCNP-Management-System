@@ -1976,6 +1976,11 @@ def populate_assessment_questions(assessment):
     if assessment.assessment_items:
         return len(assessment.assessment_items)
 
+    if assessment.doctype == "RIASEC Assessment":
+        from jcnp_management.services.riasec_question_bank import populate_original_questions
+
+        return populate_original_questions(assessment)
+
     if assessment.doctype == "MI Assessment":
         row_fields = ("mi_assessment_item", "domain")
     elif assessment.doctype == "RIASEC Assessment":

@@ -25,6 +25,7 @@ def main():
             'jcnp_management.tests.test_riasec_historical_correction',
             'jcnp_management.tests.test_career_report_import',
             'jcnp_management.tests.test_riasec_correction_admin',
+            'jcnp_management.tests.test_riasec_question_bank',
         )
         suite = unittest.TestSuite(unittest.defaultTestLoader.loadTestsFromName(name) for name in modules)
         result = unittest.TextTestRunner(verbosity=2).run(suite)

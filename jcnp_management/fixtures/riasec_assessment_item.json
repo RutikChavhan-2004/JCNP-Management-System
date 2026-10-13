@@ -1,506 +1,212 @@
 [
- {
-  "docstatus": 0,
-  "doctype": "RIASEC Assessment Item",
-  "domain": "Social",
-  "modified": "2026-08-20 10:16:54.407773",
-  "name": "6lb9lcdju6",
-  "parent": "6lbf2g760s",
-  "parentfield": "assessment_items",
-  "parenttype": "RIASEC Assessment",
-  "question": "I enjoy working with people rather than working alone.",
-  "score": "2"
- },
- {
-  "docstatus": 0,
-  "doctype": "RIASEC Assessment Item",
-  "domain": "Enterprising",
-  "modified": "2026-08-20 10:16:54.407773",
-  "name": "6lbgqjt4ng",
-  "parent": "6lbf2g760s",
-  "parentfield": "assessment_items",
-  "parenttype": "RIASEC Assessment",
-  "question": "I enjoy setting goals and motivating others to achieve them.",
-  "score": "1"
- },
- {
-  "docstatus": 0,
-  "doctype": "RIASEC Assessment Item",
-  "domain": "Investigative",
-  "modified": "2026-08-20 10:16:54.407773",
-  "name": "6lb6gnp0d5",
-  "parent": "6lbf2g760s",
-  "parentfield": "assessment_items",
-  "parenttype": "RIASEC Assessment",
-  "question": "I enjoy science experiments and discovering new information.",
-  "score": "1"
- },
- {
-  "docstatus": 0,
-  "doctype": "RIASEC Assessment Item",
-  "domain": "Realistic",
-  "modified": "2026-08-20 10:16:54.407773",
-  "name": "6lb2ba1qgs",
-  "parent": "6lbf2g760s",
-  "parentfield": "assessment_items",
-  "parenttype": "RIASEC Assessment",
-  "question": "I prefer practical activities where I can see a clear physical result.",
-  "score": "1"
- },
- {
-  "docstatus": 0,
-  "doctype": "RIASEC Assessment Item",
-  "domain": "Realistic",
-  "modified": "2026-08-20 10:16:54.407773",
-  "name": "6lbf8h82o7",
-  "parent": "6lbf2g760s",
-  "parentfield": "assessment_items",
-  "parenttype": "RIASEC Assessment",
-  "question": "I would enjoy working with equipment, machinery, or technical tools.",
-  "score": "3"
- },
- {
-  "docstatus": 0,
-  "doctype": "RIASEC Assessment Item",
-  "domain": "Conventional",
-  "modified": "2026-08-20 10:16:54.407773",
-  "name": "6lb7h1jqig",
-  "parent": "6lbf2g760s",
-  "parentfield": "assessment_items",
-  "parenttype": "RIASEC Assessment",
-  "question": "I prefer clear instructions and organised procedures.",
-  "score": "3"
- },
- {
-  "docstatus": 0,
-  "doctype": "RIASEC Assessment Item",
-  "domain": "Artistic",
-  "modified": "2026-08-20 10:16:54.407773",
-  "name": "6lbo4mgd4e",
-  "parent": "6lbf2g760s",
-  "parentfield": "assessment_items",
-  "parenttype": "RIASEC Assessment",
-  "question": "I like experimenting with colours, designs, or visual styles.",
-  "score": "1"
- },
- {
-  "docstatus": 0,
-  "doctype": "RIASEC Assessment Item",
-  "domain": "Social",
-  "modified": "2026-08-20 10:16:54.407773",
-  "name": "6lb7a4rt1d",
-  "parent": "6lbf2g760s",
-  "parentfield": "assessment_items",
-  "parenttype": "RIASEC Assessment",
-  "question": "I like teaching or explaining things to others.",
-  "score": "1"
- },
- {
-  "docstatus": 0,
-  "doctype": "RIASEC Assessment Item",
-  "domain": "Investigative",
-  "modified": "2026-08-20 10:16:54.407773",
-  "name": "6lbm2hahd2",
-  "parent": "6lbf2g760s",
-  "parentfield": "assessment_items",
-  "parenttype": "RIASEC Assessment",
-  "question": "I enjoy researching a topic deeply to find accurate answers.",
-  "score": "1"
- },
- {
-  "docstatus": 0,
-  "doctype": "RIASEC Assessment Item",
-  "domain": "Investigative",
-  "modified": "2026-08-20 10:16:54.407773",
-  "name": "6lbo3q9fvk",
-  "parent": "6lbf2g760s",
-  "parentfield": "assessment_items",
-  "parenttype": "RIASEC Assessment",
-  "question": "I often ask questions because I want to understand how things work.",
-  "score": "3"
- },
- {
-  "docstatus": 0,
-  "doctype": "RIASEC Assessment Item",
-  "domain": "Social",
-  "modified": "2026-08-20 10:16:54.407773",
-  "name": "6lb53g4572",
-  "parent": "6lbf2g760s",
-  "parentfield": "assessment_items",
-  "parenttype": "RIASEC Assessment",
-  "question": "I feel comfortable meeting and talking to new people.",
-  "score": "4"
- },
- {
-  "docstatus": 0,
-  "doctype": "RIASEC Assessment Item",
-  "domain": "Conventional",
-  "modified": "2026-08-20 10:16:54.407773",
-  "name": "6lb3rj04mc",
-  "parent": "6lbf2g760s",
-  "parentfield": "assessment_items",
-  "parenttype": "RIASEC Assessment",
-  "question": "I like working with numbers, records, or spreadsheets.",
-  "score": "1"
- },
- {
-  "docstatus": 0,
-  "doctype": "RIASEC Assessment Item",
-  "domain": "Artistic",
-  "modified": "2026-08-20 10:16:54.407773",
-  "name": "6lbsforo8u",
-  "parent": "6lbf2g760s",
-  "parentfield": "assessment_items",
-  "parenttype": "RIASEC Assessment",
-  "question": "I enjoy creating original ideas rather than following fixed instructions.",
-  "score": "4"
- },
- {
-  "docstatus": 0,
-  "doctype": "RIASEC Assessment Item",
-  "domain": "Enterprising",
-  "modified": "2026-08-20 10:16:54.407773",
-  "name": "6lb4tgo38g",
-  "parent": "6lbf2g760s",
-  "parentfield": "assessment_items",
-  "parenttype": "RIASEC Assessment",
-  "question": "I like persuading or convincing people about my ideas.",
-  "score": "1"
- },
- {
-  "docstatus": 0,
-  "doctype": "RIASEC Assessment Item",
-  "domain": "Enterprising",
-  "modified": "2026-08-20 10:16:54.407773",
-  "name": "6lbkb8d09v",
-  "parent": "6lbf2g760s",
-  "parentfield": "assessment_items",
-  "parenttype": "RIASEC Assessment",
-  "question": "I am comfortable making decisions and taking responsibility.",
-  "score": "1"
- },
- {
-  "docstatus": 0,
-  "doctype": "RIASEC Assessment Item",
-  "domain": "Conventional",
-  "modified": "2026-08-20 10:16:54.407773",
-  "name": "6lbmne64o7",
-  "parent": "6lbf2g760s",
-  "parentfield": "assessment_items",
-  "parenttype": "RIASEC Assessment",
-  "question": "I like keeping things neat, structured, and well organised.",
-  "score": "1"
- },
- {
-  "docstatus": 0,
-  "doctype": "RIASEC Assessment Item",
-  "domain": "Enterprising",
-  "modified": "2026-08-20 10:16:54.407773",
-  "name": "6lbv4jhecq",
-  "parent": "6lbf2g760s",
-  "parentfield": "assessment_items",
-  "parenttype": "RIASEC Assessment",
-  "question": "I like situations where I can influence or guide other people.",
-  "score": "1"
- },
- {
-  "docstatus": 0,
-  "doctype": "RIASEC Assessment Item",
-  "domain": "Artistic",
-  "modified": "2026-08-20 10:16:54.407773",
-  "name": "6lbiegboo5",
-  "parent": "6lbf2g760s",
-  "parentfield": "assessment_items",
-  "parenttype": "RIASEC Assessment",
-  "question": "I like expressing my ideas through creative activities.",
-  "score": "1"
- },
- {
-  "docstatus": 0,
-  "doctype": "RIASEC Assessment Item",
-  "domain": "Social",
-  "modified": "2026-08-20 10:16:54.407773",
-  "name": "6lbt98n66f",
-  "parent": "6lbf2g760s",
-  "parentfield": "assessment_items",
-  "parenttype": "RIASEC Assessment",
-  "question": "I enjoy mentoring, coaching, or supporting others.",
-  "score": "1"
- },
- {
-  "docstatus": 0,
-  "doctype": "RIASEC Assessment Item",
-  "domain": "Conventional",
-  "modified": "2026-08-20 10:16:54.407773",
-  "name": "6lbsllhfme",
-  "parent": "6lbf2g760s",
-  "parentfield": "assessment_items",
-  "parenttype": "RIASEC Assessment",
-  "question": "I enjoy organising information, files, or documents.",
-  "score": "1"
- },
- {
-  "docstatus": 0,
-  "doctype": "RIASEC Assessment Item",
-  "domain": "Realistic",
-  "modified": "2026-08-20 10:16:54.407773",
-  "name": "6lb182n3d1",
-  "parent": "6lbf2g760s",
-  "parentfield": "assessment_items",
-  "parenttype": "RIASEC Assessment",
-  "question": "I enjoy working with my hands rather than only using a computer.",
-  "score": "1"
- },
- {
-  "docstatus": 0,
-  "doctype": "RIASEC Assessment Item",
-  "domain": "Realistic",
-  "modified": "2026-08-20 10:16:54.407773",
-  "name": "6lb38cp4vo",
-  "parent": "6lbf2g760s",
-  "parentfield": "assessment_items",
-  "parenttype": "RIASEC Assessment",
-  "question": "I enjoy understanding how machines, engines, or mechanical systems work.",
-  "score": "1"
- },
- {
-  "docstatus": 0,
-  "doctype": "RIASEC Assessment Item",
-  "domain": "Enterprising",
-  "modified": "2026-08-20 10:16:54.407773",
-  "name": "6lbdg0fmlv",
-  "parent": "6lbf2g760s",
-  "parentfield": "assessment_items",
-  "parenttype": "RIASEC Assessment",
-  "question": "I enjoy organising projects, events, or activities.",
-  "score": "1"
- },
- {
-  "docstatus": 0,
-  "doctype": "RIASEC Assessment Item",
-  "domain": "Realistic",
-  "modified": "2026-08-20 10:16:54.407773",
-  "name": "6lb2koigt0",
-  "parent": "6lbf2g760s",
-  "parentfield": "assessment_items",
-  "parenttype": "RIASEC Assessment",
-  "question": "I like building, repairing, or fixing things.",
-  "score": "1"
- },
- {
-  "docstatus": 0,
-  "doctype": "RIASEC Assessment Item",
-  "domain": "Conventional",
-  "modified": "2026-08-20 10:16:54.407773",
-  "name": "6lbg958vti",
-  "parent": "6lbf2g760s",
-  "parentfield": "assessment_items",
-  "parenttype": "RIASEC Assessment",
-  "question": "I enjoy tasks that require accuracy and attention to detail.",
-  "score": "1"
- },
- {
-  "docstatus": 0,
-  "doctype": "RIASEC Assessment Item",
-  "domain": "Enterprising",
-  "modified": "2026-08-20 10:16:54.407773",
-  "name": "6lb83o4di5",
-  "parent": "6lbf2g760s",
-  "parentfield": "assessment_items",
-  "parenttype": "RIASEC Assessment",
-  "question": "I would enjoy running a business or starting a new venture.",
-  "score": "1"
- },
- {
-  "docstatus": 0,
-  "doctype": "RIASEC Assessment Item",
-  "domain": "Artistic",
-  "modified": "2026-08-20 10:16:54.407773",
-  "name": "6lbbvhbjk5",
-  "parent": "6lbf2g760s",
-  "parentfield": "assessment_items",
-  "parenttype": "RIASEC Assessment",
-  "question": "I enjoy music, theatre, photography, or filmmaking.",
-  "score": "1"
- },
- {
-  "docstatus": 0,
-  "doctype": "RIASEC Assessment Item",
-  "domain": "Artistic",
-  "modified": "2026-08-20 10:16:54.407773",
-  "name": "6lbf372mis",
-  "parent": "6lbf2g760s",
-  "parentfield": "assessment_items",
-  "parenttype": "RIASEC Assessment",
-  "question": "I prefer activities where there is freedom to use my imagination.",
-  "score": "1"
- },
- {
-  "docstatus": 0,
-  "doctype": "RIASEC Assessment Item",
-  "domain": "Investigative",
-  "modified": "2026-08-20 10:16:54.407773",
-  "name": "6lbqd51p7o",
-  "parent": "6lbf2g760s",
-  "parentfield": "assessment_items",
-  "parenttype": "RIASEC Assessment",
-  "question": "I like solving difficult problems that require careful thinking.",
-  "score": "1"
- },
- {
-  "docstatus": 0,
-  "doctype": "RIASEC Assessment Item",
-  "domain": "Realistic",
-  "modified": "2026-08-20 10:16:54.407773",
-  "name": "6lbrakvff1",
-  "parent": "6lbf2g760s",
-  "parentfield": "assessment_items",
-  "parenttype": "RIASEC Assessment",
-  "question": "I enjoy working with tools, machines, or equipment.",
-  "score": "1"
- },
- {
-  "docstatus": 0,
-  "doctype": "RIASEC Assessment Item",
-  "domain": "Investigative",
-  "modified": "2026-08-20 10:16:54.407773",
-  "name": "6lb9fia2on",
-  "parent": "6lbf2g760s",
-  "parentfield": "assessment_items",
-  "parenttype": "RIASEC Assessment",
-  "question": "I like analysing information before making a decision.",
-  "score": "1"
- },
- {
-  "docstatus": 0,
-  "doctype": "RIASEC Assessment Item",
-  "domain": "Artistic",
-  "modified": "2026-08-20 10:16:54.407773",
-  "name": "6lbf56780o",
-  "parent": "6lbf2g760s",
-  "parentfield": "assessment_items",
-  "parenttype": "RIASEC Assessment",
-  "question": "I enjoy drawing, painting, or creating visual artwork.",
-  "score": "1"
- },
- {
-  "docstatus": 0,
-  "doctype": "RIASEC Assessment Item",
-  "domain": "Investigative",
-  "modified": "2026-08-20 10:16:54.407773",
-  "name": "6lbl96a599",
-  "parent": "6lbf2g760s",
-  "parentfield": "assessment_items",
-  "parenttype": "RIASEC Assessment",
-  "question": "I enjoy working with numbers, data, or evidence.",
-  "score": "1"
- },
- {
-  "docstatus": 0,
-  "doctype": "RIASEC Assessment Item",
-  "domain": "Conventional",
-  "modified": "2026-08-20 10:16:54.407773",
-  "name": "6lbhfjuv7d",
-  "parent": "6lbf2g760s",
-  "parentfield": "assessment_items",
-  "parenttype": "RIASEC Assessment",
-  "question": "I enjoy checking information carefully for mistakes.",
-  "score": "1"
- },
- {
-  "docstatus": 0,
-  "doctype": "RIASEC Assessment Item",
-  "domain": "Social",
-  "modified": "2026-08-20 10:16:54.407773",
-  "name": "6lbtqr28c3",
-  "parent": "6lbf2g760s",
-  "parentfield": "assessment_items",
-  "parenttype": "RIASEC Assessment",
-  "question": "Friends often come to me when they need advice.",
-  "score": "1"
- },
- {
-  "docstatus": 0,
-  "doctype": "RIASEC Assessment Item",
-  "domain": "Artistic",
-  "modified": "2026-08-20 10:16:54.407773",
-  "name": "6lbfjab495",
-  "parent": "6lbf2g760s",
-  "parentfield": "assessment_items",
-  "parenttype": "RIASEC Assessment",
-  "question": "I enjoy writing stories, poems, scripts, or other creative work.",
-  "score": "1"
- },
- {
-  "docstatus": 0,
-  "doctype": "RIASEC Assessment Item",
-  "domain": "Social",
-  "modified": "2026-08-20 10:16:54.407773",
-  "name": "6lbub1dhkp",
-  "parent": "6lbf2g760s",
-  "parentfield": "assessment_items",
-  "parenttype": "RIASEC Assessment",
-  "question": "I enjoy helping people solve their problems.",
-  "score": "1"
- },
- {
-  "docstatus": 0,
-  "doctype": "RIASEC Assessment Item",
-  "domain": "Conventional",
-  "modified": "2026-08-20 10:16:54.407773",
-  "name": "6lbr9tsvtk",
-  "parent": "6lbf2g760s",
-  "parentfield": "assessment_items",
-  "parenttype": "RIASEC Assessment",
-  "question": "I prefer having a clear plan and following it step by step.",
-  "score": "1"
- },
- {
-  "docstatus": 0,
-  "doctype": "RIASEC Assessment Item",
-  "domain": "Social",
-  "modified": "2026-08-20 10:16:54.407773",
-  "name": "6lb89jndji",
-  "parent": "6lbf2g760s",
-  "parentfield": "assessment_items",
-  "parenttype": "RIASEC Assessment",
-  "question": "I can understand when someone is upset or needs help.",
-  "score": "1"
- },
- {
-  "docstatus": 0,
-  "doctype": "RIASEC Assessment Item",
-  "domain": "Realistic",
-  "modified": "2026-08-20 10:16:54.407773",
-  "name": "6lbejv9hrm",
-  "parent": "6lbf2g760s",
-  "parentfield": "assessment_items",
-  "parenttype": "RIASEC Assessment",
-  "question": "I like outdoor activities that involve physical work.",
-  "score": "1"
- },
- {
-  "docstatus": 0,
-  "doctype": "RIASEC Assessment Item",
-  "domain": "Investigative",
-  "modified": "2026-08-20 10:16:54.407773",
-  "name": "6lbdgg6bmq",
-  "parent": "6lbf2g760s",
-  "parentfield": "assessment_items",
-  "parenttype": "RIASEC Assessment",
-  "question": "I enjoy investigating why things happen.",
-  "score": "1"
- },
- {
-  "docstatus": 0,
-  "doctype": "RIASEC Assessment Item",
-  "domain": "Enterprising",
-  "modified": "2026-08-20 10:16:54.407773",
-  "name": "6lbauubj15",
-  "parent": "6lbf2g760s",
-  "parentfield": "assessment_items",
-  "parenttype": "RIASEC Assessment",
-  "question": "I enjoy taking the lead in group activities.",
-  "score": "1"
- }
+  {
+    "doctype": "RIASEC Assessment Item",
+    "domain": "Realistic",
+    "question": "Build or repair something with your hands (furniture, electronics, machines)"
+  },
+  {
+    "doctype": "RIASEC Assessment Item",
+    "domain": "Realistic",
+    "question": "Work outdoors doing physical or technical tasks"
+  },
+  {
+    "doctype": "RIASEC Assessment Item",
+    "domain": "Realistic",
+    "question": "Operate tools, equipment, or machinery"
+  },
+  {
+    "doctype": "RIASEC Assessment Item",
+    "domain": "Realistic",
+    "question": "Follow step-by-step instructions to assemble something"
+  },
+  {
+    "doctype": "RIASEC Assessment Item",
+    "domain": "Realistic",
+    "question": "Fix a broken gadget or appliance at home"
+  },
+  {
+    "doctype": "RIASEC Assessment Item",
+    "domain": "Realistic",
+    "question": "Do activities like carpentry, plumbing, or electrical work"
+  },
+  {
+    "doctype": "RIASEC Assessment Item",
+    "domain": "Realistic",
+    "question": "Play a sport or do physical exercise regularly"
+  },
+  {
+    "doctype": "RIASEC Assessment Item",
+    "domain": "Investigative",
+    "question": "Read about how things in science or nature work"
+  },
+  {
+    "doctype": "RIASEC Assessment Item",
+    "domain": "Investigative",
+    "question": "Conduct experiments or explore scientific ideas"
+  },
+  {
+    "doctype": "RIASEC Assessment Item",
+    "domain": "Investigative",
+    "question": "Solve complex puzzles or brain teasers"
+  },
+  {
+    "doctype": "RIASEC Assessment Item",
+    "domain": "Investigative",
+    "question": "Research a topic deeply before forming an opinion"
+  },
+  {
+    "doctype": "RIASEC Assessment Item",
+    "domain": "Investigative",
+    "question": "Analyse data or patterns to find hidden answers"
+  },
+  {
+    "doctype": "RIASEC Assessment Item",
+    "domain": "Investigative",
+    "question": "Study biology, chemistry, physics, or maths for fun"
+  },
+  {
+    "doctype": "RIASEC Assessment Item",
+    "domain": "Investigative",
+    "question": "Ask \"why\" and \"how\" about things around you"
+  },
+  {
+    "doctype": "RIASEC Assessment Item",
+    "domain": "Artistic",
+    "question": "Draw, paint, sketch, or create visual art"
+  },
+  {
+    "doctype": "RIASEC Assessment Item",
+    "domain": "Artistic",
+    "question": "Write stories, poems, scripts, or creative essays"
+  },
+  {
+    "doctype": "RIASEC Assessment Item",
+    "domain": "Artistic",
+    "question": "Play a musical instrument or compose music"
+  },
+  {
+    "doctype": "RIASEC Assessment Item",
+    "domain": "Artistic",
+    "question": "Design things — posters, apps, clothes, or spaces"
+  },
+  {
+    "doctype": "RIASEC Assessment Item",
+    "domain": "Artistic",
+    "question": "Act in a play, do drama, or perform on stage"
+  },
+  {
+    "doctype": "RIASEC Assessment Item",
+    "domain": "Artistic",
+    "question": "Visit art exhibitions, museums, or watch films critically"
+  },
+  {
+    "doctype": "RIASEC Assessment Item",
+    "domain": "Artistic",
+    "question": "Express your thoughts and feelings through creative work"
+  },
+  {
+    "doctype": "RIASEC Assessment Item",
+    "domain": "Social",
+    "question": "Help a friend or family member solve a personal problem"
+  },
+  {
+    "doctype": "RIASEC Assessment Item",
+    "domain": "Social",
+    "question": "Teach or explain a topic to someone younger"
+  },
+  {
+    "doctype": "RIASEC Assessment Item",
+    "domain": "Social",
+    "question": "Volunteer for community service or social causes"
+  },
+  {
+    "doctype": "RIASEC Assessment Item",
+    "domain": "Social",
+    "question": "Listen carefully when someone shares a problem with you"
+  },
+  {
+    "doctype": "RIASEC Assessment Item",
+    "domain": "Social",
+    "question": "Organise group activities or team events"
+  },
+  {
+    "doctype": "RIASEC Assessment Item",
+    "domain": "Social",
+    "question": "Work in a team and cooperate with diverse people"
+  },
+  {
+    "doctype": "RIASEC Assessment Item",
+    "domain": "Social",
+    "question": "Care for the sick, elderly, or young children"
+  },
+  {
+    "doctype": "RIASEC Assessment Item",
+    "domain": "Enterprising",
+    "question": "Lead a group project or take charge of a team"
+  },
+  {
+    "doctype": "RIASEC Assessment Item",
+    "domain": "Enterprising",
+    "question": "Convince someone to agree with your idea or point of view"
+  },
+  {
+    "doctype": "RIASEC Assessment Item",
+    "domain": "Enterprising",
+    "question": "Start a small business, stall, or initiative at school"
+  },
+  {
+    "doctype": "RIASEC Assessment Item",
+    "domain": "Enterprising",
+    "question": "Debate, negotiate, or argue a position confidently"
+  },
+  {
+    "doctype": "RIASEC Assessment Item",
+    "domain": "Enterprising",
+    "question": "Set goals and motivate others to achieve them"
+  },
+  {
+    "doctype": "RIASEC Assessment Item",
+    "domain": "Enterprising",
+    "question": "Take risks to try something new or different"
+  },
+  {
+    "doctype": "RIASEC Assessment Item",
+    "domain": "Enterprising",
+    "question": "Speak in public or present ideas to a group"
+  },
+  {
+    "doctype": "RIASEC Assessment Item",
+    "domain": "Conventional",
+    "question": "Maintain neat notes, files, or organised records"
+  },
+  {
+    "doctype": "RIASEC Assessment Item",
+    "domain": "Conventional",
+    "question": "Follow a fixed routine or schedule every day"
+  },
+  {
+    "doctype": "RIASEC Assessment Item",
+    "domain": "Conventional",
+    "question": "Work with numbers, spreadsheets, or financial data"
+  },
+  {
+    "doctype": "RIASEC Assessment Item",
+    "domain": "Conventional",
+    "question": "Check work carefully to avoid errors or mistakes"
+  },
+  {
+    "doctype": "RIASEC Assessment Item",
+    "domain": "Conventional",
+    "question": "Follow rules and procedures precisely"
+  },
+  {
+    "doctype": "RIASEC Assessment Item",
+    "domain": "Conventional",
+    "question": "Manage and track budgets, expenses, or inventory"
+  },
+  {
+    "doctype": "RIASEC Assessment Item",
+    "domain": "Conventional",
+    "question": "Plan and organise events step by step in detail"
+  }
 ]

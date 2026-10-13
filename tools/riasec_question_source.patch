@@ -1,0 +1,14 @@
+--- a/jcnp_management/api.py
++++ b/jcnp_management/api.py
+@@ -1975,6 +1975,11 @@
+ 
+     if assessment.assessment_items:
+         return len(assessment.assessment_items)
++
++    if assessment.doctype == "RIASEC Assessment":
++        from jcnp_management.services.riasec_question_bank import populate_original_questions
++
++        return populate_original_questions(assessment)
+ 
+     if assessment.doctype == "MI Assessment":
+         row_fields = ("mi_assessment_item", "domain")

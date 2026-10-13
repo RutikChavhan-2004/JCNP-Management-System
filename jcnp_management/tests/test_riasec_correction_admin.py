@@ -162,7 +162,7 @@ class CorrectionAdminLocalIntegrationTests(unittest.TestCase):
         with self.assertRaises(frappe.ValidationError):
             admin.apply_correction('missing-token')
 
-    def test_unmatched_and_shared_template_records_have_no_apply_token(self):
+    def test_unmatched_record_has_no_token_and_oldest_attempt_is_independent(self):
         ri=self.fixture.create_riasec(self.student)
         ri.completed_on='2026-06-29 21:53:32';ri.save(ignore_permissions=True)
         result,file=self.upload()
@@ -170,8 +170,9 @@ class CorrectionAdminLocalIntegrationTests(unittest.TestCase):
         self.assertEqual(selected['status'],'blocked')
         self.assertNotIn('token',selected)
         shared=[r for r in result['records'] if 'shared question template' in r.get('reason','')]
-        self.assertTrue(shared)
-        self.assertTrue(all('token' not in r for r in shared))
+        self.assertEqual(shared, [])
+        from jcnp_management.services.riasec_correction_safety import protect_effective_template
+        self.assertIsNone(protect_effective_template(frappe, self.fixture.template.name))
 
 
 if __name__ == '__main__':

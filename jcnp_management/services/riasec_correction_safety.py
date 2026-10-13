@@ -54,15 +54,10 @@ def replace_items(doc, items, results):
 
 
 def protect_effective_template(frappe, assessment):
-    # New assessments use the earliest populated Completed assessment as their
-    # template, before falling back to fixtures. Do not change that shared source.
-    names = frappe.get_all('RIASEC Assessment', filters={'assessment_status': 'Completed'},
-                           pluck='name', order_by='creation asc')
-    for name in names:
-        if frappe.get_doc('RIASEC Assessment', name).assessment_items:
-            if name == assessment:
-                raise ValueError('Selected assessment is the shared question template; preserve the shared template before correcting this assessment')
-            return name
+    # RIASEC creation now uses the canonical Excel question bank. Historical
+    # attempts are no longer shared templates, so the oldest one can be corrected
+    # under the same identity, scope and metadata checks as every other attempt.
+    # Keep this entry point for the local CLI and dashboard correction callers.
     return None
 
 
