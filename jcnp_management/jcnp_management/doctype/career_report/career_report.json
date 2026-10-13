@@ -21,7 +21,8 @@
   "profile_summary",
   "report_file_section",
   "report_pdf",
-  "report_version"
+  "report_version",
+  "assessment_fingerprint"
  ],
  "fields": [
   {
@@ -112,6 +113,14 @@
    "fieldname": "report_version",
    "fieldtype": "Data",
    "label": "Report Version"
+  },
+  {
+   "fieldname": "assessment_fingerprint",
+   "fieldtype": "Data",
+   "label": "Assessment Fingerprint",
+   "read_only": 1,
+   "hidden": 1,
+   "no_copy": 1
   }
  ],
  "grid_page_length": 50,

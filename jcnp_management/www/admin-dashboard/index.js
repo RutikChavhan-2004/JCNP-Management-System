@@ -140,6 +140,7 @@
         });
         return head("Assessments", "Assessments", "MI and RIASEC completion across all students.")
             + `<div class="a-tabs"><button class="a-tab ${assessmentTab === "mi" ? "active" : ""}" data-assessment-tab="mi">MI Results</button><button class="a-tab ${assessmentTab === "riasec" ? "active" : ""}" data-assessment-tab="riasec">RIASEC Results</button></div>`
+            + (assessmentTab === "riasec" && document.getElementById("admin-portal").dataset.correctionAllowed === "1" ? '<div class="a-note"><button type="button" class="a-btn primary" data-correct-riasec>Correct historical RIASEC</button><span> Upload the original Excel and select matching assessments.</span></div>' : "")
             + table(["Student", "Class", "Status", "Result", "Completed"], rows, "No assessment records found.");
     }
 
@@ -155,6 +156,99 @@
             ];
         });
         return head("Career Reports", "Career reports", "Reports are generated automatically after both assessments are completed.") + `<section class="a-section">${table(["Student", "Holland code", "Navigator", "Action"], rows, "No career reports have been generated yet.")}</section>`;
+    }
+
+    function openRiasecCorrection() {
+        const api = "jcnp_management.services.riasec_correction_admin.";
+        let records = [], busy = false;
+        const dialog = new frappe.ui.Dialog({
+            title: "Correct historical RIASEC", size: "extra-large",
+            // Website portals need no Desk form-control bundle for this workflow.
+            fields: [],
+            primary_action_label: "Apply selected corrections",
+            primary_action: function () {
+                if (busy) return;
+                const selected = Array.from(body.querySelectorAll("[data-correction-select]:checked"))
+                    .map(input => records[Number(input.dataset.correctionSelect)]).filter(row => row && row.token);
+                if (!selected.length) return frappe.msgprint("Select at least one matching assessment.");
+                frappe.confirm(`Apply original questions and scores to ${selected.length} selected assessment(s) and refresh their available Career Reports?`, async function () {
+                    busy = true;
+                    setBusy(true);
+                    dialog.get_primary_btn().prop("disabled", true);
+                    let applied = 0;
+                    for (const row of selected) {
+                        progress.textContent = `Applying ${applied + 1} of ${selected.length}…`;
+                        const resultCell = body.querySelector(`[data-correction-result="${records.indexOf(row)}"]`);
+                        try {
+                            const response = await frappe.call({ method: api + "apply_correction", type: "POST", args: { token: row.token } });
+                            const result = response.message;
+                            if (!result || !result.success) throw new Error("Correction did not complete");
+                            resultCell.innerHTML = `${pill("done", "Applied")} ${escapeHtml(result.holland_code)} <a href="${escapeHtml(result.audit_url)}" target="_blank" rel="noopener">Download audit</a>`;
+                            const input = body.querySelector(`[data-correction-select="${records.indexOf(row)}"]`);
+                            input.checked = false; input.disabled = true; row.token = null;
+                            applied += 1;
+                        } catch (error) {
+                            resultCell.textContent = "Stopped. Match again and review the error before retrying.";
+                            progress.textContent = `${applied} applied; stopped at ${row.assessment}. Earlier successful corrections remain saved.`;
+                            busy = false; setBusy(false); dialog.get_primary_btn().prop("disabled", false);
+                            loadDashboard("assessments");
+                            return;
+                        }
+                    }
+                    progress.textContent = `${applied} assessment(s) corrected. Current Career Report PDFs have been refreshed where both assessments are Completed.`;
+                    busy = false; setBusy(false); dialog.get_primary_btn().prop("disabled", false);
+                    loadDashboard("assessments");
+                });
+            },
+        });
+        const body = document.createElement("div");
+        dialog.$body.append(body);
+        body.innerHTML = '<p>Choose the unchanged original workbook. Only exact student and completion-time matches can be selected. Take a fresh site backup before applying corrections.</p><input type="file" accept=".xlsx" data-correction-file aria-label="Original Excel workbook"><button type="button" class="a-btn primary" data-correction-upload>Upload and match</button><p data-correction-progress role="status"></p><div class="a-correction-records" data-correction-records></div>';
+        const progress = body.querySelector("[data-correction-progress]");
+        function setBusy(value) {
+            body.querySelector("[data-correction-upload]").disabled = value;
+            body.querySelector("[data-correction-file]").disabled = value;
+            body.querySelectorAll("[data-correction-select],[data-correction-all]").forEach(input => { input.disabled = value || !records[Number(input.dataset.correctionSelect)]?.token && !input.hasAttribute("data-correction-all"); });
+        }
+        body.querySelector("[data-correction-upload]").addEventListener("click", async function () {
+            if (busy) return;
+            const file = body.querySelector("[data-correction-file]").files[0];
+            if (!file) return frappe.msgprint("Choose the original .xlsx workbook.");
+            records = [];
+            body.querySelector("[data-correction-records]").innerHTML = "";
+            busy = true; setBusy(true); dialog.get_primary_btn().prop("disabled", true);
+            progress.textContent = "Uploading privately and matching existing assessments…";
+            const form = new FormData(); form.append("file", file);
+            try {
+                const response = await fetch("/api/method/" + api + "upload_workbook", {
+                    method: "POST", credentials: "same-origin", headers: { "X-Frappe-CSRF-Token": frappe.csrf_token }, body: form,
+                });
+                const payload = await response.json();
+                if (!response.ok || !payload.message) {
+                    let message = "Workbook could not be matched. Check its original columns, answers and your admin permissions.";
+                    try { message = JSON.parse(JSON.parse(payload._server_messages)[0]).message || message; } catch (ignored) { /* Keep the readable fallback. */ }
+                    throw new Error(message);
+                }
+                records = payload.message.records || [];
+                body.querySelector("[data-correction-records]").innerHTML = '<label><input type="checkbox" data-correction-all> Select all eligible records</label>' + table(
+                    ["Select", "Student", "Assessment", "Completed", "Current → Excel", "Result"], records.map((row, rowIndex) => [
+                        row.token ? `<input type="checkbox" data-correction-select="${rowIndex}" aria-label="Select ${escapeHtml(row.assessment)}">` : "—",
+                        escapeHtml(`${row.student_name} (${row.student})`),
+                        docLink("riasec-assessment", row.assessment, row.assessment),
+                        escapeHtml(row.completed_on || "—"), escapeHtml(`${row.current_code || "—"} → ${row.expected_code || "—"}`),
+                        `<span data-correction-result="${rowIndex}">${pill(row.token ? "ready" : "pending", row.status === "already_correct" ? "Already matches" : row.token ? "Ready" : "Blocked")} ${escapeHtml(row.reason)}${row.token ? `<details><summary>View original 42 pairs (Excel row ${escapeHtml(row.excel_row)})</summary>${row.items.map(item => `<div style="white-space:normal">${escapeHtml(item.domain)} · ${escapeHtml(item.question)} · <strong>${escapeHtml(item.score)}/4</strong></div>`).join("")}</details>` : ""}</span>`,
+                    ]), "No RIASEC assessments found.");
+                body.querySelector("[data-correction-all]").addEventListener("change", function () {
+                    body.querySelectorAll("[data-correction-select]").forEach(input => { if (!input.disabled) input.checked = this.checked; });
+                });
+                progress.textContent = `${payload.message.file_name}: ${payload.message.eligible} eligible assessment(s). Blocked records will not be changed. Uploading and matching have not changed any answers.`;
+            } catch (error) {
+                progress.textContent = error.message;
+            } finally {
+                busy = false; setBusy(false); dialog.get_primary_btn().prop("disabled", !records.some(row => row.token));
+            }
+        });
+        dialog.show();
     }
 
     function activeNavigatorOptions() {
@@ -236,7 +330,7 @@
 
     function renderSettings() {
         const s = data.settings || {};
-        return head("Settings", "Programme settings", "Configuration for the whole programme.") + `<section class="a-section"><div class="a-card"><div class="a-card-head">Programme details<a class="a-btn" style="margin-left:auto" href="/desk/jcnp-settings">Edit in Desk</a></div><div class="a-card-body"><dl class="a-kv"><dt>Programme name</dt><dd>${escapeHtml(s.programme_name || "Jain Career Navigation Programme")}</dd><dt>Programme email</dt><dd>${escapeHtml(s.programme_email || "—")}</dd><dt>Admin email</dt><dd>${escapeHtml(s.admin_email || "—")}</dd><dt>Site URL</dt><dd>${escapeHtml(s.site_url || "—")}</dd><dt>Consent version</dt><dd>${escapeHtml(s.consent_version || "—")}</dd><dt>WhatsApp</dt><dd>${pill(Number(s.whatsapp_enabled) ? "Active" : "Inactive")}</dd><dt>Parent OTP</dt><dd>${pill(Number(s.parent_mobile_otp_enabled) ? "Active" : "Inactive")}</dd><dt>Student login</dt><dd>${pill(Number(s.student_login_enabled) ? "Active" : "Inactive")}</dd></dl></div></div></section>`;
+        return head("Settings", "Programme settings", "Configuration for the whole programme.") + `<section class="a-section"><div class="a-card"><div class="a-card-head">Programme details<a class="a-btn" style="margin-left:auto" href="/desk/jcnp-settings">Edit in Desk</a></div><div class="a-card-body"><dl class="a-kv"><dt>Programme name</dt><dd>${escapeHtml(s.programme_name || "Jain Career Navigation Programme")}</dd><dt>Programme email</dt><dd>${escapeHtml(s.programme_email || "—")}</dd><dt>Admin email</dt><dd>${escapeHtml(s.admin_email || "—")}</dd><dt>Site URL</dt><dd>${escapeHtml(s.site_url || "—")}</dd><dt>Consent version</dt><dd>${escapeHtml(s.consent_version || "—")}</dd><dt>WhatsApp</dt><dd>${pill(Number(s.whatsapp_enabled) ? "Active" : "Inactive")}</dd><dt>WhatsApp Account</dt><dd>${escapeHtml(s.whatsapp_account || "JCNP WhatsApp")}</dd><dt>Enabled WhatsApp Events</dt><dd>${Number(s.whatsapp_event_count || 0)}</dd><dt>Parent OTP</dt><dd>${pill(Number(s.parent_mobile_otp_enabled) ? "Active" : "Inactive")}</dd><dt>Student login</dt><dd>${pill(Number(s.student_login_enabled) ? "Active" : "Inactive")}</dd></dl></div></div></section>`;
     }
 
     const views = { home: renderHome, students: renderStudents, parents: renderParents, navigators: renderNavigators, assessments: renderAssessments, reports: renderReports, assignments: renderAssignments, sessions: renderSessions, consent: renderConsent, analytics: renderAnalytics, settings: renderSettings };
@@ -326,6 +420,7 @@
     }
 
     document.addEventListener("click", function (event) {
+        if (event.target.closest("[data-correct-riasec]")) { openRiasecCorrection(); return; }
         if (event.target.closest("[data-retry-dashboard]")) {
             document.getElementById("a-content").innerHTML = '<div class="a-loading">Loading programme dashboard…</div>';
             loadDashboard();

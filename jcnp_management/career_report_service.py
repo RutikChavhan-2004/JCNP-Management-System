@@ -1,6 +1,9 @@
 """Frappe integration for the supplied JCNP ReportLab template."""
 
+import hashlib
+import json
 import re
+from contextlib import nullcontext
 
 import frappe
 from frappe.utils import cint, now_datetime
@@ -32,6 +35,32 @@ MI_DOMAIN_NAMES = {
 	"Logical Mathematical": "Logical-Mathematical",
 	"Bodily Kinesthetic": "Bodily-Kinesthetic",
 }
+
+
+def synchronize_completed_assessment_report(doc):
+	"""Normal completed saves, including Drafts; native import has its own trigger."""
+	if (
+		any(frappe.flags.get(flag) for flag in ("in_import", "in_migrate", "in_install"))
+		or doc.assessment_status != "Completed"
+		or not doc.student
+	):
+		return None
+	return generate_and_attach_career_report(doc.student)
+
+
+def assessment_fingerprint(student, mi, riasec):
+	"""Hash the PDF's inputs, including raw question wording, not save timestamps."""
+	data = {"version": REPORT_VERSION, "student_name": student.full_name, "class": student.get("class")}
+	for kind, doc, fields, text_field in (
+		("mi", mi, MI_FIELDS, "mi_assessment_item"),
+		("riasec", riasec, RIASEC_FIELDS, "question"),
+	):
+		data[kind] = {
+			"assessment": doc.name,
+			"scores": {field: float(doc.get(field) or 0) for field in fields.values()},
+			"items": [(row.domain, row.get(text_field), float(row.score or 0)) for row in doc.assessment_items],
+		}
+	return hashlib.sha256(json.dumps(data, sort_keys=True, ensure_ascii=False).encode()).hexdigest()
 
 
 def generate_career_report_for_imported_assessment(doc):
@@ -89,6 +118,8 @@ def save_report_pdf(filename, content, doctype, name, *, is_private, df):
 def generate_and_attach_career_report(student, force=False):
 	"""Generate a report when both assessments are complete; otherwise return ``None``."""
 
+	# Serialize this student's generation, including concurrent first reports.
+	student_doc = frappe.get_doc("Student", student, for_update=True)
 	mi = _completed_assessment("MI Assessment", student)
 	riasec = _completed_assessment("RIASEC Assessment", student)
 	if not mi or not riasec:
@@ -99,11 +130,22 @@ def generate_and_attach_career_report(student, force=False):
 		{"student": student},
 		"name",
 		order_by="creation desc",
+		for_update=True,
 	)
-	report = frappe.get_doc("Career Report", existing_name) if existing_name else None
-	if report and report.report_status == "Generated" and report.report_pdf and not cint(force):
+	report = frappe.get_doc("Career Report", existing_name, for_update=True) if existing_name else None
+	fingerprint = assessment_fingerprint(student_doc, mi, riasec)
+	if (report and report.report_status == "Generated" and report.report_pdf
+		and report.get("assessment_fingerprint") == fingerprint and not cint(force)):
 		return report
 
+	# A regeneration must not resend the report-ready message.
+	from jcnp_management.services.notification_suppression import suppress_notifications
+	with suppress_notifications() if report else nullcontext():
+		return _render_report(student_doc, mi, riasec, report, fingerprint)
+
+
+def _render_report(student_doc, mi, riasec, report, fingerprint):
+	student = student_doc.name
 	if not report:
 		report = frappe.get_doc({
 			"doctype": "Career Report",
@@ -117,7 +159,6 @@ def generate_and_attach_career_report(student, force=False):
 		report.save(ignore_permissions=True)
 
 	try:
-		student_doc = frappe.get_doc("Student", student)
 		mi_scores = {label: float(mi.get(fieldname) or 0) for label, fieldname in MI_FIELDS.items()}
 		riasec_scores = {label: float(riasec.get(fieldname) or 0) for label, fieldname in RIASEC_FIELDS.items()}
 		mi_items = _item_groups(mi.assessment_items, "mi_assessment_item", MI_DOMAIN_NAMES)
@@ -133,7 +174,7 @@ def generate_and_attach_career_report(student, force=False):
 		)
 		slug = re.sub(r"[^A-Za-z0-9]+", "_", student_doc.full_name or student).strip("_") or "Student"
 		file_doc = save_report_pdf(
-			f"{slug}_Career_Assessment_Report.pdf",
+			f"{slug}_Career_Assessment_Report_{fingerprint[:12]}.pdf",
 			pdf_bytes,
 			"Career Report",
 			report.name,
@@ -152,6 +193,7 @@ def generate_and_attach_career_report(student, force=False):
 		report.profile_summary = metadata["profile_summary"]
 		report.report_pdf = file_doc.file_url
 		report.report_version = metadata["report_version"]
+		report.assessment_fingerprint = fingerprint
 		report.save(ignore_permissions=True)
 		return report
 	except Exception:

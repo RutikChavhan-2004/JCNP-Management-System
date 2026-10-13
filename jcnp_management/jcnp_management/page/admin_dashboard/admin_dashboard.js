@@ -13,8 +13,9 @@ frappe.pages["admin-dashboard"].on_page_load = function (wrapper) {
         frappe.jcnp_sync_portal_sidebar();
     });
     page.main.empty().addClass("jcnp-admin-desk-page");
+    const canCorrectRiasec = frappe.user.has_role("JCNP Admin") || frappe.user.has_role("System Manager");
     page.main.html(`
-        <div id="admin-portal" class="jcnp-admin-desk">
+        <div id="admin-portal" class="jcnp-admin-desk" data-correction-allowed="${canCorrectRiasec ? 1 : 0}">
             <div class="jcnp-admin-runtime" hidden>
                 <button data-view="home"></button>
                 <button data-view="students"></button>
@@ -41,7 +42,7 @@ frappe.pages["admin-dashboard"].on_page_load = function (wrapper) {
     document.getElementById(runtimeId)?.remove();
     const runtime = document.createElement("script");
     runtime.id = runtimeId;
-    runtime.src = "/admin-dashboard/index.js?v=20260903-2";
+    runtime.src = "/admin-dashboard/index.js?v=20261012-1";
     runtime.onerror = function () {
         page.main.find("#a-content").html('<div class="a-error"><strong>Unable to load admin dashboard.</strong><p>Please refresh the page and try again.</p></div>');
     };
