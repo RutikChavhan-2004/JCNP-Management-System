@@ -106,6 +106,9 @@ class NavigatorProfile(Document):
 				user_type="Navigator",
 			)
 
+			from jcnp_management.services.communication_events import account_ready
+			account_ready(self, "Navigator", new_account=True)
+
 			from jcnp_management.services.in_app_notifications import navigator_activated
 			navigator_activated(self)
 

@@ -13,9 +13,50 @@
   "consent_version",
   "consent_text",
   "section_break_dptz",
-  "whatsapp_enabled",
   "parent_mobile_otp_enabled",
-  "student_login_enabled"
+  "student_login_enabled",
+  "whatsapp_section",
+  "whatsapp_enabled",
+  "whatsapp_account",
+  "whatsapp_country_code",
+  "whatsapp_opted_in_numbers",
+  "whatsapp_help",
+  "whatsapp_student_registration",
+  "wa_template_registration",
+  "whatsapp_parent_consent",
+  "wa_template_consent_request",
+  "whatsapp_consent_approved",
+  "wa_template_consent_approved",
+  "whatsapp_student_account",
+  "wa_template_student_account",
+  "whatsapp_parent_account",
+  "wa_template_parent_account",
+  "whatsapp_navigator_account",
+  "wa_template_navigator_account",
+  "whatsapp_login_credentials",
+  "wa_template_account_setup",
+  "whatsapp_navigator_assignment",
+  "wa_template_navigator_assignment",
+  "whatsapp_mi_completed",
+  "wa_template_mi_completed",
+  "whatsapp_riasec_completed",
+  "wa_template_riasec_completed",
+  "whatsapp_report_ready",
+  "wa_template_report_ready",
+  "whatsapp_session_proposed",
+  "wa_template_session_proposed",
+  "whatsapp_session_confirmed",
+  "wa_template_session_confirmed",
+  "whatsapp_session_rescheduled",
+  "wa_template_session_rescheduled",
+  "whatsapp_session_cancelled",
+  "wa_template_session_cancelled",
+  "whatsapp_session_completed",
+  "wa_template_session_completed",
+  "whatsapp_session_log_updated",
+  "wa_template_session_log_updated",
+  "whatsapp_session_reminder",
+  "wa_template_session_reminder"
  ],
  "fields": [
   {
@@ -64,12 +105,6 @@
   },
   {
    "default": "0",
-   "fieldname": "whatsapp_enabled",
-   "fieldtype": "Check",
-   "label": "WhatsApp Enabled"
-  },
-  {
-   "default": "0",
    "fieldname": "parent_mobile_otp_enabled",
    "fieldtype": "Check",
    "label": "Parent Mobile OTP Enabled"
@@ -79,6 +114,277 @@
    "fieldname": "student_login_enabled",
    "fieldtype": "Check",
    "label": "Student Login Enabled"
+  },
+  {
+   "fieldname": "whatsapp_section",
+   "fieldtype": "Section Break",
+   "label": "WhatsApp Notifications"
+  },
+  {
+   "fieldname": "whatsapp_enabled",
+   "fieldtype": "Check",
+   "label": "WhatsApp Enabled",
+   "default": "0",
+   "description": "Global switch for automatic JCNP messages. Email and existing manual WhatsApp messages are independent."
+  },
+  {
+   "fieldname": "whatsapp_account",
+   "fieldtype": "Link",
+   "options": "WhatsApp Account",
+   "label": "WhatsApp Account",
+   "default": "JCNP WhatsApp",
+   "read_only": 1
+  },
+  {
+   "fieldname": "whatsapp_country_code",
+   "fieldtype": "Data",
+   "label": "Default Country Code",
+   "default": "91"
+  },
+  {
+   "fieldname": "whatsapp_opted_in_numbers",
+   "fieldtype": "Small Text",
+   "label": "Opted-in WhatsApp Numbers",
+   "description": "One number per line with country code. Add only recipients who agreed to receive JCNP messages."
+  },
+  {
+   "fieldname": "whatsapp_help",
+   "fieldtype": "HTML",
+   "options": "<p>Use approved templates from the existing WhatsApp account. Each template must have four body parameters: recipient name, student/account name, event details, portal/consent URL. No passwords are sent. Assessment/report notifications go only to the student. Session notifications preserve existing student/navigator recipients.</p>"
+  },
+  {
+   "fieldname": "whatsapp_student_registration",
+   "fieldtype": "Check",
+   "label": "Interest registration received WhatsApp",
+   "default": "0"
+  },
+  {
+   "fieldname": "wa_template_registration",
+   "fieldtype": "Data",
+   "label": "Interest registration received Template",
+   "depends_on": "eval:doc.whatsapp_student_registration",
+   "description": "Exact approved WhatsApp Templates document name. Suggested Meta name: jcnp_registration_received"
+  },
+  {
+   "fieldname": "whatsapp_parent_consent",
+   "fieldtype": "Check",
+   "label": "Guardian consent requested WhatsApp",
+   "default": "0"
+  },
+  {
+   "fieldname": "wa_template_consent_request",
+   "fieldtype": "Data",
+   "label": "Guardian consent requested Template",
+   "depends_on": "eval:doc.whatsapp_parent_consent",
+   "description": "Exact approved WhatsApp Templates document name. Suggested Meta name: jcnp_guardian_consent"
+  },
+  {
+   "fieldname": "whatsapp_consent_approved",
+   "fieldtype": "Check",
+   "label": "Guardian consent approved WhatsApp",
+   "default": "0"
+  },
+  {
+   "fieldname": "wa_template_consent_approved",
+   "fieldtype": "Data",
+   "label": "Guardian consent approved Template",
+   "depends_on": "eval:doc.whatsapp_consent_approved",
+   "description": "Exact approved WhatsApp Templates document name. Suggested Meta name: jcnp_consent_approved"
+  },
+  {
+   "fieldname": "whatsapp_student_account",
+   "fieldtype": "Check",
+   "label": "Student account created WhatsApp",
+   "default": "0"
+  },
+  {
+   "fieldname": "wa_template_student_account",
+   "fieldtype": "Data",
+   "label": "Student account created Template",
+   "depends_on": "eval:doc.whatsapp_student_account",
+   "description": "Exact approved WhatsApp Templates document name. Suggested Meta name: jcnp_user_welcome"
+  },
+  {
+   "fieldname": "whatsapp_parent_account",
+   "fieldtype": "Check",
+   "label": "Parent account created WhatsApp",
+   "default": "0"
+  },
+  {
+   "fieldname": "wa_template_parent_account",
+   "fieldtype": "Data",
+   "label": "Parent account created Template",
+   "depends_on": "eval:doc.whatsapp_parent_account",
+   "description": "Exact approved WhatsApp Templates document name. Suggested Meta name: jcnp_user_welcome"
+  },
+  {
+   "fieldname": "whatsapp_navigator_account",
+   "fieldtype": "Check",
+   "label": "Navigator account activated WhatsApp",
+   "default": "0"
+  },
+  {
+   "fieldname": "wa_template_navigator_account",
+   "fieldtype": "Data",
+   "label": "Navigator account activated Template",
+   "depends_on": "eval:doc.whatsapp_navigator_account",
+   "description": "Exact approved WhatsApp Templates document name. Suggested Meta name: jcnp_user_welcome"
+  },
+  {
+   "fieldname": "whatsapp_login_credentials",
+   "fieldtype": "Check",
+   "label": "Account access ready (no password) WhatsApp",
+   "default": "0"
+  },
+  {
+   "fieldname": "wa_template_account_setup",
+   "fieldtype": "Data",
+   "label": "Account access ready (no password) Template",
+   "depends_on": "eval:doc.whatsapp_login_credentials",
+   "description": "Exact approved WhatsApp Templates document name. Suggested Meta name: jcnp_user_welcome"
+  },
+  {
+   "fieldname": "whatsapp_navigator_assignment",
+   "fieldtype": "Check",
+   "label": "Navigator assigned WhatsApp",
+   "default": "0"
+  },
+  {
+   "fieldname": "wa_template_navigator_assignment",
+   "fieldtype": "Data",
+   "label": "Navigator assigned Template",
+   "depends_on": "eval:doc.whatsapp_navigator_assignment",
+   "description": "Exact approved WhatsApp Templates document name. Suggested Meta name: jcnp_navigator_assigned"
+  },
+  {
+   "fieldname": "whatsapp_mi_completed",
+   "fieldtype": "Check",
+   "label": "MI assessment completed WhatsApp",
+   "default": "0"
+  },
+  {
+   "fieldname": "wa_template_mi_completed",
+   "fieldtype": "Data",
+   "label": "MI assessment completed Template",
+   "depends_on": "eval:doc.whatsapp_mi_completed",
+   "description": "Exact approved WhatsApp Templates document name. Suggested Meta name: jcnp_assessment_completed"
+  },
+  {
+   "fieldname": "whatsapp_riasec_completed",
+   "fieldtype": "Check",
+   "label": "RIASEC assessment completed WhatsApp",
+   "default": "0"
+  },
+  {
+   "fieldname": "wa_template_riasec_completed",
+   "fieldtype": "Data",
+   "label": "RIASEC assessment completed Template",
+   "depends_on": "eval:doc.whatsapp_riasec_completed",
+   "description": "Exact approved WhatsApp Templates document name. Suggested Meta name: jcnp_assessment_completed"
+  },
+  {
+   "fieldname": "whatsapp_report_ready",
+   "fieldtype": "Check",
+   "label": "Career report ready WhatsApp",
+   "default": "0"
+  },
+  {
+   "fieldname": "wa_template_report_ready",
+   "fieldtype": "Data",
+   "label": "Career report ready Template",
+   "depends_on": "eval:doc.whatsapp_report_ready",
+   "description": "Exact approved WhatsApp Templates document name. Suggested Meta name: jcnp_career_report_ready"
+  },
+  {
+   "fieldname": "whatsapp_session_proposed",
+   "fieldtype": "Check",
+   "label": "Session proposed WhatsApp",
+   "default": "0"
+  },
+  {
+   "fieldname": "wa_template_session_proposed",
+   "fieldtype": "Data",
+   "label": "Session proposed Template",
+   "depends_on": "eval:doc.whatsapp_session_proposed",
+   "description": "Exact approved WhatsApp Templates document name. Suggested Meta name: jcnp_session_proposed"
+  },
+  {
+   "fieldname": "whatsapp_session_confirmed",
+   "fieldtype": "Check",
+   "label": "Session confirmed / scheduled WhatsApp",
+   "default": "0"
+  },
+  {
+   "fieldname": "wa_template_session_confirmed",
+   "fieldtype": "Data",
+   "label": "Session confirmed / scheduled Template",
+   "depends_on": "eval:doc.whatsapp_session_confirmed",
+   "description": "Exact approved WhatsApp Templates document name. Suggested Meta name: jcnp_session_scheduled"
+  },
+  {
+   "fieldname": "whatsapp_session_rescheduled",
+   "fieldtype": "Check",
+   "label": "Session rescheduled WhatsApp",
+   "default": "0"
+  },
+  {
+   "fieldname": "wa_template_session_rescheduled",
+   "fieldtype": "Data",
+   "label": "Session rescheduled Template",
+   "depends_on": "eval:doc.whatsapp_session_rescheduled",
+   "description": "Exact approved WhatsApp Templates document name. Suggested Meta name: jcnp_session_rescheduled"
+  },
+  {
+   "fieldname": "whatsapp_session_cancelled",
+   "fieldtype": "Check",
+   "label": "Session cancelled WhatsApp",
+   "default": "0"
+  },
+  {
+   "fieldname": "wa_template_session_cancelled",
+   "fieldtype": "Data",
+   "label": "Session cancelled Template",
+   "depends_on": "eval:doc.whatsapp_session_cancelled",
+   "description": "Exact approved WhatsApp Templates document name. Suggested Meta name: jcnp_session_cancelled"
+  },
+  {
+   "fieldname": "whatsapp_session_completed",
+   "fieldtype": "Check",
+   "label": "Session completed WhatsApp",
+   "default": "0"
+  },
+  {
+   "fieldname": "wa_template_session_completed",
+   "fieldtype": "Data",
+   "label": "Session completed Template",
+   "depends_on": "eval:doc.whatsapp_session_completed",
+   "description": "Exact approved WhatsApp Templates document name. Suggested Meta name: jcnp_session_completed"
+  },
+  {
+   "fieldname": "whatsapp_session_log_updated",
+   "fieldtype": "Check",
+   "label": "Session log updated WhatsApp",
+   "default": "0"
+  },
+  {
+   "fieldname": "wa_template_session_log_updated",
+   "fieldtype": "Data",
+   "label": "Session log updated Template",
+   "depends_on": "eval:doc.whatsapp_session_log_updated",
+   "description": "Exact approved WhatsApp Templates document name. Suggested Meta name: jcnp_session_log_updated"
+  },
+  {
+   "fieldname": "whatsapp_session_reminder",
+   "fieldtype": "Check",
+   "label": "Session reminder (24h / 1h) WhatsApp",
+   "default": "0"
+  },
+  {
+   "fieldname": "wa_template_session_reminder",
+   "fieldtype": "Data",
+   "label": "Session reminder (24h / 1h) Template",
+   "depends_on": "eval:doc.whatsapp_session_reminder",
+   "description": "Exact approved WhatsApp Templates document name. Suggested Meta name: jcnp_session_reminder"
   }
  ],
  "grid_page_length": 50,
@@ -114,7 +420,8 @@
    "print": 1,
    "read": 1,
    "role": "JCNP Admin",
-   "share": 1
+   "share": 1,
+   "write": 1
   }
  ],
  "row_format": "Dynamic",

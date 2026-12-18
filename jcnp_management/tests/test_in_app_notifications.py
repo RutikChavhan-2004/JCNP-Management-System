@@ -1,4 +1,4 @@
-"""JCNP Desk notification contracts without email or live mutations."""
+"""JCNP Desk notification contracts without email, WhatsApp, or live mutations."""
 
 from contextlib import ExitStack
 import unittest
@@ -188,7 +188,8 @@ class ExistingSessionNotificationTests(unittest.TestCase):
             ("admin_cancelled", "Cancelled", ["student@example.com", "navigator@example.com"]),
             ("rescheduled", "Proposed", ["student@example.com", "navigator@example.com"]),
         ]
-        with patch.object(api, "_session_party_details", return_value=(self.student, self.navigator)), \
+        with patch.object(api.whatsapp_events, "session_event"), \
+             patch.object(api, "_session_party_details", return_value=(self.student, self.navigator)), \
              patch.object(api, "_create_session_notification") as create, \
              patch.object(api, "_send_session_email"), \
              patch.object(api, "_notify_session_admins"):
@@ -200,7 +201,8 @@ class ExistingSessionNotificationTests(unittest.TestCase):
                     self.assertEqual([call.args[0] for call in create.call_args_list], expected)
 
     def test_existing_session_reminder_notifies_both_parties_and_admins(self):
-        with patch.object(api, "_session_party_details", return_value=(self.student, self.navigator)), \
+        with patch.object(api.whatsapp_events, "session_reminder"), \
+             patch.object(api, "_session_party_details", return_value=(self.student, self.navigator)), \
              patch.object(api, "_create_session_notification") as create, \
              patch.object(api, "_send_session_email"), \
              patch.object(api, "_notify_session_admins") as admins:

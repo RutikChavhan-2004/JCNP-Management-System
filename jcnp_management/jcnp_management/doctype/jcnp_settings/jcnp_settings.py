@@ -6,4 +6,7 @@ from frappe.model.document import Document
 
 
 class JCNPSettings(Document):
-	pass
+	def validate(self):
+		from jcnp_management.services.whatsapp import validate_settings
+
+		validate_settings(self)

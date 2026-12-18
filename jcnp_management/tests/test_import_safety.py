@@ -8,6 +8,7 @@ from unittest.mock import MagicMock, patch
 import frappe
 from jcnp_management import migration
 from jcnp_management.services import in_app_notifications as notices
+from jcnp_management.services import whatsapp
 
 
 class ImportSafetyTests(unittest.TestCase):
@@ -46,7 +47,29 @@ class ImportSafetyTests(unittest.TestCase):
             self.assertEqual(get_email_header(payload), payload.email_header)
             self.assertTrue(payload.email_header)
 
+    def test_whatsapp_import_flags_stop_before_settings_or_outbox(self):
+        for flag in ("in_import", "in_migrate", "in_install", "jcnp_suppress_whatsapp"):
+            with self.subTest(flag=flag), patch.object(frappe, "get_doc") as get_doc:
+                frappe.flags.clear()
+                frappe.flags[flag] = True
+                self.db.reset_mock()
+                whatsapp.queue_event("mi_completed", frappe._dict(doctype="MI Assessment", name="M"),
+                    "Student", "S")
+                get_doc.assert_not_called()
+                self.db.get_single_value.assert_not_called()
+                self.db.savepoint.assert_not_called()
 
+    def test_nested_suppression_restores_flags_after_exception(self):
+        frappe.flags.jcnp_suppress_email = "previous"
+        frappe.flags.jcnp_suppress_whatsapp = False
+        with self.assertRaises(ValueError):
+            with whatsapp.suppress_notifications():
+                with whatsapp.suppress_notifications():
+                    self.assertTrue(frappe.flags.jcnp_suppress_whatsapp)
+                self.assertTrue(frappe.flags.jcnp_suppress_email)
+                raise ValueError("test")
+        self.assertEqual(frappe.flags.jcnp_suppress_email, "previous")
+        self.assertFalse(frappe.flags.jcnp_suppress_whatsapp)
 
     def test_mi_and_riasec_band_boundaries_match_submission(self):
         for assessment_type, domains in (("mi", migration.MI_DOMAINS), ("riasec", migration.RIASEC_DOMAINS)):

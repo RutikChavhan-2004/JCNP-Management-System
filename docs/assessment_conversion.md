@@ -86,6 +86,42 @@ An invalid run writes **only** the validation report and exits with code 1.
 All CSV output is blocked if any input/master validation error exists.
 A type with no response groups gets a header-only CSV, not a fabricated result.
 
+### Validate against destination Student IDs exported as CSV
+
+When the destination Students do not exist locally, export their exact Student
+document IDs into a UTF-8 CSV with a column named exactly `student`. Other columns
+are allowed. Keep IDs as text, preserving case and leading zeros. Empty files,
+missing or duplicate headers, blank/padded IDs, and malformed rows are rejected.
+Repeated IDs count once. No Student records are created locally.
+
+For a full 52-student batch containing historical MI responses and current RIASEC
+responses, run from the local bench root:
+
+```bash
+env/bin/python apps/jcnp_management/tools/convert_assessments.py \
+  --site s1.com \
+  --input /absolute/path/52_students_raw_answers.xlsx \
+  --student-reference-file /absolute/path/live_students.csv \
+  --allow-historical-mi-79 \
+  --output-dir /absolute/path/new_52_student_conversion
+```
+
+Reference mode validates each raw Student ID against the CSV, while reading the
+same local question masters and applying the same scoring. Any unknown ID blocks
+all output CSVs. Local Student existence and local assessment duplicates are not
+queried for validation in this mode. The report records the reference file path
+in `student_validation_source`, its unique ID count in `student_reference_count`,
+and `destination_existing_assessments_checked: false`. The reference CSV cannot
+prove that the destination has no existing assessments; review destination
+duplicates before importing. Local assessments may still supply question masters.
+
+`--allow-historical-mi-79` permits only the approved MI dataset missing
+“I enjoy observing and learning about plants, animals, and the natural world.”
+from the 80-question master. It does not permit other missing MI questions or
+relax RIASEC's exact 42-question requirement. Omit the flag for current 80-question
+MI data. Without `--student-reference-file`, local Student and existing-assessment
+validation remains unchanged.
+
 Each CSV contains parent fields on the first row of each assessment and blank
 parent columns on its remaining child rows. Frappe accepts dotted child columns:
 `assessment_items.mi_assessment_item` (MI) or `assessment_items.question`
@@ -140,6 +176,8 @@ The JSON includes `schema_version`, `valid`, `source_rows`, `question_masters`
 (counts and SHA-256 fingerprint), `errors`, `incomplete_assessments`, and
 `assessments` with derived fields for complete groups. The CLI also records
 `site` and `source_file`. Input-file/header errors use `invalid_input`.
+Student-reference file errors use `invalid_student_reference` and are reported
+before opening the local database connection.
 
 Errors carry a `code` plus applicable `row` (Excel/CSV line including header),
 `student`, `assessment_type`, `question`, `master_ids`, `domains`, `field`, or

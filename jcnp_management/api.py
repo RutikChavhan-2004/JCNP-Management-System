@@ -1,4 +1,5 @@
 import frappe
+from jcnp_management.services import communication_events as whatsapp_events
 from jcnp_management.services import in_app_notifications as desk_notifications
 import secrets
 import json
@@ -547,6 +548,7 @@ def process_interest_registration(doc, method=None):
 
     doc.db_set("status", "Consent Sent", update_modified=False)
     doc.status = "Consent Sent"
+    whatsapp_events.registration(doc)
     desk_notifications.interest_registration(doc, consent)
 
 
@@ -1399,6 +1401,9 @@ def give_guardian_consent(
         user_type="Parent"
     )
 
+    whatsapp_events.consent_approved(
+        consent, student, parent, student_account["is_new"], parent_account["is_new"]
+    )
     desk_notifications.guardian_consent_approved(
         consent, student, parent, student_account["is_new"], parent_account["is_new"]
     )
@@ -2491,6 +2496,7 @@ def _notify_session_admins(session, subject, message):
 def _notify_session_event(session, event):
     """Notify the other party when a proposal is made or answered."""
 
+    whatsapp_events.session_event(session, event)
     student, navigator = _session_party_details(session)
     when = get_datetime(session.session_date).strftime("%d %b %Y at %I:%M %p")
     mode = session.session_mode or "Online"
@@ -2561,6 +2567,7 @@ def _notify_session_event(session, event):
 
 
 def _send_session_reminder(session, reminder_label):
+    whatsapp_events.session_reminder(session, reminder_label)
     student, navigator = _session_party_details(session)
     when = get_datetime(session.session_date).strftime("%d %b %Y at %I:%M %p")
     mode = session.session_mode or "Online"
@@ -3361,6 +3368,11 @@ def get_admin_dashboard():
         ],
         as_dict=True,
     ) or frappe._dict()
+
+    from jcnp_management.services.whatsapp import EVENTS
+    communication = frappe.get_single("JCNP Settings")
+    settings["whatsapp_account"] = communication.get("whatsapp_account") or "JCNP WhatsApp"
+    settings["whatsapp_event_count"] = sum(cint(communication.get(item[0])) for item in EVENTS.values())
 
     for navigator in navigators:
         navigator["assigned_students"] = navigator_load.get(navigator.name, 0)
@@ -5729,6 +5741,7 @@ def complete_riasec_assessment():
         now_datetime()
     )
 
+    whatsapp_events.assessment_completed(assessment)
     desk_notifications.assessment_completed(assessment, force=True)
     frappe.db.commit()
 

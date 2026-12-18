@@ -5,7 +5,10 @@ app_description = "Student assessment, counselling and career management system 
 app_email = "rutik7392@gmail.com"
 app_license = "mit"
 
-after_migrate = "jcnp_management.api.configure_jcnp_registration_flow"
+after_migrate = [
+    "jcnp_management.api.configure_jcnp_registration_flow",
+    "jcnp_management.services.assignment_notifications.ensure_templates",
+]
 
 fixtures = [
     {
@@ -162,6 +165,7 @@ app_include_js = "/assets/jcnp_management/js/jcnp_student_sidebar.js?v=20260907-
 # ---------------
 
 scheduler_events = {
+    "all": ["jcnp_management.services.whatsapp.dispatch_pending"],
 	"hourly": [
 		"jcnp_management.api.send_counselling_session_reminders"
 	]
@@ -219,7 +223,7 @@ scheduler_events = {
 # Ignore links to specified DocTypes when deleting documents
 # -----------------------------------------------------------
 
-# ignore_links_on_delete = ["Communication", "ToDo"]
+ignore_links_on_delete = ["JCNP WhatsApp Delivery"]
 
 # Request Events
 # ----------------
@@ -321,12 +325,15 @@ has_permission = {
 
 doc_events = {
     "MI Assessment": {"on_update": [
+        "jcnp_management.services.communication_events.assessment_completed",
         "jcnp_management.services.in_app_notifications.assessment_completed",
     ]},
     "RIASEC Assessment": {"on_update": [
+        "jcnp_management.services.communication_events.assessment_completed",
         "jcnp_management.services.in_app_notifications.assessment_completed",
     ]},
     "Career Report": {"on_update": [
+        "jcnp_management.services.communication_events.report_ready",
         "jcnp_management.services.in_app_notifications.career_report_ready",
     ]},
     "Interest Registration": {
@@ -355,6 +362,7 @@ website_route_rules = [
 
 before_request = ["jcnp_management.portal_auth.before_request"]
 after_request = ["jcnp_management.portal_auth.after_request"]
+update_website_context = ["jcnp_management.login_branding.update_website_context"]
 override_whitelisted_methods = {
     "frappe.core.doctype.user.user.update_password": "jcnp_management.portal_auth.update_password",
 }

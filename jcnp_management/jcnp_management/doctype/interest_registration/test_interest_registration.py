@@ -38,6 +38,14 @@ class IntegrationTestInterestRegistration(IntegrationTestCase):
     def test_admin_can_manage_and_delete_registration_with_consent(self):
         registration = self.registration()
         consent = create_guardian_consent_token(registration)
+        delivery = frappe.get_doc({
+            'doctype': 'JCNP WhatsApp Delivery',
+            'event': 'registration',
+            'reference_doctype': registration.doctype,
+            'reference_name': registration.name,
+            'recipient_role': 'Student',
+            'status': 'Skipped',
+        }).insert(ignore_permissions=True)
         user = frappe.get_doc({
             'doctype': 'User', 'email': f'{frappe.generate_hash(length=12)}@example.com',
             'first_name': 'JCNP Admin Test', 'send_welcome_email': 0,
@@ -49,6 +57,7 @@ class IntegrationTestInterestRegistration(IntegrationTestCase):
         frappe.delete_doc('Interest Registration', registration.name)
         self.assertFalse(frappe.db.exists('Interest Registration', registration.name))
         self.assertFalse(frappe.db.exists('Guardian Consent', consent.name))
+        self.assertTrue(frappe.db.exists('JCNP WhatsApp Delivery', delivery.name))
 
     def test_linked_consent_cannot_be_forcibly_deleted(self):
         registration = self.registration()

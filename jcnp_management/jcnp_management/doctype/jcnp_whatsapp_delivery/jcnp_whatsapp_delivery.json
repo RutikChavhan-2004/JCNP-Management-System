@@ -1,0 +1,159 @@
+{
+ "doctype": "DocType",
+ "name": "JCNP WhatsApp Delivery",
+ "module": "JCNP Management",
+ "autoname": "hash",
+ "engine": "InnoDB",
+ "fields": [
+  {
+   "fieldname": "event",
+   "label": "Event",
+   "fieldtype": "Data",
+   "read_only": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "reference_doctype",
+   "label": "Reference DocType",
+   "fieldtype": "Link",
+   "read_only": 1,
+   "options": "DocType"
+  },
+  {
+   "fieldname": "reference_name",
+   "label": "Reference",
+   "fieldtype": "Dynamic Link",
+   "read_only": 1,
+   "options": "reference_doctype",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "recipient_role",
+   "label": "Recipient Role",
+   "fieldtype": "Select",
+   "read_only": 1,
+   "options": "Student\nParent\nNavigator",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "recipient_document",
+   "label": "Recipient Document",
+   "fieldtype": "Data",
+   "read_only": 1
+  },
+  {
+   "fieldname": "phone_masked",
+   "label": "Phone (masked)",
+   "fieldtype": "Data",
+   "read_only": 1
+  },
+  {
+   "fieldname": "template",
+   "label": "Template",
+   "fieldtype": "Data",
+   "read_only": 1
+  },
+  {
+   "fieldname": "whatsapp_account",
+   "label": "WhatsApp Account",
+   "fieldtype": "Data",
+   "read_only": 1
+  },
+  {
+   "fieldname": "occurrence",
+   "label": "Occurrence",
+   "fieldtype": "Data",
+   "read_only": 1
+  },
+  {
+   "fieldname": "detail",
+   "label": "Event Details",
+   "fieldtype": "Small Text",
+   "read_only": 1
+  },
+  {
+   "fieldname": "status",
+   "label": "Status",
+   "fieldtype": "Select",
+   "read_only": 1,
+   "options": "Queued\nSending\nAccepted\nSkipped\nFailed\nUnknown",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "whatsapp_message",
+   "label": "WhatsApp Message",
+   "fieldtype": "Link",
+   "read_only": 1,
+   "options": "WhatsApp Message"
+  },
+  {
+   "fieldname": "meta_message_id",
+   "label": "Meta Message ID",
+   "fieldtype": "Data",
+   "read_only": 1
+  },
+  {
+   "fieldname": "attempts",
+   "label": "Attempts",
+   "fieldtype": "Int",
+   "read_only": 1
+  },
+  {
+   "fieldname": "last_attempt",
+   "label": "Last Attempt",
+   "fieldtype": "Datetime",
+   "read_only": 1
+  },
+  {
+   "fieldname": "sent_on",
+   "label": "Accepted On",
+   "fieldtype": "Datetime",
+   "read_only": 1
+  },
+  {
+   "fieldname": "error",
+   "label": "Result / Error",
+   "fieldtype": "Small Text",
+   "read_only": 1
+  }
+ ],
+ "field_order": [
+  "event",
+  "reference_doctype",
+  "reference_name",
+  "recipient_role",
+  "recipient_document",
+  "phone_masked",
+  "template",
+  "whatsapp_account",
+  "occurrence",
+  "detail",
+  "status",
+  "whatsapp_message",
+  "meta_message_id",
+  "attempts",
+  "last_attempt",
+  "sent_on",
+  "error"
+ ],
+ "permissions": [
+  {
+   "role": "System Manager",
+   "read": 1,
+   "report": 1
+  },
+  {
+   "role": "JCNP Admin",
+   "read": 1,
+   "report": 1
+  },
+  {
+   "role": "JCNP Manager",
+   "read": 1,
+   "report": 1
+  }
+ ],
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "track_changes": 0
+}

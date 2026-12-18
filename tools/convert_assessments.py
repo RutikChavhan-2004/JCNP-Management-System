@@ -1,13 +1,14 @@
 #!/usr/bin/env python3
 """Read-only converter for an explicitly selected local Frappe site."""
 import argparse
+import csv
 import json
 import os
 from zipfile import BadZipFile
 from pathlib import Path
 
 from jcnp_management.services.assessment_conversion import (
-    convert, load_local_site_context, read_raw, write_outputs,
+    convert, load_local_site_context, read_raw, read_student_reference, write_outputs,
 )
 
 
@@ -18,7 +19,11 @@ def main():
     parser.add_argument('--output-dir', required=True, help='New directory; must not already exist')
     parser.add_argument('--sheet', help='XLSX worksheet name when multiple sheets are present')
     parser.add_argument(
-        '--allow-historical-mi-79',
+        '--student-reference-file',
+        help='UTF-8 CSV with an exact student column of destination Student IDs; destination duplicates are not checked',
+    )
+    parser.add_argument(
+        '--allow-historical-mi-79',                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     
         action='store_true',
         help='Allow the approved historical 79-question MI dataset with only the known legacy question absent',
     )
@@ -29,10 +34,29 @@ def main():
     output = Path(args.output_dir).resolve()
     if output.exists():
         parser.error('--output-dir must be a new directory')
+    student_reference = None
+    reference_metadata = {}
+    if args.student_reference_file is not None:
+        reference_path = Path(args.student_reference_file).resolve()
+        reference_metadata = {
+            'student_validation_source': str(reference_path),
+            'student_reference_count': 0,
+            'destination_existing_assessments_checked': False,
+        }
+        try:
+            student_reference = read_student_reference(reference_path)
+        except (ValueError, OSError, UnicodeError, csv.Error) as exc:
+            report = {'schema_version': 1, 'valid': False, **reference_metadata,
+                      'errors': [{'code': 'invalid_student_reference', 'message': str(exc)}]}
+            write_outputs(output, {}, report)
+            print(json.dumps(report))
+            return 1
+        reference_metadata['student_reference_count'] = len(student_reference)
     try:
         rows = read_raw(source, args.sheet)
     except (ValueError, OSError, BadZipFile) as exc:
-        report = {'schema_version': 1, 'valid': False, 'errors': [{'code': 'invalid_input', 'message': str(exc)}]}
+        report = {'schema_version': 1, 'valid': False, **reference_metadata,
+                  'errors': [{'code': 'invalid_input', 'message': str(exc)}]}
         write_outputs(output, {}, report)
         print(json.dumps(report))
         return 1
@@ -44,7 +68,10 @@ def main():
         raise ValueError('Refusing a non-local database connection')
     frappe.connect()
     try:
-        masters, students, existing = load_local_site_context(rows)
+        if student_reference is None:
+            masters, students, existing = load_local_site_context(rows)
+        else:
+            masters, students, existing = load_local_site_context(rows, student_reference=student_reference)
         outputs, report = convert(
             rows,
             masters,
@@ -54,6 +81,7 @@ def main():
         )
         report['site'] = args.site
         report['source_file'] = source.name
+        report.update(reference_metadata)
         write_outputs(output, outputs, report)
     finally:
         frappe.db.rollback()
@@ -64,3 +92,4 @@ def main():
 
 if __name__ == '__main__':
     raise SystemExit(main())
+    

@@ -284,7 +284,25 @@ def convert(rows, masters, students, existing=None, allow_historical_mi_79=False
     return outputs, report
 
 
-def load_local_site_context(rows):
+def read_student_reference(path):
+    """Read exact Student IDs from an exported UTF-8 CSV, without database access."""
+    with Path(path).open(encoding='utf-8-sig', newline='') as stream:
+        reader = csv.DictReader(stream)
+        headers = reader.fieldnames or []
+        if 'student' not in headers or len(set(headers)) != len(headers):
+            raise ValueError('Student reference CSV requires an exact student column and unique headers')
+        students = set()
+        for number, row in enumerate(reader, 2):
+            student = row.get('student')
+            if None in row or student is None or not student or student != student.strip():
+                raise ValueError(f'Invalid Student ID or malformed row in student reference CSV at row {number}')
+            students.add(student)
+    if not students:
+        raise ValueError('Student reference CSV must contain at least one Student ID')
+    return students
+
+
+def load_local_site_context(rows, student_reference=None):
     """Read active banks exactly as populate_assessment_questions does, without API import."""
     import frappe
     if not getattr(frappe.local, 'site', None):
@@ -315,6 +333,9 @@ def load_local_site_context(rows):
             meta, name = (child_meta, field.split('.')[1]) if '.' in field else (parent_meta, field)
             if name != 'name' and not meta.has_field(name):
                 raise ValueError(f'{dt} does not support output field {field}')
+    if student_reference is not None:
+        # Local assessments supply question masters, never destination duplicate protection.
+        return masters, set(student_reference), set()
     requested = {str(row.get('student') or '').strip() for row in rows}
     students = {s for s in requested if frappe.db.exists('Student', s)}
     existing = {(s, kind) for s in students for kind in DOMAINS if frappe.db.exists(kind + ' Assessment', {'student': s})}
